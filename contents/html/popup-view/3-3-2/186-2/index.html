@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+
+    <style>
+      .textarea::-moz-placeholder {
+        font-size: 30px;
+      }
+      .textarea::-webkit-placeholder {
+          font-size: 30px;
+      }
+      .textarea::-ms-placeholder {
+          font-size: 30px;
+      }
+      .textarea::-ms-placeholder {
+          font-size: 30px;
+      }
+      .textarea::placeholder {
+         font-size: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header data-ui="mb:10 w:1760">
+        <!--주제-->
+        <h1 data-subject="중단원 마무리 풀어보기"><span>중단원 마무리 풀어보기</span></h1>
+        <!--질문-->
+
+        <h2 data-question="중단원">
+          <span>●</span>
+          <span data-ui="Fw:700">지속가능한 발전 목표 빙고 게임</span>
+        </h2>
+      </header>
+
+      <section data-design="십자말풀이" data-ui="w:1760">
+        <div data-ui="Fs:40 LH:70 w:998 pl:20">
+          <i data-ui="P:a t:0 l:0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="141" viewBox="0 0 4 141" fill="none">
+              <path d="M2 0L1.99997 668" stroke="#4C71AD" stroke-width="3.5" />
+            </svg>
+          </i>
+          <dl>
+            <dd class="text-md">
+              <strong data-ui="Fw:800">참가 인원:</strong>
+              4명
+            </dd>
+            <dd class="text-md">
+              <strong data-ui="Fw:800">참가 자격:</strong>
+              세계시민
+            </dd>
+            <dd class="text-md com-flex">
+              <strong data-ui="Fw:800" class="nowrap">빙고 게임 방법:</strong>
+              <span>
+                아래 지속가능한 발전 목표 17개와 내가 생각한 목표 중 16
+                <br />
+                개를 선택해서 오른쪽 빈칸에 쓰고 빙고 게임을 해 보자.
+              </span>
+            </dd>
+          </dl>
+          <div data-ui="mt:30 P:r">
+            <img src="res/목표.png" alt="목표" />
+						<textarea class="textarea text-md" placeholder="마음의&#10;평화"
+						 data-ui="P:a l:auto r:60 t:351 w:120 h:70 LH:35">마음의 &nbsp; 평화</textarea>
+          </div>
+        </div>
+        <div class="scroll" data-ui="h:850 P:a r:20 t:-190">
+          <div data-ui="BG:res/빙고.png  w:724 h:1023 ">
+            <quizItem data-id="q-1">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:0 t:80">
+                  <p class="com-flex">
+                    <span class="puzzle"><em>적</em></span>
+                    <span class="puzzle"><em>성</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+
+            <quizItem data-id="q-2">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:355 t:2">
+                  <p class="com-flex">
+                    <span class="puzzle"><em>공</em></span>
+                    <span class="puzzle"><em>직</em></span>
+                    <span class="puzzle"><em>자</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+
+            <quizItem data-id="q-3">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:240 t:386">
+                  <p class="com-flex">
+                    <span class="puzzle"><em>전</em></span>
+                    <span class="puzzle"><em>문</em></span>
+                    <span class="puzzle"><em>직</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+
+            <quizItem data-id="q-4">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:5 t:466">
+                  <p class="com-flex">
+                    <span class="puzzle"><em data-ui="BGc:transparent">진</em></span>
+                    <span class="puzzle"><em>로</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+
+            <quizItem data-id="q-5">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:240 t:546">
+                  <p class="com-flex">
+                    <span class="puzzle"><em>흥</em></span>
+                    <span class="puzzle"><em>미</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+
+            <quizItem data-id="q-2-1">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:5 t:466">
+                  <p class="com-flex column">
+                    <span class="puzzle"><em data-ui="BGc:transparent">진</em></span>
+                    <span class="puzzle"><em>학</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+            <quizItem data-id="q-2-2">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:117 t:0">
+                  <p class="com-flex column">
+                    <span class="puzzle"><em>특</em></span>
+                    <span class="puzzle"><em>성</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+            <quizItem data-id="q-2-3">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:468 t:2">
+                  <p class="com-flex column">
+                    <span class="puzzle"><em>직</em></span>
+                    <span class="puzzle"><em>업</em></span>
+                    <span class="puzzle"><em>윤</em></span>
+                    <span class="puzzle"><em>리</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+            <quizItem data-id="q-2-4">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:468 t:386">
+                  <p class="com-flex column">
+                    <span class="puzzle"><em>직</em></span>
+                    <span class="puzzle"><em>업</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+            <quizItem data-id="q-2-5">
+              <assessmentItem data-response-type="show">
+                <assessFeedback data-ui="P:a l:355 t:546">
+                  <p class="com-flex column">
+                    <span class="puzzle"><em>미</em></span>
+                    <span class="puzzle"><em>래</em></span>
+                  </p>
+                </assessFeedback>
+              </assessmentItem>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

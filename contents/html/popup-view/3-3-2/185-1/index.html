@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--script type="text/javascript" src="index.js" ></script-->
+
+    <style>
+      .quiz-area {
+        display: flex;
+      }
+      .item {
+        position: relative;
+        width: 402px;
+        height: 71px;
+        line-height: 66px;
+        border: 4px solid #c9caca;
+        border-radius: 20px;
+        font-size: 35px;
+        font-weight: 800;
+        text-align: center;
+      }
+      .item:not(:first-child) {
+        margin-top: 20px;
+      }
+      .item::before {
+        content: '•';
+        position: absolute;
+        top: 50%;
+        right: -40px;
+        transform: translateY(-50%);
+      }
+      .item.bg {
+        background-color: #fff9de;
+        z-index: -1;
+      }
+
+      .item.bg::before {
+        right: auto;
+        left: -40px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="활동하기">
+          <span>활동하기</span>
+          <span>‘세계 화장실의 날’이 있다고</span>
+        </h1>
+      </header>
+
+      <section>
+        <!--data-tab="아이콘 타입"-->
+        <div data-skill="tab">
+          <!--data-tab="1~|file|activity"-->
+          <div data-tab="1">
+            <h2 data-question="활동하기">
+              <span>●</span>
+              <span>다음 글을 읽고 구조적 폭력에 대해 생각해 보자.</span>
+            </h2>
+            <div data-box="녹색" data-ui="h:640 LH:92 LS:-0.5">
+              <div class="scroll">
+                <img src="res/img-1.png" alt="관련이미지" data-ui="w:530 A:r ml:30 mt:-13" />
+                <p>
+                  매년 11월 19일은 국제 연합(UN)이 정한 ‘세계 화장실의 날(World Toilet Day)’이다. 배설과 관련된 인류의
+                  위생 문제 전반에 대해 세계인이 인식을 공유하고 개선해 나가자는 취지로 정한 날이다. 2001년 싱가포르
+                  활동가 잭 심이 ‘세계 화장실 기구(WTO)’를 설립했고, 2013년 국제 연합이 ‘세계 화장실의 날’을 공식
+                  지정했다.
+                </p>
+                <p>
+                  화장실과 관련하여 인류가 당면한 가장 시급한 문제는 화장실 자체의 확보이다. 세계 보건 기구와 유니세프의
+                  조사에 따르면, 2017년 기준 8억 9,200만 명이 화장실 없이 개방 된 장소에서 용변을 본다. 배설물 정화·수거
+                  시설은 당연히 없다. 물과 토양이 오염되고 각종 질병과 감염증이 발생할 수 있다. 그뿐만 아니라 용변을
+                  보는 모습이 노출될 것을 우려해 사용자가 은밀한 곳으로 이동해 용변을 볼 경우 범죄의 표적이 될 수 있다.
+                  결국 화장실 문제는 보건을 넘어 지구 환경 문제, 그리고 인간 존엄성의 문제까지 연결된다.
+                </p>
+                <p data-ui="Fs:45  Ta:r">- 『한국일보』, 2018. 11. 19</p>
+              </div>
+            </div>
+          </div>
+
+          <div data-tab="2">
+            <!--질문-->
+            <h2 data-question="1">
+              <span>1</span>
+              <span>
+                지구 공동체의 다양한 문제에 대해 국제 연합과 유네스코는 여러 기념일을 지정했다. 아래 날짜에 맞는
+                기념일을 찾아서 선으로 연결해 보자.
+              </span>
+            </h2>
+            <div class="quiz-area" data-ui="ml:100">
+              <ul class="list">
+                <li class="item">
+                  3월 23일
+                  <span class="line" data-ui="P:a l:416 t:26">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="386" height="277" viewBox="0 0 386 277" fill="none">
+                      <path d="M3 3L383.5 274.5" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item">4월7일</li>
+                <li class="item">4월22일</li>
+                <li class="item">5월둘째주토요일</li>
+                <li class="item">6월20일</li>
+                <li class="item">8월22일</li>
+                <li class="item">10월17일</li>
+              </ul>
+
+              <ul class="list" data-ui="ml:428">
+                <li class="item bg">지구의날</li>
+                <li class="item bg">세계난민의날</li>
+                <li class="item bg">국제빈곤퇴치의날</li>
+                <li class="item bg">세계기상의날</li>
+                <li class="item bg">에너지의날</li>
+                <li class="item bg">세계기상의날</li>
+                <li class="item bg">세계기상의날</li>
+              </ul>
+            </div>
+            <img src="res/wrong.png" alt="오답" data-ui="P:a r:0 t:51" />
+            <img
+              src="res/character.png"
+              alt="달력에 기념일을 표시해두고 지구 공동체를 좀 더 생각했으면 좋겠어!"
+              data-ui="P:a r:0 t:400"
+            />
+          </div>
+
+          <div data-tab="3">
+            <!--질문-->
+            <h2 data-question="2">
+              <span>2</span>
+              <span>위의 기념일 중 하나를 골라 내가 실천할 수 있는 일을 쓰고, 친구와 함께 이야기해 보자.</span>
+            </h2>
+            <quizItem data-id="q-3">
+              <assessmentItem data-response-type="show" data-box="종이">
+                <assessFeedback>
+                  <p>
+                    나는 ‘국제 빈곤 퇴치의 날’에 국제 빈곤 문제를 해결하는 데 도움이 되기 위해 1년 동안 조금씩 돈을 모아
+                    국제 연합 아동 기금(유니세프)에 기부할 것 이다.
+                  </p>
+                </assessFeedback>
+                <quizBtn data-id="q-3" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

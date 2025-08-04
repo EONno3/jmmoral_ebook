@@ -1900,6 +1900,10 @@ h2 .badge {
 [data-design='중단원 마무리 정리하기'] .d3 [data-note='점']:not(:first-child) {
   margin-top: 10px;
 }
+[data-design='중단원 마무리 정리하기']  [data-note='점'] > *:nth-child(1){
+line-height: 50px;
+	
+}
 
 /**=============
  * 	 십자말풀이
