@@ -18,8 +18,11 @@ DEV=(function(){
 			
 			/*레슨 컨테이너*/
 			var _l=_i.query('#lesson').empty();
+			var _lt=_i.query('#lesson-title').empty();
 		
 			var sID=(dp[0]+1)+'';
+			/*if(sID=='1') sID='2';*/
+			
 			/*엘리먼트*/
 			var lID,_div,_p,_span;
 			/*추가하기*/
@@ -41,8 +44,10 @@ DEV=(function(){
 				
 				/*선택된 아이템만 등록*/
 				if(sID==lID){
-					_i.attr('data-type',lID);
 					_div.addClass('on');
+					
+					_lt.innerHTML='<span data-icon="'+b1.icon+'">'+b1.icon+'</span><span>'+b1.title+'</span>';
+					
 					chapter(b1.list, lID, sID+'-'+(dp[1]+1));
 				};
 				/*이벤트 주기*/
@@ -52,16 +57,16 @@ DEV=(function(){
 			function click(){
 				
 				var lID=this.attr('data-lesson');
-				
-				_i.attr('data-type',lID);
-				
-				dp=[parseInt(lID)-1,0,0];
+				dp=[parseInt(lID)-1,0,0];console.log('lesson',dp);
 				USER.set.depths(dp);
 				
 				USER.set.page(this.bookPage);
 				
 				_l.querySelectorAll('[data-depth="1"].on').removeClass('on');
 				this.parentNode.addClass('on');
+				
+				var obj=list[parseInt(lID)-1];
+				if(obj) _lt.innerHTML='<span data-icon="'+obj.icon+'">'+obj.icon+'</span><span>'+obj.title+'</span>';
 				
 				chapter(this.lessonObj.list, lID, lID+'-'+(dp[1]+1));
 			};
@@ -97,11 +102,19 @@ DEV=(function(){
 				/*이벤트 주기*/
 				_p.off().on('click',click);
 				
-				/*모든 코너 등록*/
-				corner(_div, b1.list, cID);
+				if(b1.list&&b1.list.length>0){
+					_div.removeClass('blank');
+					/*모든 코너 등록*/
+					corner(_div, b1.list, cID);
+				}else{
+					_div.removeClass('on');
+					_div.addClass('blank');
+				};
 			});
 			
 			function click(){
+				
+				var isBlank=this.parentNode.hasClass('blank');
 				
 				var lID=this.attr('data-chapter').split('-');
 				dp=[parseInt(lID[0])-1,parseInt(lID[1])-1,0];
@@ -109,8 +122,14 @@ DEV=(function(){
 				
 				USER.set.page(this.bookPage);
 				
-				_c.querySelectorAll('[data-depth="2"].on').removeClass('on');
-				this.parentNode.addClass('on');
+				console.log('chapter',dp);
+				
+				if(!isBlank){
+					_c.querySelectorAll('[data-depth="2"].on').removeClass('on');
+					this.parentNode.addClass('on');
+				}else{
+					USER.sandParent(USER.id.ebook);
+				};
 			};
 		};
 		
@@ -150,6 +169,8 @@ DEV=(function(){
 				var lID=this.attr('data-corner').split('-');
 				dp=[parseInt(lID[0])-1,parseInt(lID[1])-1,parseInt(lID[2])-1];
 				USER.set.depths(dp);
+				
+				console.log('chapter',dp);
 				
 				USER.set.page(this.bookPage);
 				

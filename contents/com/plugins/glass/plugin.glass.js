@@ -149,6 +149,7 @@ return{
 		$mTitle=$mTools.querySelector('.title');
 		$mProgress=$mTools.querySelector('.progress');
 		$mBtnClose=$mTools.querySelector('.btn-close');
+		$mPlugin.append($mBtnClose);
 		/*뷰 객체*/
 		$mView=$mPlugin.querySelector('.view');
 		$mContent=$mView.querySelector('.content');

@@ -1,18 +1,30 @@
 
 
 #plugin{
-	width:380px;
-	background-color:#f6f4eb; 
-	border:3px solid #dcd7c2; 
-	border-radius:10px; 
+	width:560px;
+	background-color:#ffffff; 
+	/*border:3px solid #dcd7c2; 
+	border-radius:10px;*/
 	overflow: hidden;
-	padding:5px 10px;
+	padding:5px 15px;
 	letter-spacing:0px;
+}
+
+#plugin .title>span{
+	float:right;
+	font-size:17px;
+	font-weight:normal;
+	display:inline;
+	letter-spacing:-1px;
+	position:absolute;right:15px;
 }
 
 [data-lesson]{
 	width:100%;
-	border-bottom:2px solid #dcd7c2;
+	
+}
+[data-lesson]+[data-lesson]{
+	border-top:2px solid #e8e8e8;
 }
 	[data-lesson]:nth-child(1){
 		border-top:none;
@@ -23,21 +35,28 @@
 		[data-lesson]>.title{
 			width:100%; height:48px;
 			font-size:18px; line-height:50px;
-			color:#7a6445;
+			color:#000;
 			cursor:pointer;
 		}
 			[data-lesson].on>.title{
-				color:#993300;
+				color:#40b398;
+			}
+		[data-lesson]>.title:before{
+			content:'';
+			width:24px; height:24px;
+			background-image: url('res/메뉴 더하기.png');
+			position:relative; left:0px; top:7px;
+			margin-right:7px;
+		}
+			[data-lesson].on>.title:before{
+				background-image: url('res/메뉴 빼기.png');
 			}
 		
-		[data-lesson].on{
-			border-top:0px solid #dcd7c2;
-			border-bottom:0px solid #dcd7c2;
-		}	
 		[data-lesson]>ul{
 			display:none;
-			background-color:#dcd7c2;
-			border-radius:10px;
+			/*background-color:#e8e8e8;*/
+			/*border-radius:10px;*/
+			border-top:2px solid #e8e8e8;
 		}	
 			[data-lesson].on>ul{
 				display:block;
@@ -48,10 +67,71 @@
 [data-chapter]{
 	width:100%;
 }
+[data-chapter]+[data-chapter]{
+	border-top:2px solid #e8e8e8;
+}
 	[data-chapter]>.title{
 		width:100%; height:38px;
 		font-size:16px; line-height:40px;
 		color:#000; font-weight:normal;
-		text-indent:10px;
+		text-indent:26px;
 		cursor:pointer;
+	}
+		[data-chapter].on>.title{
+			/*color:#40b398;*/
+		}
+	[data-chapter]>.title:before{
+		content:'';
+		width:24px; height:24px;
+		background-image: url('res/메뉴 더하기.png');
+		position:relative; left:0px; top:7px;
+		margin-right:7px;
+	}
+	[data-chapter].single>.title:before{
+		display:none;
+	}
+		[data-chapter].on>.title:before{
+			background-image: url('res/메뉴 빼기.png');
+		}
+	[data-chapter]>ul{
+		display:none;
+	}	
+	[data-chapter].on>ul{
+		display:block;
+		border-top:2px solid #e8e8e8;
+	}
+	
+	
+	
+[data-corner]{
+	width:100%;
+}
+[data-corner]+[data-corner]{
+	border-top:2px solid #e8e8e8;
+}
+	[data-corner]>.title{
+		width:100%; height:38px;
+		font-size:16px; line-height:40px;
+		color:#000; font-weight:normal;
+		text-indent:75px;
+		cursor:pointer;
+		letter-spacing:-1px;
+	}
+		[data-corner].on>.title{
+			/*color:#40b398;*/
+		}
+	/*
+	[data-corner]>.title:before{
+		content:'';
+		width:24px; height:24px;
+		background-image: url('res/메뉴 더하기.png');
+		position:relative; left:0px; top:7px;
+		margin-right:7px;
+	}
+		[data-corner].on>.title:before{
+			background-image: url('res/메뉴 빼기.png');
+		}
+		*/
+	[data-corner].on>ul{
+		border-top:2px solid #e8e8e8;
 	}

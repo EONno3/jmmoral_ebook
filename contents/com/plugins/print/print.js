@@ -136,30 +136,19 @@ return{
 			if(mPageList && $select){
 				var type=$select.attr('data-btn');
 				
-				var arr=[];	
-				var i=0,lens=mPageList.length;
-				var p, pType;
-				
 				if(type=='both'){
-					
-					for(i; i<lens; i++){
-						p=mPageList[i];
-						if(p>0){
-							arr.push(p);
-						};
-					};
-					return arr;
+					return mPageList;
 				}else{
-					
+					var arr=[];	
+					var i=0,lens=mPageList.length;
+					var p, pType;
 					for(i; i<lens; i++){
 						p=mPageList[i];
-						if(p>0){
-							if(p%2==0) pType='left';
-							else pType='right';
-							
-							if(type==pType){
-								arr.push(p);
-							};
+						if(p%2==0) pType='left';
+						else pType='right';
+						
+						if(type==pType){
+							arr.push(p);
 						};
 					};
 					return arr;

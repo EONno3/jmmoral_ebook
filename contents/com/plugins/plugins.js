@@ -11,7 +11,7 @@ PLUGINS=(function(){
 		groups:		{type:'groups', 	mode:"", 	title:'모둠 활동판',	display:'full',   x: 'c', y:'c'},
 		help:		{type:'help', 		mode:"", 	title:'도움말', 	display:'full',   x: 'c', y:'c'},
 		helpHome:	{type:'helpHome', 	mode:"", 	title:'도움말', 	display:'full',   x: 'c', y:'c'},
-		index:		{type:'index', 		mode:"", 	title:'목차', 	display:'normal', x: 460, y:60},
+		index:		{type:'index', 		mode:"", 	title:'목차', 	display:'normal', x: 364, y:32},
 		link:		{type:'link', 		mode:"zoom",title:'링크', 	display:'normal', x: 'c', y:'c'},
 		memo:		{type:'memo', 		mode:"zoom",title:'메모', 	display:'normal', x: 'c', y:'c'},
 		mic:		{type:'mic', 		mode:"zoom",title:'녹음', 	display:'normal', x: 'c', y:'c'},
@@ -460,13 +460,13 @@ return{
 			switch(info.type){
 				case 'link':
 					$iframe.hide();
-					$plugin.css({width:110+'px'});
+					$plugin.css({width:165+'px'});
 				break;
 				case 'memo':
 				case 'mic':
 				default:
 					$iframe.hide();
-					$plugin.css({width:110+'px'});
+					$plugin.css({width:165+'px'});
 				break;
 			};
 		}else{

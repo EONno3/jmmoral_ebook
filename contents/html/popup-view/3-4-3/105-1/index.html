@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<!--메타 데이타-->
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<!--COMMON CSS-->
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+	<!--COMMON JS-->
+	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+	<!-- VIEW SRC-->
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+	<!-- VIEW -->
+	<!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+</head>
+
+<body>
+	<main id="popup-view">
+		<!--data-tab="아이콘 타입"-->
+		<div data-skill="tab">
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="image">
+				<header>
+					<!--주제-->
+					<h1 data-subject="탐구하기"><span>탐구하기</span> <span>고려의 대외 교류</span></h1>
+				</header>
+
+				<div class="com-flex between" data-ui="w:1780">
+					<section class="img-box" data-ui="w:779 mt:60">
+						<img src="res/105-1.png" alt="">
+					</section>
+					<section data-box="설명" data-ui="w:956  p:0">
+						<p data-ui="Ti:8"><b> | 자료 1 | 아라비아 상인의 고려 방문 </b>
+						</p>
+						<div data-box="브라운" data-ui="h:277 py:20 px:30 Ta:j LS:-1 Ti:30 mt:10">
+							<p class="text">
+								대식국(아라비아) 상인 보나합 등이 와서 수은, 향신료,
+								방부제 등을 바쳤다. 왕이 그들을 객관에서 후하게 대접하
+								도록 하고, 그들이 돌아갈 때는 금과 비단을 하사하였다.
+							</p>
+							<p data-ui="Ta:r Fs:28">- 『고려사』</p>
+						</div>
+						<p data-ui="Ti:8 mt:20"><b> | 자료 2 | 벽란도  </b>
+						</p>
+						<div data-box="브라운" data-ui="h:274  py:20 px:30 Ta:j LS:-1 Ti:30 mt:10">
+							<p class="text"> 벽란정은 예성강의 강 언덕에 있다. …… 송 사신이 탄
+								배가 강 언덕에 도착하면 군인들이 징과 북으로 환영하
+								고 송사신을 인도하여 벽란정으로 들어간다.
+							</p>
+							<p data-ui="Ta:r Fs:28">- 서긍, 『고려도경』</p>
+						</div>
+					</section>
+				</div>
+			</div>
+
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="1">
+				<!--질문-->
+				<h2 data-question="녹색" data-ui="">
+					<span>1</span>
+					<span>| 자료 1 | 과 본문을 읽고, ㉠, ㉡에 들어갈 알맞은 교역품을 각각 써 보자.
+					</span>
+				</h2>
+
+				<quizItem data-id="q-1" data-ui="h:560">
+					<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+						<assessFeedback>
+							<!--<span data-icon="예시 답안">예시 답안</span>-->
+							<div>
+								<p>
+									㉠: 인삼, 나전 칠기, 화문석, 종이<br>
+									㉡: 수은, 향신료, 산호
+
+								</p>
+							</div>
+
+							<quizBtn data-id="q-1" data-skill="reset" class="rightTop">다시하기</quizBtn>
+						</assessFeedback>
+
+						<quizBtn data-id="q-1" data-skill="answer" class="center">정답</quizBtn>
+					</assessmentItem>
+				</quizItem>
+			</div>
+
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="2">
+				<!--질문-->
+				<h2 data-question="녹색">
+					<span>2</span>
+					<span data-ui="LS:-1.8">지도의 교역품과 | 자료 2 | 를 활용하여 벽란도의 모습을 상상하여 그려 보자.
+					</span>
+				</h2>
+				<div class="com-flex between align-center">
+					<div class="helper">
+						<span class="tit">도움말</span>
+						누리집에서 ‘벽란도’, ‘고려의 
+						대외 교류’ 등을 검색하여 당
+						시 벽란도의 모습을 조사해 보아요.
+					</div>
+					<quizItem data-id="q-2" data-ui="h:560 w:1095">
+						<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+							<assessFeedback>
+								<span data-icon="예시 답안">예시 답안</span>
+								<div>
+									<img src="res/105-1-2.png" alt="">
+								</div>
+								<quizBtn data-id="q-2" data-skill="reset" class="rightTop">다시하기</quizBtn>
+							</assessFeedback>
+							<quizBtn data-id="q-2" data-skill="answer" class="center">정답</quizBtn>
+						</assessmentItem>
+					</quizItem>
+
+				</div>
+
+			</div>
+		</div>
+		<style>
+			.helper {
+				border-radius: 23px;
+				border: 3px dashed #8769A9;
+				padding: 30px 30px 40px;
+				font-size: 42px;
+				font-weight: 700;
+				line-height: 70px;
+				width: 552px;
+				height: 454px;
+			}
+
+			.helper .tit {
+				width: 170px;
+				height: 63px;
+				line-height: 63px;
+				border-radius: 20px;
+				background: #8769A9;
+				text-align: center;
+				font-size: 42px;
+				font-weight: 800;
+				color: #fff;
+				display: block;
+				margin-bottom: 20px;
+
+			}
+		</style>
+	</main>
+</body>
+
+</html>

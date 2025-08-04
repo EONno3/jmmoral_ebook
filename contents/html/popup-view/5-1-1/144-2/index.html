@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<!--메타 데이타-->
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<!--COMMON CSS-->
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+	<!--COMMON JS-->
+	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+	<!-- VIEW SRC-->
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+	<!-- VIEW -->
+	<!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+</head>
+
+<body>
+		<main id="popup-view">
+
+					<!--data-tab="아이콘 타입"-->
+					<div data-skill="tab">
+
+						<!--data-tab="1~|video|image"-->  
+						<div data-tab="video">
+							<!--질문-->
+							<div data-skill="video" data-src="res/MH2-5-1-01_2.mp4">
+								<img alt="동영상" src="res/동영상.jpg" data-ui="w:720 h:720">
+							</div>
+						</div>
+						<!--data-tab="1~|video|image"-->
+						<div data-tab="1">
+							<!--질문-->
+							<h2 data-question="Q" data-ui="LS:-1"><span>●</span> <span>
+					양 난 이후 조선에는 여러 문제가 나타났습니다. 조선은 이를 해결하기 위해 어떤 노력을 기울였을까요?
+							</span></h2>
+
+							<quizItem data-id="q-1" data-ui="BG:res/table.png h:500">
+
+								<assessmentItem data-response-type="show" data-box="종이">
+
+									<assessFeedback>
+										<span data-icon="예시 답안">예시 답안</span>
+										<div>
+											<p>국방력을 강화하고 불안정한 정치를 바로잡고자 하였다.</p>
+										</div>
+
+										<quizBtn data-id="q-1" data-skill="reset" class="rightTop">다시하기</quizBtn>
+									</assessFeedback>
+
+									<quizBtn data-id="q-1" data-skill="answer" class="center">정답</quizBtn>
+
+								</assessmentItem>
+
+							</quizItem>
+						</div>
+					</div>
+
+				</main>
+</body>
+
+</html>

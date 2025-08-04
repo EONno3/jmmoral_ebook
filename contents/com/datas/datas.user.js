@@ -1,7 +1,7 @@
 
 var USER_PROJECT='ix-el-sc-society(2024)_5-1';
 var USER_GRADE='5-1';
-var USER_NAME='초등학교 사회(2024)';
+var USER_NAME='중학 역사 2(2025)';
 
 /*<사용자 설정>*/
 USER=(function(){

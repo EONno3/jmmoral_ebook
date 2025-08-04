@@ -28,20 +28,53 @@
 </head>
 
 <body>
-	<main id="popup-view">
-
+	<main id="popup-view" data-type="single">
 		<header>
 			<!--주제-->
-			<h1 data-subject="이 단원을들어가며"><span>이 단원을들어가며</span></h1>
-
+			<h1 data-subject="체크"><span>채크</span> <span>알고 있는 단어 체크</span></h1>
 		</header>
 
 		<section>
-			<div data-skill="video" data-src="res/MD2-1.mp4">
-				<img alt="동영상" src="res/10-1.jpg" data-ui="w:933 h:660">
+			<div data-box="파랑" data-ui="h:700">
+
+				<quizItem data-id="q-1">
+					<assessmentItem data-response-type="multipleChoice" data-mode="check">
+
+						<itemBody>
+
+							<div data-ui="mt:150 h:80">
+								<div data-choice="" data-ui="A:l D:ib w:33%">
+									<span>체크</span>
+									<span>고인돌</span>
+								</div>
+								<div data-choice="" data-ui="A:l D:ib w:33%">
+									<span>체크</span>
+									<span>단군완검</span>
+								</div>
+								<div data-choice="" data-ui="A:l D:ib w:33%">
+									<span>체크</span>
+									<span>8조법</span>
+								</div>
+							</div>
+
+							<div data-ui="mt:150 h:80">
+								<div data-choice="" data-ui="A:l D:ib w:33%">
+									<span>체크</span>
+									<span>제천 행사</span>
+								</div>
+								<div data-choice="" data-ui="A:l D:ib w:33%">
+									<span>체크</span>
+									<span>소도</span>
+								</div>
+							</div>
+
+						</itemBody>
+
+					</assessmentItem>
+
+				</quizItem>
 			</div>
 		</section>
-
 	</main>
 </body>
 

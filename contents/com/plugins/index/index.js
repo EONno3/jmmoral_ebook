@@ -25,7 +25,7 @@ INDEX=(function(){
 	/*기본 정보*/
 	var mDatas,mRegist;
 	/**/
-	var mLoadDatas;
+	var mLoadDatas=[];
 	/*객체 정보*/
 	var $mPlugin;
 	
@@ -98,8 +98,9 @@ return{
 		var obj;
 		var $lesson, $title, $ul;
 		
-		var arr=["Ⅰ", "Ⅱ ", "Ⅲ ", "Ⅳ ", "Ⅴ ", "Ⅵ ", "Ⅶ ", "Ⅷ ", "Ⅸ ", "Ⅹ"];
-		
+		var arr=['Ⅰ ', 'Ⅱ ', 'Ⅲ ', 'Ⅳ ', 'Ⅴ ', 'Ⅵ ', 'Ⅶ ', 'Ⅷ ', 'Ⅸ ', 'Ⅹ ']
+		var is=false;
+		var _p;
 		for(var i=0; i<list.length; i++){
 			obj=list[i];
 			if(obj){
@@ -107,8 +108,11 @@ return{
 				$mPlugin.append($lesson);
 				
 				$lesson.attr('data-lesson',i);
-				if(mLoadDatas==i){
+				if(mLoadDatas[0]==i){
+					is=true;
 					$lesson.addClass('on');
+				}else{
+					is=false;
 				};
 				
 				$title=document.createElement('div');
@@ -116,27 +120,30 @@ return{
 				
 				$title.addClass('title');
 				$title.attr('data-page',obj.page);
-				$title.text(arr[i]+' '+obj.title);
-				$title.on('click', onClickOpenList);
+				$title.text(arr[i]+''+obj.title);
+				_p=document.createElement('span');
+				_p.text(obj.page+' 쪽');
+				$title.append(_p);
+				$title.on('click', onClickOpen1);
 				
 				if(obj.list){
 					$ul=document.createElement('ul');
 					$lesson.append($ul);
-					makeChapter($ul, obj.list);
+					makeChapter($ul, obj.list, is);
 				};
 			};
 		};
 	};
 	/*챕터 리스트 만들기*/
-	function makeChapter($ul, list){
+	function makeChapter($ul, list, is){
 		
-		var i=0; lens=list.length;
+		var i=0;
 		var obj;
 		var $chapter, $title, $ul;
 		
-		var noArr=['1.','2.','3.','4.','5.','6.','7.'];
-		
-		for(i=0; i<lens; i++){
+		var noArr=['1.','2.','3.','4.','5.'];
+		var _p;
+		for(i=0; i<list.length; i++){
 			obj=list[i];
 			if(obj){
 				$chapter=document.createElement('li');
@@ -146,27 +153,83 @@ return{
 				$title.addClass('title');
 				$title.attr('data-page',obj.page);
 				$title.text(noArr[i]+' '+obj.title);
-				$title.on('click', onClickUpdate);
+				_p=document.createElement('span');
+				_p.text(obj.page+' 쪽');
+				$title.append(_p);
+				
+				if(is&&mLoadDatas[1]==i){
+					$chapter.addClass('on');
+				};
 				
 				$chapter.append($title);
 				$ul.append($chapter);
+				
+				if(obj.list&&obj.list.length>0){
+					
+					var $box=document.createElement('ul');
+					$chapter.append($box);
+					makeCorner($box, obj.list);
+					
+					$title.on('click', onClickOpen2);
+				}else{
+					$chapter.removeClass('on');
+					$chapter.addClass('single');
+					$title.on('click', onClickUpdate);
+				};
 			};
 		};
 	};
+	
+	/*챕터 리스트 만들기*/
+	function makeCorner($ul, list){
+		
+		var i=0;
+		var obj;
+		var $corner, $title, $ul;
+		
+		var noArr=['01','02','03','04','05','06','07','08','09','10','11','12','13'];
+		var _p;
+		for(i=0; i<list.length; i++){
+			obj=list[i];
+			if(obj){
+				$corner=document.createElement('li');
+				$corner.attr('data-corner',i);
+				
+				$title=document.createElement('div');
+				$title.addClass('title');
+				$title.attr('data-page',obj.page);
+				$title.text(noArr[i]+' '+obj.title);
+				_p=document.createElement('span');
+				_p.text(obj.page+' 쪽');
+				$title.append(_p);
+				
+				$title.on('click', onClickUpdate);
+				
+				$corner.append($title);
+				$ul.append($corner);
+			};
+		};
+	};
+	
 	/**
 	 * 리스트 확장하기 
 	 */
-	function onClickOpenList(){
+	function onClickOpen1(){
 		EFFECT.play('open');
 		
 		var $parent=this.parentElement;
 		var $ul=$parent.queryDirect('ul');
 		
 		if(!$parent.hasClass('on')){
-			closeOpenList();
+			
+			var $lesson=$mPlugin.querySelector('[data-lesson].on');
+			if($lesson) $lesson.removeClass('on');
+			
 			$parent.addClass('on');
 			
-			saveDatas($parent.attr('data-lesson'));
+			mLoadDatas[0]=$parent.attr('data-lesson');
+			
+			saveDatas();
 		}else{
 			$parent.removeClass('on');
 			
@@ -175,6 +238,34 @@ return{
 		
 		updateSize();
 	};
+	/**
+	 * 리스트 확장하기 
+	 */
+	function onClickOpen2(){
+		EFFECT.play('open');
+		
+		var $parent=this.parentElement;
+		var $ul=$parent.queryDirect('ul');
+		
+		if(!$parent.hasClass('on')){
+			
+			var $chapter=$mPlugin.querySelector('[data-chapter].on');
+			if($chapter) $chapter.removeClass('on');
+			
+			$parent.addClass('on');
+			
+			mLoadDatas[1]=$parent.attr('data-chapter');
+			
+			saveDatas();
+		}else{
+			$parent.removeClass('on');
+			
+			saveDatas('');
+		};
+		
+		updateSize();
+	};
+	
 	/**
 	 * 리스트 선택 전송하기 
 	 */
@@ -195,10 +286,11 @@ return{
 	/*데이터 불러오기*/
 	function loadDatas(){
 		mLoadDatas=EXE.loadValue(mRegist);
-		if(!mLoadDatas) mLoadDatas=-1;
+		if(!mLoadDatas) mLoadDatas=[];
+		else mLoadDatas=mLoadDatas.split('-');
 	};
 	/*데이터 저장하기*/
-	function saveDatas(str){
-		EXE.saveValue(mRegist, str);
+	function saveDatas(){
+		EXE.saveValue(mRegist, mLoadDatas.join('-'));
 	};
 }());

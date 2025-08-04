@@ -4,6 +4,54 @@
   폰트 등록
 ------------------------------*/
 
+
+/*Dodam*/
+@font-face {
+	font-family:'Dodam'; 
+	font-style:normal; 
+	font-weight:normal; 
+	src:local('※'), 
+	url('../../files/fonts/woff/Dodam.woff') format("woff"), 
+	url('../../files/fonts/otf/Dodam.otf') format("otf");
+}
+
+/*Recipekorea*/
+@font-face {
+	font-family:'Recipe'; 
+	font-style:normal; 
+	font-weight:normal; 
+	src:local('※'), 
+	url('../../files/fonts/woff/Recipekorea.woff') format("woff"), 
+	url('../../files/fonts/otf/Recipekorea.otf') format("otf");
+}
+
+/*Batang*/
+@font-face {
+	font-family:'Batang'; 
+	font-style:100; 
+	font-weight:normal; 
+	src:local('※'), 
+	url('../../files/fonts/woff/Batang Light.woff') format("woff"), 
+	url('../../files/fonts/otf/Batang Light.otf') format("otf");
+}
+@font-face {
+	font-family:'Batang'; 
+	font-style:normal; 
+	font-weight:normal; 
+	src:local('※'), 
+	url('../../files/fonts/woff/Batang Medium.woff') format("woff"), 
+	url('../../files/fonts/otf/Batang Medium.otf') format("otf");
+}
+@font-face {
+	font-family:'Batang'; 
+	font-style:normal; 
+	font-weight:bold; 
+	src:local('※'), 
+	url('../../files/fonts/woff/Batang Bold.woff') format("woff"), 
+	url('../../files/fonts/otf/Batang Bold.otf') format("otf");
+}
+
+
 /*티머니*/
 @font-face {
 	font-family:'Tmoney'; 
@@ -110,19 +158,18 @@
 	src:local('※'), 
 	url('../../files/fonts/woff/NanumSquareRoundEB.woff') format("woff"), 
 	url('../../files/fonts/otf/NanumSquareRoundEB.otf') format("otf");
+	
 }
-
+/*Open Sans*/
 @font-face {
-    font-family: 'KCC-DodamdodamR';
-   	src: 
-		url('../../files/fonts/woff/KCC-DodamdodamR.woff2') format('woff2'),
-		url('../../files/fonts/woff/KCC-DodamdodamR.woff') format('woff'),
-	  url('../../files/fonts/otf/KCC-DodamdodamR.otf') format("otf");
-    font-weight: normal;
-    font-style: normal;
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src:
+	url('../../files/fonts/woff/OpenSans-Semibold.woff') format("woff"), 
+	url('../../files/fonts/woff/OpenSans-Semibold.woff2') format("woff2"), 
 }
-
-
 /*--------------------------------------------------------------
   	폰트 기본 셋팅 [띄어 쓰기 : &#xA0; / &#160; / &#32; 줄 바꿈 <br>]
 ----------------------------------------------------------------*/

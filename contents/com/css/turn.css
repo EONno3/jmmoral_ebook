@@ -26,58 +26,80 @@
 /* -------
  * 아이콘 영역 
 ----------*/
+.TURN [data-tip],
 .TURN .turn-icon{
 	cursor: pointer;
 	position:absolute;
 	display:table;
 	background-size:200% 100%;
+	/*background-color: rgba(0,0,0,0.1);*/
 }
-.TURN .turn-icon:hover{
-	background-position-x:100%;
-}
-	.TURN .turn-icon>*{
-		display:none;
+	.TURN [data-tip]>.icon,
+	.TURN .turn-icon>.icon{
+		font-size:0;
+		position:absolute;left:0;top:0;z-index:2;
+		display:inline-block;
+		background-size:64px 31px;
+		width:31px;height:31px;
 	}
-	.TURN .turn-icon:hover>div{
-		display:table;
-		
-		position:absolute;
-		bottom:38px; left:50%;
-		transform:translateX(-50%);
-		
-		width:80px; line-height:20px;
-		padding:2px 5px;
-		
-		border-radius:10px;
-		background-color:#49bd66;
-		text-align:center;
-		font-size:12px;
-		color:#fff;
-	}
-		.TURN .turn-icon:hover>div:after{
-			
-			content:'';
-			display:block;
-			
-			position:absolute;left:50%;
-			transform:translateX(-50%);
-			
-			border-left:6px solid transparent;
-			border-right:6px solid transparent;
-			border-top:8px solid #49bd66;
-			border-bottom:6px solid transparent;
+		.TURN [data-tip]:hover>.icon,
+		.TURN .turn-icon>:hover>.icon{
+			background-position-x:-33px;
 		}
 		
-	.TURN .turn-icon[data-tip="내용 정리 PPT"]:hover>div,
-	.TURN .turn-icon[data-tip="스스로 점검하기"]:hover>div,
-	.TURN .turn-icon[data-tip="중단원 구조도"]:hover>div{
-		width:100px;
+	.TURN [data-tip]>.tooltip,
+	.TURN .turn-icon>.tooltip{
+		position:absolute;
+		left:25px;
+		top:50%;
+		transform:translateY(-50%);
+		z-index:1;
+		/*font-family: "Open Sans"; */
+		width:70px;
+		height:22px;
+		line-height:20px;
+		/*padding-inline: 5px;*/
+		border:1.5px solid #1b6519;
+		background-color:#fff;
+		border-radius: 0px 4px 4px 0;
+		text-align:center;
+		font-size: 12px;
+		letter-spacing: -1px;
+		font-weight:800;
+		color:#269824;
 	}
-	.TURN .turn-icon[data-tip="대단원 수행 평가"]:hover>div,
-	.TURN .turn-icon[data-tip="중단원 수행 평가"]:hover>div,
-	.TURN .turn-icon[data-tip="중단원 형성 평가"]:hover>div{
-		width:110px;
+		.TURN [data-tip]:hover>.tooltip,
+		.TURN .turn-icon:hover>.tooltip{
+			border-color:#1b6519 ;
+			color:#1b6519;
+		}
+	
+	.TURN [data-tip="자료"]>.tooltip{
+		width:45px;
+	}	
+	
+	.TURN [data-tip="단어 사전"]>.tooltip,
+	.TURN [data-tip="보충 자료"]>.tooltip,
+	.TURN [data-tip="예시 답안"]>.tooltip {
+		width: 65px;
 	}
+	.TURN [data-tip="내용 정리 PPT"]>.tooltip,
+	.TURN [data-tip="중단원 구조도"]>.tooltip {
+		width: 85px;
+	}
+	.TURN [data-tip="대단원 수행 평가"]>.tooltip,
+	.TURN [data-tip="스스로 점검하기"]>.tooltip,
+	.TURN [data-tip="중단원 수행 평가"]>.tooltip,
+	.TURN [data-tip="중단원 형성 평가"]>.tooltip {
+		width: 95px;
+	}
+	.TURN [data-tip="스스로 점검하기_텍스트포함"]>.tooltip {
+		width: 155px;
+	}
+	.TURN [data-tip="동영상"]>.tooltip{
+		width:53px;
+	}	
+	
 /* -------
  * 오디오 영역 
 ----------*/
@@ -454,7 +476,7 @@
 
 /* -------
  * 아이콘 영역 
-----------*/
+----------
 .TURN .turn-switch{
 	cursor: pointer;
 	position:absolute;
@@ -463,49 +485,22 @@
 	.TURN .turn-switch>*{
 		display:none;
 	}
-	.TURN .turn-switch:hover>*{
-		display:table;
-		position:absolute;
-		bottom:38px;
-		width:50px; line-height:20px;
-		padding:2px 5px;
-		
-		position:absolute;left:50%;
-		transform:translateX(-50%);
-		
-		border-radius:10px;
-		background-color:#9B2D5A;
-		text-align:center;
-		font-size:12px;
-		color:#fff;
+	.TURN .turn-switch>.icon{
+		display:inline-block;
+		background-size:200% 100%;
+		font-size:0;
 	}
-		.TURN .turn-switch:hover>*:after{
-			
-			content:'';
-			display:block;
-			
-			position:absolute;left:50%;
-			transform:translateX(-50%);
-			
-			border-left:6px solid transparent;
-			border-right:6px solid transparent;
-			border-top:8px solid #9B2D5A;
-			border-bottom:6px solid transparent;
-		}
-		.TURN .turn-switch[data-tip="용어 사전"]:hover>div,
-		.TURN .turn-switch[data-tip="중단원 구조도"]:hover>div{
-			width:100px;
-		}
-	
+	.TURN .turn-switch:hover>.icon{
+		background-position-x:100%;
+	}
 .TURN .turn-switch.on{
 	background-position-x:100%;
 }
-
 .TURN .turn-target{
 	position:absolute;
 	background-size:100% 100%;
 }
-
+*/
 /* -----
  * 북 영역 
 --------*/
@@ -613,3 +608,17 @@
 	box-shadow:0 0 20px #ccc;*/
 }
 
+/* 이미지 확대 팝업 -khr */
+.turn-target{
+	background: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.turn-target-img{
+	width: auto !important;
+	height: auto !important;
+	max-width: 100%;
+	max-height: 100%;
+	position: static !important;
+}

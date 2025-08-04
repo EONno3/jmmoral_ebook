@@ -1,0 +1,238 @@
+
+[data-icon="대단원 공통"]:after{
+	display:none !important;
+}
+
+/*================================================
+ * 배경 설정
+ ================================================*/
+#screen{
+	background-image:url('./../ui/bg.png');
+}
+
+#content>header{}
+	header #logo{
+		position:absolute;
+		left:80px; top:34px;
+	}
+		header #logo>img{
+			height:60px;
+		}
+	header [data-btn="close"]{
+		position:absolute;
+		right:40px; top:40px;
+		width:50px; height:50px;
+		background-image:url('./../ui/btns/btn-close.png');
+	}
+	
+
+#view.common section.view-4{
+	top:173px;
+	height:685px;
+}
+	
+#view{
+	position:absolute;
+    left:115px;
+    top:163px;
+    width:1770px;
+    height:876px;
+}
+	#view section.view-1{
+		position:absolute;
+		left:0px;top:10px;
+		width:436px;
+	}
+		#view section.view-1>ul{
+			position:absolute;
+			left:20px;top:40px;width:100%;
+		}
+			#view section.view-1>ul>li{
+				cursor:pointer;
+				
+				font-size:22px;
+				font-weight:900;
+				line-height:54px;
+				letter-spacing:-1px;
+				height:50px;
+				
+				border-radius:22px 0px 0px 22px;
+				padding-left:15px;
+			}
+				#view section.view-1>ul>li.on,
+				#view section.view-1>ul>li:hover{
+					background-color:#fff4b2;
+					color:#3fb295;
+				}
+			#view section.view-1>ul>li+li{
+				margin-top:25px;
+			}
+				#view section.view-1>ul [data-icon]{
+					position:relative;
+					display: inline-block;
+					margin-right:10px;
+				}
+	
+	#view section.view-2{
+		position: absolute;left:515px;top:40px;
+	    width:1220px;height:60px;
+	    border-bottom:2px solid #000;
+	}
+		#view section.view-2 [data-dp="2"]{
+			position:absolute;right:0;top:0;
+		}
+		#view section.view-2 [data-dp="2"] li{
+			cursor:pointer;
+			display:inline-block;
+			width:132px;height:58px;
+			
+			font-family:'Tmoney';
+			font-size:20px;
+			font-weight:normal;
+			text-align:center;
+			line-height:62px;
+			color:#fff;
+			
+			background-color:#bdbec0;
+			border-radius:15px 15px 0 0;
+		}
+		#view section.view-2 [data-dp="2"] li+li{
+			margin-left:2px;
+		}
+			#view section.view-2 [data-dp="2"] li.on,
+			#view section.view-2 [data-dp="2"] li:hover{
+				background-color:#ff7d1d;
+			}
+			
+	#view section.view-3{
+		position: absolute;left:515px;top:100px;
+	    width:1220px;
+	}
+		
+		#view section.view-3 .chapter{
+			line-height:70px;
+			font-size:24px;
+			font-weight:bold;
+			padding-left:30px;
+		}
+			#view section.view-3 .chapter>[data-icon]:after{
+				content:'. ';
+			}
+			#view section.view-3 .chapter [data-download]{
+				position:relative;top:16px;
+				margin-left:12px;
+				font-size:0;
+				width:114px;height:37px;
+				background-image:url('./../ui/btns/btn-download.png');
+			}
+			
+		#view section.view-3 [data-dp="3"]{
+			border-top:2px solid #000;
+			display:block;
+			clear:both;
+			width:100%;
+			clear:both;
+		}
+		#view section.view-3 [data-dp="3"]>li{
+			cursor:pointer;
+			display:inline-block;
+			float:left;
+			width:25%; height:67px;
+			background-color:#e8eae9;
+			
+			font-size:20px;
+			font-weight:bold;
+			line-height:70px;
+			text-align:center;
+		}
+		#view section.view-3 [data-dp="3"]>li.on,
+		#view section.view-3 [data-dp="3"]>li:hover{
+			background-color:#ffe480;
+		}
+			#view section.view-3 [data-dp="3"]>li+li{
+				border-left:2px solid #fff;
+			}
+			
+			
+			
+	
+	#view section.view-4{
+		position: absolute;left:515px;top:250px;
+	    width:1220px;height:610px;
+	    overflow-x:hidden;overflow-y:auto;
+	    padding-right:20px;
+	}
+		#view section.view-4 [data-dp="4"]>li{
+			position:relative;
+			
+			font-size:20px;
+			font-weight:bold;
+			line-height:70px;
+			text-align:left;
+			
+			border-bottom:1px solid #ccc;
+		}
+		#view section.view-4 [data-dp="4"]>li>p{
+			margin-left:40px;
+		}
+			#view section.view-4 [data-dp="4"]>li>ul{
+				position:absolute;right:0;top:50%;
+				transform:translateY(-50%);
+				width:200px;height:32px;
+				text-align:center;
+			}
+				#view section.view-4 [data-dp="4"]>li>ul>li{
+					display:inline-block;
+				}
+					#view section.view-4 [data-dp="4"]>li>ul>li+li{
+						margin-left:10px;
+					}
+				#view section.view-4 [data-dp="4"]>li>ul>li>[data-icon]{
+					background-size:100% 100%;
+					font-size:0;
+					width:32px;height:32px;
+					line-height:0;
+				}
+				#view section.view-4 [data-dp="4"]>li>ul>li>[data-icon="pdf"]{
+					background-image:url('./../ui/icons/pdf_icon.png');
+				}
+				#view section.view-4 [data-dp="4"]>li>ul>li>[data-icon="hwp"]{
+					background-image:url('./../ui/icons/hwp_icon.png');
+				}
+				#view section.view-4 [data-dp="4"]>li>ul>li>[data-icon="ppt"]{
+					background-image:url('./../ui/icons/ppt_icon.png');
+				}
+			    #view section.view-4 [data-dp="4"]>li>ul>li>[data-icon="img"]{
+					background-image:url('./../ui/icons/img_icon.png');
+				}
+                #view section.view-4 [data-dp="4"]>li>ul>li>[data-icon="mp4"]{
+                    background-image:url('./../ui/icons/mp4-icon.png');
+				}
+			
+			
+			#view section.view-4 [data-dp="4"]>li.image{
+				padding:20px 0;
+			}
+			#view section.view-4 [data-dp="4"]>li.image [data-icon="image"]{
+				display:inline-block;
+				width:200px; height:110px;
+				position:relative; margin-right:30px;
+				overflow:hidden;
+				border:2px solid #e1e1e1;
+				border-radius:20px;
+				background-color:#f1f1f1;
+			}
+				#view section.view-4 [data-dp="4"]>li.image .title{
+					position:absolute;left:270px;top:50%;
+					transform:translateY(-50%);
+				}
+				#view section.view-4 [data-dp="4"]>li.image [data-icon="image"] img{
+					width:100%;
+					position:absolute;left:0;top:50%;
+					transform:translateY(-50%);
+				}
+		
+		
+		
+		
+		

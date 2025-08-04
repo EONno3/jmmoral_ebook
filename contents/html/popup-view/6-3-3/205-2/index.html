@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<!--메타 데이타-->
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<!--COMMON CSS-->
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+	<!--COMMON JS-->
+	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+	<!-- VIEW SRC-->
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+	<!-- VIEW -->
+	<!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+</head>
+
+<body>
+	<main id="popup-view">
+
+		<header>
+			<!--주제-->
+			<h1 data-subject="스스로 정리하기">
+				<span>스스로 정리하기</span>
+				<span data-ui="LS:1">빈칸에 들어갈 숫자를 조합해서 비밀번호를 찾고, 이 단원을 탈출해 보자. <quizBtn data-connect="1" data-skill="reset">정답
+					</quizBtn></span>
+			</h1>
+		</header>
+
+		<section>
+			<div data-ui="Fs:42 LH:60 w:1245">
+				<div data-note="1." data-ui="mt:46">
+					<span>1.</span>
+					<div>우리 민족은 1945년
+						<div class="input red"  data-ui="w:100 h:62 LH:62 Fw:900">
+							<quizbtn data-id="q-1" data-connect="1" data-skill="answer">정답</quizbtn>
+							<span> 8</span>
+						</div> 월 15일 광복을 맞이하였다.
+						<!--<quizBtn data-id="q-1" data-skill="reset">정답</quizBtn>-->
+					</div>
+				</div>
+				<div data-note="2." data-ui="mt:46">
+					<span>2.</span>
+					<div>이승만 정부의 독재와 부정 선거에 맞서
+						<div class="input orange" data-ui="w:100 h:62 LH:62 Fw:900">
+							<quizbtn data-id="q-2" data-connect="1" data-skill="answer">정답</quizbtn>
+							<span>4</span>
+						</div>·19 혁명이 일어났다.
+						<!--<quizBtn data-id="q-1" data-skill="reset">정답</quizBtn>-->
+					</div>
+				</div>
+				<div data-note="3." data-ui="mt:46">
+					<span>3.</span>
+					<div>신군부는 광주에서 일어난
+						<div class="input green"  data-ui="w:100 h:62 LH:62 Fw:900">
+							<quizbtn data-id="q-3" data-connect="1" data-skill="answer">정답</quizbtn>
+							<span>5</span>
+						</div>·18 민주화 운동을 폭력 진압하였다.
+						<!--<quizBtn data-id="q-3" data-skill="reset">정답</quizBtn>-->
+					</div>
+				</div>
+				<div data-note="4." data-ui="mt:46">
+					<span>4.</span>
+					<div> 
+
+						<div class="input blue" data-ui="w:100 h:62 LH:62 Fw:900">
+							<quizbtn data-id="q-4" data-connect="1" data-skill="answer">정답</quizbtn>
+							<span>6</span>
+						</div> 월 민주 항쟁의 결과 대통령 직선제 개헌이 이루어졌다.
+						<!--<quizBtn data-id="q-4" data-skill="reset">정답</quizBtn>-->
+					</div>
+				</div>
+
+				<div data-ui="Ta:c mt:170 ml:100" class="com-flex">
+			     <h3 data-ui="mr:10">탈출을 위한 비밀번호는? </h3>
+					<div class="input red">
+						<quizItem data-id="q-1">
+							<assessmentItem data-response-type="show">
+								<assessFeedback>
+									8
+								</assessFeedback>
+							</assessmentItem>
+						</quizItem>
+					</div>
+					<div class="input orange">
+						<quizItem data-id="q-2">
+							<assessmentItem data-response-type="show">
+								<assessFeedback>
+									4
+								</assessFeedback>
+							</assessmentItem>
+						</quizItem>
+					</div>
+					<div class="input green">
+						<quizItem data-id="q-3">
+							<assessmentItem data-response-type="show">
+								<assessFeedback>
+									5
+								</assessFeedback>
+							</assessmentItem>
+						</quizItem>
+					</div>
+					<div class="input blue">
+						<quizItem data-id="q-4">
+							<assessmentItem data-response-type="show">
+								<assessFeedback>
+									6
+								</assessFeedback>
+							</assessmentItem>
+						</quizItem>
+					</div>
+				</div>
+
+			</div>
+
+			<div data-ui="P:a t:0 r:0">
+				<img src="res/67-2.png" alt="비밀번호" data-ui="w:354" />
+			</div>
+		</section>
+		<style>
+			[data-response-type="word"] {
+				border: 1px solid #000;
+			}
+			.input {
+				border-radius: 10px;
+				border: 1px solid #000;
+				width: 100px;
+				height: 64px;
+				line-height: 62px;
+				text-align: center;
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				position: relative;
+				color: #0081F4;
+				font-size: 42px;
+				font-weight: 800;
+
+			}
+			.input.red{background-color:#F6D1D1;
+			}
+			.input.violet{background-color:#BFB9D1;
+			}
+			.input.orange{background-color:#FBE1BF;
+			}
+			.input.green{background-color:#DAEBCD;
+			}
+			.input.blue{background-color:#BCD1DE;
+			}
+
+			quizBtn[data-skill="answer"] {
+				left: 50%;
+				Top: 50%;
+				transform: translate(-50%, -50%);
+				margin-left: 0;
+				width: 46px;
+				height: 46px;
+			}
+			.com-flex .input{
+				margin-left: 10px;
+			}
+			quizItem assessFeedback{
+				font-size: 42px;
+			}
+		</style>
+
+	</main>
+
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<!--메타 데이타-->
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<!--COMMON CSS-->
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+	<!--COMMON JS-->
+	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+	<!-- VIEW SRC-->
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+	<!-- VIEW -->
+	<!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+</head>
+
+<body>
+	<main id="popup-view">
+		<!--data-tab="아이콘 타입"-->
+		<div data-skill="tab">
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="image">
+				<header>
+					<!--주제-->
+					<h1 data-subject="탐구하기"><span>탐구하기</span> <span>고려 시대의 상속 제도</span></h1>
+				</header>
+
+				<div class="com-flex between" data-ui="w:1780">
+					<div data-box="설명" data-ui="w:712 p:0">
+						<p data-ui="Ti:8"><b>| 자료 1 | 나익희와 어머니의 대화  </b>
+						</p>
+						<div class="img-box" data-ui="mt:60">
+							<img src="res/98-1.png" alt="">
+						</div>
+					</div>
+					<div data-box="설명" data-ui="w:1009  p:0">
+						<p data-ui="Ti:8"><b>| 자료 2 | 손변의 판결  </b>
+						</p>
+						<div data-box="브라운" data-ui="h:625 px:30 Ta:j LS:-1 Ti:30">
+							<p class="text">
+								손변은 남매간의 상속을 둘러싼 송사를 맡게 되었다. 동생
+								은 누나만 부모의 재산을 독차지하였다고 주장하였고, 누나
+								는 아버지가 돌아가실 때 재산을 모두 자신에게 주었다고 하
+								였다. 손변은 다음과
+								같이 판결하였다. “자식에 대한 부모의
+								마음은 똑같은데, 어찌 딸에게는 후하고 어미도 없는 어린 동
+								생에게는 박하였겠는가? 어린 남동생이 의지할 사람이 누나
+								였기 때문에 만일 누나와 똑같이
+								재산을 물려주면 누나가 동
+								생을 잘 보살피지 않을까 염려한 것이다.”라고 하였다. ……
+								손변은 재산을 반으로 나누도록 판결하였다.
+							</p>
+							<p data-ui="Ta:r Fs:32">- 『고려사』</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="1">
+				<!--질문-->
+				<h2 data-question="녹색" data-ui="">
+					<span>1</span>
+					<span>| 자료 1 |에서 나익희가 어머니의 제안을 거절한 까닭에 해당하는 구절을 | 자료 2 |에서 찾아 밑줄을 그어 보자.
+					</span>
+				</h2>
+
+				<quizItem data-id="q-1" data-ui="h:560">
+					<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+						<assessFeedback>
+							<span data-icon="예시 답안">예시 답안</span>
+							<div>
+								<p data-ui="Ti:30">
+					  자식에 대한 부모의 마음은 똑같은데, 어찌 딸에게는 후하고 어미도 없는 어린 동생에게는 박하였겠는가?
+
+								</p>
+							</div>
+
+							<quizBtn data-id="q-1" data-skill="reset" class="rightTop">다시하기</quizBtn>
+						</assessFeedback>
+
+						<quizBtn data-id="q-1" data-skill="answer" class="center">정답</quizBtn>
+					</assessmentItem>
+				</quizItem>
+			</div>
+
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="2">
+				<!--질문-->
+				<h2 data-question="녹색">
+					<span>2</span>
+					<span>| 자료 1 | , | 자료 2 |의 사례를 통해 알 수 있는 고려 시대 상속 제도의 특징을 이야기해 보자.
+					</span>
+				</h2>
+				<quizItem data-id="q-2" data-ui="h:560">
+					<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+						<assessFeedback>
+							<span data-icon="예시 답안">예시 답안</span>
+							<div>
+								<p>고려 시대에는 아들과 딸이 재산을 똑같이 물려받았다.
+								</p>
+							</div>
+							<quizBtn data-id="q-2" data-skill="reset" class="rightTop">다시하기</quizBtn>
+						</assessFeedback>
+						<quizBtn data-id="q-2" data-skill="answer" class="center">정답</quizBtn>
+					</assessmentItem>
+				</quizItem>
+
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>

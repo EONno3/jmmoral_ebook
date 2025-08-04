@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<!--메타 데이타-->
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<!--COMMON CSS-->
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+	<!--COMMON JS-->
+	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+	<!-- VIEW SRC-->
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+	<!-- VIEW -->
+
+</head>
+
+<body>
+
+	<main id="popup-view">
+		<!--data-tab="아이콘 타입"-->
+		<div data-skill="tab">
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="image">
+				<header>
+					<!--주제-->
+					<h1 data-subject="탐구하기"><span>탐구하기</span> <span>발해 문화의 특징</span></h1>
+				</header>
+				<div class="com-flex between" data-ui="mt:164 w:1816 ml:-40">
+					<section data-ui="w:549">
+						<p class="title-2" data-ui="ml:20 mb:50 Fs:40"> | 자료 1 | 기와</p>
+						<div>
+							<img src="res/65-2-1.jpg" alt="">
+						</div>
+					</section>
+					<section data-ui="w:582">
+						<p class="title-2" data-ui="ml:20 mb:50 Fs:40"> | 자료 2 | 삼채</p>
+						<div>
+							<img src="res/65-2-2.jpg" alt="">
+						</div>
+					</section>
+					<section data-ui="w:625">
+						<p class="title-2" data-ui="ml:20 mb:50 Fs:40"> | 자료 3 | 토기</p>
+						<div>
+							<img src="res/65-2-3.jpg" alt="">
+						</div>
+
+					</section>
+				</div>
+			</div>
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="1">
+				<!--질문-->
+				<h2 data-question="녹색" data-ui="">
+					<span>1</span>
+					<span>| 자료 1 | ~ | 자료 3 |을 통해 알 수 있는 발해 문화의 특징을 써 보자.
+					</span>
+				</h2>
+				<quizItem data-id="q-1" data-ui="h:560">
+					<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+						<assessFeedback>
+							<span data-icon="예시 답안">예시 답안</span>
+							<div data-ui="Ti:30">
+								<p>
+									발해의 유물에서 고구려의 영향, 당의 영향, 말갈의 영향을 모두 확인할 수 있다.
+								</p>
+							</div>
+							<quizBtn data-id="q-1" data-skill="reset" class="rightTop">다시하기</quizBtn>
+						</assessFeedback>
+						<quizBtn data-id="q-1" data-skill="answer" class="center">정답</quizBtn>
+					</assessmentItem>
+				</quizItem>
+			</div>
+			<!--data-tab="1~|video|image"-->
+			<div data-tab="2">
+				<!--질문-->
+				<h2 data-question="녹색" data-ui="">
+					<span>2</span>
+					<span>발해 문화의 특징을 나만의 한 문장으로 표현해 보자.
+					</span>
+				</h2>
+				<quizItem data-id="q-2" data-ui="h:560">
+					<assessmentItem data-response-type="show" data-box="종이" data-ui="h:100%">
+						<assessFeedback>
+							<span data-icon="예시 답안">예시 답안</span>
+							<div data-ui="Ti:30">
+								<p class="c-text-1">
+									발해의 문화는 [ <span class="primary">공존</span> ](이)다. <br>
+									왜냐하면 <span class="primary"> 고구려와 당, 말갈의 문화적 특성이 어우러져 나타나기 </span> 때문이다.
+
+								</p>
+							</div>
+							<quizBtn data-id="q-2" data-skill="reset" class="rightTop">다시하기</quizBtn>
+						</assessFeedback>
+						<quizBtn data-id="q-2" data-skill="answer" class="center">정답</quizBtn>
+					</assessmentItem>
+				</quizItem>
+			</div>
+		</div>
+		<style>
+			.com-flex section {
+				height: 426px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+			}
+		</style>
+	</main>
+</body>
+
+</html>

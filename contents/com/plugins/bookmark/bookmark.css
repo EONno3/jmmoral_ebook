@@ -18,7 +18,7 @@
 			color:#777;
 		}
 		#mark-head [data-btn]:hover{
-			color: #fff; background-color: #FF6600;
+			color: #fff; background-color: #5f7597;
 		}
 	
 	
@@ -65,7 +65,7 @@
 		}
 		#mark-body [data-item]>[data-pages]:hover{
 			cursor:pointer;
-			color:#FF6600;
+			color:#5f7597;
 		}
 		#mark-body [data-item]>.note{
 			position: absolute;
@@ -96,6 +96,6 @@
 			background-color:#8f7d71;
 		}
 		#mark-foot [data-btn]:hover{
-			color: #fff; background-color: #FF6600;
+			color: #fff; background-color: #5f7597;
 		}
 

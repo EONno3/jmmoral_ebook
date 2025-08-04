@@ -2,12 +2,12 @@
 #plugin{
 	width:1980px; height:1080px;
 	position:relative;
-	background-color:#f2edea;
+	background-color:#F7E3E9;
 }
 
 header{
 	width:100%;height:90px;
-	background-color:#7b4c3c;
+	background-color:#E46E77;
 }
 	#logo{
 		position:absolute;left:80px;top:24px;
@@ -35,14 +35,17 @@ header{
 	}
 		[data-skill="tab"] .tab-head [data-val]{
 			display:inline-block;
-			width:500px; height:282px;
-			background-size:100% 100%;
+			width:476px; height:268px;
+			background-size:476px 268px;
+			background-position: center;
+			border-radius:15px;
+			overflow: hidden;
 			font-size:0px;
 			cursor:pointer;
 			border:4px solid transparent;
 		}
 			[data-skill="tab"] .tab-head [data-val].on{
-				border:4px solid #7b4c3c;
+				border:4px solid #000;
 			}
 			[data-skill="tab"] .tab-head [data-val="1"]{
 				background-image: url('img/btn-tab-1.png');
@@ -57,12 +60,12 @@ header{
 	[data-skill="tab"] .tab-body{
 		position:absolute;
 		left:560px; top:18px;
-		width:1256px; height:935px;
+		width:1217px; height:933px;
 	}
 		[data-skill="tab"] [data-tab]{
 			display:none;
 			position:absolute;
-			width:1256px; height:935px;
+			width:1217px; height:933px;
 		}
 		[data-skill="tab"] [data-tab] img{
 			width:100%;height:100%;

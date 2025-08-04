@@ -4,7 +4,7 @@
  * 	플러그인  버튼 설정
  */
 [data-btn-plugin]{
-	background-size:200% 100%; 
+	background-size:100% 100%; 
 	cursor: pointer;
 }
 [data-btn-plugin]:hover{background-position-x: 100%;}
@@ -40,22 +40,23 @@
 
 /*일반 화면*/
 [data-plugin].normal{
-	border-radius:10px; 
+	/*border-radius:10px;*/ 
 	box-shadow:2px 2px 2px rgba(0,0,0,0.3),-2px -2px 2px rgba(0,0,0,0.1);
-	background-color:#8f7d71;/*rgba(0,0,0,0.5);*/
+	background-color:#5f7597;/*rgba(0,0,0,0.5);*/
 }
 	[data-plugin].normal>iframe{
 		background-color:#fff;
-		border-radius:10px; 
+		/*border-radius:10px;*/ 
 	}
 	
 	[data-plugin].normal>.head{
-		width:100%; height:30px;
+		position:relative;
+		width:100%; height:40px;
 	}	
 		[data-plugin].normal>.head>.title{ 
 			cursor: pointer;
 			position:relative;
-			width:100%; height:30px; line-height:30px;
+			width:100%; height:40px; line-height:40px;
 			color:#fff; font-size:16px; text-indent:10px;
 		}
 			[data-plugin].normal.drag-down>.head>.title:after{
@@ -67,20 +68,77 @@
 		[data-plugin].normal>.head>.btn-close{
 			position:absolute; cursor:pointer; z-index:10;
 			width:24px; height:24px;
-			background-size:200% 100%; 
+			background-size:100% 100%; 
 			background-image:url('[res]/btn-close.png');
-			right:5px; top:3px; 
+			right:10px; top:50%; transform:translateY(-50%); 
 		}
 		[data-plugin].normal>.head>.btn-zoom{
 			position:absolute; cursor:pointer; z-index:10;
 			width:24px; height:24px;
-			background-size:200% 100%; 
+			background-size:100% 100%; 
 			background-image:url('[res]/btn-minus.png');
-			right:36px; top:3px; 
+			right:40px; top:50%; transform:translateY(-50%); 
 		}
 			[data-plugin].zoom.normal>.head>.btn-zoom{
 				background-image:url('[res]/btn-add.png');
 			}
+/**
+ * 목차 디자인
+ */
+[data-plugin="index"].normal>.head>.title{
+	padding-left:40px;
+}
+[data-plugin="index"].normal>.head>.title:before{ 
+	content:'';
+	display:inline-block;
+	width:30px; height:30px;
+	position:absolute;left:10px; 
+	top:50%; transform:translateY(-50%); 
+	background-image:url('[res]/메뉴.png');
+}
+/**
+ * 목차 디자인
+ */
+[data-plugin="memo"].normal>.head>.title{
+	padding-left:40px;
+}
+[data-plugin="memo"].normal>.head>.title:before{ 
+	content:'';
+	display:inline-block;
+	width:30px; height:30px;
+	position:absolute;left:10px; 
+	top:50%; transform:translateY(-50%); 
+	background-image:url('[res]/메모.png');
+}
+/**
+ * 목차 디자인
+ */
+[data-plugin="bookmark"].normal>.head>.title{
+	padding-left:40px;
+}
+[data-plugin="bookmark"].normal>.head>.title:before{ 
+	content:'';
+	display:inline-block;
+	width:30px; height:30px;
+	position:absolute;left:10px; 
+	top:50%; transform:translateY(-50%); 
+	background-image:url('[res]/북마크.png');
+}
+/**
+ * 목차 디자인
+ */
+[data-plugin="print"].normal>.head>.title{
+	padding-left:40px;
+}
+[data-plugin="print"].normal>.head>.title:before{ 
+	content:'';
+	display:inline-block;
+	width:30px; height:30px;
+	position:absolute;left:10px; 
+	top:50%; transform:translateY(-50%); 
+	background-image:url('[res]/프린터.png');
+}
+
 				
 /*링크 기능*/	
 [data-plugin="link"][data-mode].zoom.normal>.head>.title{

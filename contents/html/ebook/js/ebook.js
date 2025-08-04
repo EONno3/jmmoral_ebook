@@ -81,7 +81,7 @@ DEV=(function(){
 		TURN.start(document.querySelector('#ebook'),
 		{
 			display:'double',
-			firstDisplay:'double',
+			firstDisplay:'single',
 			format:'jpg',
 			pageInput:document.querySelector('.page-input>input'),
 			pageGoto:document.querySelector('.page-input>[data-btn="go"]'),
@@ -226,6 +226,8 @@ return{
 		EXE.appType(USER.appType,'');
 		/*사용자 데이터 초기화*/
 		USER.init(USER.id.ebook);
+		
+		console.log(USER.depths);
 	},
 	load:function(){
 		/*플러그인*/
