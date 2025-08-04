@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--script type="text/javascript" src="index.js" ></script-->
+
+    <style>
+      .answer {
+        border-radius: 50px;
+        width: 1420px;
+        background-color: #c6e7f8;
+        border: 2px solid #797979;
+        margin-left: 280px;
+        padding: 20px;
+        display: flex;
+      }
+
+      .answer quizItem {
+        background-color: #fff;
+        border-radius: 30px;
+        overflow: hidden;
+        width: 424px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="활동하기">
+          <span>활동하기</span>
+          <span>2050년의 모습을 상상해 보기</span>
+        </h1>
+      </header>
+
+      <section data-ui="w:1740">
+        <!--data-tab="아이콘 타입"-->
+        <div data-skill="tab">
+          <!--data-tab="1~|file|activity"-->
+          <div data-tab="1">
+            <h2 data-question="활동하기" data-ui="LS:-3.1">
+              <span>●</span>
+              <span>
+                시대에 따라 그 시대의 특징을 표현하는 대표적인 모습이 있다. 과거의 모습을 바탕으로 2050년에 어울리는
+                과학기술의 모습을 상상하여 그림 또는 글로 표현해 보자.
+              </span>
+            </h2>
+            <div class="scroll" data-ui="h:560 pb:80 P:r">
+              <img src="res/bg.png" data-ui="w:1720" alt="" />
+              <div class="answer" data-ui="P:a r:10 t:600  ">
+                <quizItem data-id="q-1">
+                  <assessmentItem data-response-type="show">
+                    <assessFeedback>
+                      <p>
+                        <img src="res/img-1.png" alt="" data-ui="w:100%" />
+                      </p>
+                    </assessFeedback>
+                  </assessmentItem>
+                  <quizBtn data-id="q-1" data-skill="answerReset" class="center">정답</quizBtn>
+                </quizItem>
+                <quizItem data-id="q-2" data-ui="ml:50">
+                  <assessmentItem data-response-type="show">
+                    <assessFeedback>
+                      <p>
+                        <img src="res/img-2.png" alt="" data-ui="w:100%" />
+                      </p>
+                    </assessFeedback>
+                  </assessmentItem>
+                  <quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>
+                </quizItem>
+                <quizItem data-id="q-3" data-ui="ml:50">
+                  <assessmentItem data-response-type="show">
+                    <assessFeedback>
+                      <p>
+                        <img src="res/img-3.png" alt="" data-ui="w:100%" />
+                      </p>
+                    </assessFeedback>
+                  </assessmentItem>
+                  <quizBtn data-id="q-3" data-skill="answerReset" class="center">정답</quizBtn>
+                </quizItem>
+              </div>
+            </div>
+          </div>
+
+          <div data-tab="2">
+            <!--질문-->
+            <h2 data-question="1">
+              <span>1</span>
+              <span>2050년의 모습을 위와 같이 상상한 까닭은 무엇인지 이야기해 보자.</span>
+            </h2>
+            <quizItem data-id="q-4">
+              <assessmentItem data-response-type="show" data-box="종이">
+                <assessFeedback>
+                  <p>
+                    내가 상상한 2050년에는 사람들이 하늘을 나는 교통수단을 이용하여 빠르게 목적지로 이동하고 있다. 현재
+                    교통 체증과 환경 오염 문제가 심각하기 때문에 미래에는 드론을 활용한 교통수단이 보편화될 것이라고
+                    생각했다.
+                  </p>
+                </assessFeedback>
+                <quizBtn data-id="q-4" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+
+          <div data-tab="3">
+            <!--질문-->
+            <h2 data-question="2" data-ui="LS:-1">
+              <span>2</span>
+              <span>위에서 상상한 과학기술은 2050년 내가 하는 일에 어떻게 활용되고 있을까?</span>
+            </h2>
+            <quizItem data-id="q-5">
+              <assessmentItem data-response-type="show" data-box="종이">
+                <assessFeedback>
+                  <p>
+                    미래 교통 설계 전문가로서 드론 택시 경로를 계획하고 최적의 이동 경로를 찾는 인공지능 시스템을
+                    개발하고 있을 것이다.
+                  </p>
+                </assessFeedback>
+                <quizBtn data-id="q-5" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+
+          <div data-tab="4">
+            <!--질문-->
+            <h2 data-question="3">
+              <span>3</span>
+              <span>각자 상상한 미래의 모습을 모아서 ‘우리 학급이 생각하는 2050년의 모습’을 표현해 보자.</span>
+            </h2>
+            <quizItem data-id="q-6">
+              <assessmentItem data-response-type="show" data-box="종이">
+                <assessFeedback>
+                  <p>
+                    근본적인 원인을 없애기 위한 인식 개선 캠페인을 실시하고, 계급 차별을 금지하는 정책을 만들어
+                    실시한다.
+                  </p>
+                </assessFeedback>
+                <quizBtn data-id="q-6" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
