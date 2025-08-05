@@ -25,21 +25,45 @@
     <!--script type="text/javascript" src="index.js" ></script-->
 
     <style>
-      .answer {
-        border-radius: 50px;
-        width: 1420px;
-        background-color: #c6e7f8;
-        border: 2px solid #797979;
-        margin-left: 280px;
-        padding: 20px;
+      .box {
+        position: relative;
+        border-radius: 40px;
+        width: 1400px;
+        border: 2px solid #717174;
+        margin-left: auto;
+        padding: 15px;
         display: flex;
       }
 
-      .answer quizItem {
+      .box .item {
         background-color: #fff;
         border-radius: 30px;
         overflow: hidden;
+        height: 240px;
         width: 424px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .box .text-md {
+        transform: rotate(-6deg);
+				text-align: center;
+				display: block;
+				width: 280px;
+      }
+
+      .box quizitem.item {
+        height: 300px;
+      }
+      .box quizitem.item p {
+        overflow: hidden;
+        height: 300px;
       }
     </style>
   </head>
@@ -66,34 +90,65 @@
                 과학기술의 모습을 상상하여 그림 또는 글로 표현해 보자.
               </span>
             </h2>
-            <div class="scroll" data-ui="h:560 pb:80 P:r">
-              <img src="res/bg.png" data-ui="w:1720" alt="" />
-              <div class="answer" data-ui="P:a r:10 t:600  ">
-                <quizItem data-id="q-1">
+            <div class="scroll" data-ui="h:560">
+              <div class="box" data-ui="BGc:#ECF5E1">
+                <p class="P:r pa-y" data-ui="ml:-310 BG:res/과거-타이틀.png w:290 h:120">
+                  <span class="text-md" data-ui="Fw:800  LS:-2 P:a l:10 t:45">1990년대의 모습</span>
+                </p>
+                <li class="item">
+                  <img src="res/과거-1.png" alt="과거이미지" />
+                </li>
+                <li class="item" data-ui="ml:50">
+                  <img src="res/과거-2.png" alt="과거이미지" />
+                </li>
+                <li class="item" data-ui="ml:50">
+                  <img src="res/과거-3.png" alt="과거이미지" />
+                </li>
+              </div>
+              <div class="box" data-ui="mt:20  BGc:#FCDEDC">
+                <p class="title pa-y" data-ui="ml:-310 BG:res/현재-타이틀.png w:290 h:120">
+                  <span class="text-md" data-ui="Fw:800  LS:-1 P:a l:15 t:45">현재의 모습</span>
+                </p>
+                <li class="item">
+                  <img src="res/현재-1.png" alt="현재이미지" />
+                </li>
+                <li class="item" data-ui="ml:50">
+                  <img src="res/현재-2.png" alt="현재이미지" />
+                </li>
+                <li class="item" data-ui="ml:50">
+                  <img src="res/현재-3.png" alt="현재이미지" />
+                </li>
+              </div>
+              <div class="box" data-ui="mt:20 BGc:#c6e7f8 ">
+                <p class="title pa-y" data-ui="ml:-310 BG:res/미래-타이틀.png w:290 h:120">
+
+                  <span class="text-md" data-ui="Fw:800  LS:-2 P:a l:12 t:45">2050년대의 모습</span>
+                </p>
+                <quizItem data-id="q-1" class="item">
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/img-1.png" alt="" data-ui="w:100%" />
+                        <img src="res/미래-1.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
                   <quizBtn data-id="q-1" data-skill="answerReset" class="center">정답</quizBtn>
                 </quizItem>
-                <quizItem data-id="q-2" data-ui="ml:50">
+                <quizItem data-id="q-2" class="item" data-ui="ml:50">
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/img-2.png" alt="" data-ui="w:100%" />
+                        <img src="res/미래-2.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
                   <quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>
                 </quizItem>
-                <quizItem data-id="q-3" data-ui="ml:50">
+                <quizItem data-id="q-3" class="item" data-ui="ml:50">
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/img-3.png" alt="" data-ui="w:100%" />
+                        <img src="res/미래-3.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
@@ -113,9 +168,8 @@
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    내가 상상한 2050년에는 사람들이 하늘을 나는 교통수단을 이용하여 빠르게 목적지로 이동하고 있다. 현재
-                    교통 체증과 환경 오염 문제가 심각하기 때문에 미래에는 드론을 활용한 교통수단이 보편화될 것이라고
-                    생각했다.
+                    내가 상상한 2050년에는 사람들이 하늘을 나는 교통수단을 이용하여 빠르게 목적지로 이동하고 있다. 현재 교통
+                    체증과 환경 오염 문제가 심각하기 때문에 미래에는 드론을 활용한 교통수단이 보편화될 것이라고 생각했다.
                   </p>
                 </assessFeedback>
                 <quizBtn data-id="q-4" data-skill="answerReset" class="center">정답</quizBtn>
@@ -133,8 +187,8 @@
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    미래 교통 설계 전문가로서 드론 택시 경로를 계획하고 최적의 이동 경로를 찾는 인공지능 시스템을
-                    개발하고 있을 것이다.
+                    미래 교통 설계 전문가로서 드론 택시 경로를 계획하고 최적의 이동 경로를 찾는 인공지능 시스템을 개발하고
+                    있을 것이다.
                   </p>
                 </assessFeedback>
                 <quizBtn data-id="q-5" data-skill="answerReset" class="center">정답</quizBtn>
@@ -151,10 +205,9 @@
             <quizItem data-id="q-6">
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
-                  <p>
-                    근본적인 원인을 없애기 위한 인식 개선 캠페인을 실시하고, 계급 차별을 금지하는 정책을 만들어
-                    실시한다.
-                  </p>
+                  <!--<p>
+                    근본적인 원인을 없애기 위한 인식 개선 캠페인을 실시하고, 계급 차별을 금지하는 정책을 만들어 실시한다.
+                  </p>-->
                 </assessFeedback>
                 <quizBtn data-id="q-6" data-skill="answerReset" class="center">정답</quizBtn>
               </assessmentItem>

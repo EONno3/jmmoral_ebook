@@ -29,102 +29,80 @@ body.pointer #view:after{
 	#content{
 		width:1920px; height:1080px;
 		position:absolute;left:0px;top:0px;
-		background-image: url('./../ui/lesson-0.png');
 	}
-	[data-lesson="1"]>#content{background-image: url('./../ui/lesson-0.png');}
-	[data-lesson="2"]>#content{background-image: url('./../ui/lesson-1.png');}
-	[data-lesson="3"]>#content{background-image: url('./../ui/lesson-2.png');}
-	[data-lesson="4"]>#content{background-image: url('./../ui/lesson-3.png');}
-	[data-lesson="5"]>#content{background-image: url('./../ui/lesson-4.png');}
-	[data-lesson="6"]>#content{background-image: url('./../ui/lesson-5.png');}	
-	/*[data-lesson="7"]>#content{background-image: url('./../ui/lesson-3.png');}	*/
+	[data-lesson="1"]>#content{background-image: url('./../ui/lesson-1.png');}
+	[data-lesson="2"]>#content{background-image: url('./../ui/lesson-2.png');}
+	[data-lesson="3"]>#content{background-image: url('./../ui/lesson-3.png');}
+	[data-lesson="4"]>#content{background-image: url('./../ui/lesson-4.png');}	
+	
 /*========
  * 배경 설정
  =========*/		
 #head{
 	position:relative;
 	width:100%; height:67px;
-	margin-bottom: 0;
+	margin-top:37px;
 }
 					
 	#path{
 		position:relative;
 		display:inline-block;
-		font-family:'Nanum';
 	}
 		
-		#path>div{position:relative; display:inline-block; height:40px; top:15px;}
-		#path>div:nth-child(1){width:110px;}
-		#path>div:nth-child(2){width:auto;}
-		#path>div:nth-child(3){width:auto;}
+		#path>div{position:absolute;display:inline-block;height:67px;top:0;}
+		#path>div:nth-child(1){width:390px;left:0; padding-left: 70px;}
+		#path>div:nth-child(2){width:610px;left:390px; padding-left: 30px;}
+		#path>div:nth-child(3){width:730px;left:1000px; padding-left: 30px;}
 			
-			#path>div>[data-path]{line-height:40px;}
+			#path>div>[data-path]{line-height:67px;}
 			#path>div>[data-path="lesson"]{
-				font-size:42px;
+				font-size:35px;
 				font-weight:900;
-				text-align:center;
 				color:#fff;
+				height: 85px;
+				margin-top: -17px;
+				line-height: 85px;
 			}
 			#path>div>[data-path="chapter"]{
-				font-size:30px;
+				font-size:24px;
 				font-weight:900;
-				padding:0 30px;
+				
 			}
 			#path>div>[data-path="corner"]{
-				border-left:2px solid #e3f1ed;
-				font-size:26px;
-				font-weight:bold;
-				padding:0 30px;
+				font-size:24px;
+				font-weight:900;
 			}
-			
-			body.single #path>div>[data-path="corner"]{
-				display:none !important;
-			}
-			
+
 	#page{
-		position:absolute;
-		right:0px;top:0px;
-		width:300px;height:68px;
-	}
-	#page>.pageBox{
 		cursor:pointer;
 		position:absolute;
-		left:50%;top:15px;
-		transform:translateX(-50%);
-		display:inline-block;
+		right:50px;top:15px;
 		
-		width:210px;
+		display:inline-block;
+		padding:0 20px;
     	height:36px;
 		
-		/*background-color:#257272;*/
+		background-color:#134826;
 		border-radius:100px;
+		
+		font-size:18px;
+		font-weight:normal;
+		line-height:38px;
+		color:#fff;
+		letter-spacing:-1px;
 	}
-		#page>.pageBox>p{
-			position:relative;
-			padding:0 20px;
-			text-align:right;
-			
-			font-family:'Tmoney';
-			font-size:20px;
-			font-weight:normal;
-			line-height:38px;
-			color:#fff;
-			letter-spacing:0px;
-		}
 		#page .icon{
 			position:relative;
-			display:none;
-			width:20px; height:22px;
+			display: inline-block;
+			width:15px; height:20px;
 			background-image: url('./../ui/icons/icon-book.png');
 			font-size:0;
 			margin-right:5px;
-			position:absolute; left:18px;top:6px;
+			top:6px;
 		}
-		
 		#page .page{
-			position:relative; top:0px;
-			font-family:'Tmoney';
-			font-size:20px;
+			position:relative;
+			font-size:22px;
 			font-weight:bold;
 		}
 		#page:hover{
@@ -133,22 +111,22 @@ body.pointer #view:after{
 
 #body{
 	position:relative;
-	width:1920px; height:953px;
+	width:1920px; height:940px;
 }
 	#body>iframe{
-		width:1920px; height:953px;
+		width:1920px; height:940px;
 		position:absolute;left:0px; top:0px;
 	}
 	
 
 #foot{
 	position:relative;
-	width:100%; height:60px;
+	width:100%; height:35px;
 }
 
 	#nav{
 		display:inline-block;
-		position:absolute;right:40px;top:12px;
+		position:absolute;right:40px;top:-14px;
 	}
 	#nav>li{display:inline-block;}
 	#nav>li+li{margin-left:14px;}
