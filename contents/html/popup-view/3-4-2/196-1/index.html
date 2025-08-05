@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--script type="text/javascript" src="index.js" ></script-->
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="활동하기">
+          <span>활동하기</span>
+          <span>데이터들이 나를 알고 있다</span>
+        </h1>
+      </header>
+
+      <section>
+        <!--data-tab="아이콘 타입"-->
+        <div data-skill="tab">
+          <!--data-tab="1~|file|activity"-->
+          <div data-tab="1">
+            <div data-ui="Ta:center mt:30">
+              <img
+                src="res/img-1.png"
+                alt="공항 등에서 얼굴을 인식하여 자동으로 출입국 처리가 되는 편리함,일상생활에서 나의 정보가 노출될 수 있다는 불안감"
+              />
+            </div>
+          </div>
+
+          <div data-tab="2">
+            <!--질문-->
+
+            <h2 data-question="활동하기">
+              <span>●</span>
+              <span>나의 생활이 데이터로 분석될 때 나에게 어떤 영향이 있을까?</span>
+            </h2>
+            <quizItem data-id="q-1" data-table="녹색">
+              <table>
+                <colgroup>
+                  <col data-ui="w:24%" />
+                  <col />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th>긍정적 영향</th>
+                    <td>
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <span>
+                            쇼핑이나 스트리밍 플랫폼에서 취향에 맞는 것을 맞춤형으로 추천받을 수 있고, 건강
+                            데이터를 활용하면 나에게 적합한 건강 관리 방안을 제공받을 수 있다.
+                          </span>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>부정적 영향</th>
+                    <td>
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <span>
+                            내가 동의하지 않은 정보가 수집되거나, 사생활이 침해될 위험이 있다. 또한 데이터가
+                            잘못 분석될 경우 나에 대한 오해가 생길 수 있다.
+                          </span>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <quizBtn data-id="q-1" data-skill="answerReset" class="center" data-ui="ml:100">정답</quizBtn>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

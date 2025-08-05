@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--script type="text/javascript" src="index.js" ></script-->
+    <style>
+      .check {
+        display: inline-block;
+        width: 140px;
+        height: 95px;
+        border: 10px solid #655fff;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="활동하기">
+          <span>활동하기</span>
+          <span>로봇 심판의 등장</span>
+        </h1>
+      </header>
+
+      <section>
+        <!--data-tab="아이콘 타입"-->
+        <div data-skill="tab">
+          <!--data-tab="1~|file|activity"-->
+          <div data-tab="1">
+            <h2 data-question="활동하기">
+              <span>●</span>
+              <span>다음 글을 읽고 구조적 폭력에 대해 생각해 보자.</span>
+            </h2>
+            <div data-box="녹색" data-ui="p:30 h:640 LH:92 LS:-0.5">
+              <div class="scroll">
+                <div data-ui="w:560 A:r ml:30 mt:30">
+                  <img src="res/img-1.png" alt="관련이미지" data-ui="w:560" />
+
+                  <div class="com-flex" data-ui="mt:20 Fs:26 LH:35">
+                    <span><img src="res/caption.png" alt="화살표" data-ui="mr:5 mt:2 w:30" /></span>
+                    <span class="col-1">축구 경기에서 비디오 보조 심판(VAR)을 확인하고 있는 심판</span>
+                  </div>
+                </div>
+                <p>
+                  야구 경기에서 가장 기본이라고 할 수 있는 스트라이크와 볼 판정에 대하여 로봇이 판정을 내리는 기술이
+                  개발되었다. 또한 2022 카타르 월드컵에서는 축구 경기에 공정성을 더할 수 있도록 비디오 보조 심판 기술을 넘어
+                  ‘오프사이드 판독 기술’을 도입하였다. 과학기술을 활용하여 오프사이드를 즉각적으로 판단 하는 장치를 마련한
+                  것이다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div data-tab="2">
+            <!--질문-->
+            <h2 data-question="1" data-ui="LS:-1">
+              <span>1</span>
+              <span>스포츠 경기에 로봇 심판을 도입하는 것에 대한 자신의 의견을 이야기해 보자.</span>
+            </h2>
+            <quizItem data-id="q-1">
+              <assessmentItem data-response-type="show" data-box="종이" data-ui="h:336">
+                <p class="bullet">
+                  나는 로봇 심판에
+                  <span data-ui="Ta:center">(&nbsp;찬성&nbsp;/&nbsp;반대&nbsp;)</span>
+                  한다.
+                </p>
+                <div class="bullet com-flex">
+                  까닭 :
+                  <div class="col-1" data-ui="ml:20">
+                    <assessFeedback>
+                      <i class="check" data-ui="P:a l:260 t:-93 "></i>
+                      <p>
+                        인간 심판의 판정 실수로 인해 경기 결과에 영향을 미치는 사례가 많다. 로봇 심판 도입을 통해 공정한
+                        판정을 보장할 수 있다.
+                      </p>
+                    </assessFeedback>
+                  </div>
+                </div>
+                <quizBtn data-id="q-1" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+
+          <div data-tab="3">
+            <!--질문-->
+            <h2 data-question="2">
+              <span>2</span>
+              <span>친구들과 의견을 나누고, 찬성 측과 반대 측의 근거를 정리하여 써 보자.</span>
+            </h2>
+
+            <quizItem data-id="q-2" data-table="베이지">
+              <table>
+                <colgroup>
+                  <col data-ui="w:50%" />
+                  <col data-ui="w:50%" />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th>찬성 측</th>
+                    <th>반대 측</th>
+                  </tr>
+                  <tr>
+                    <td class="va_t">
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <p class="bullet">판정의 공정성과 정확성이 향상된다.</p>
+                          <p class="bullet">인간 심판의 주관적 편견이나 실수로 인한 논란이 줄어든다.</p>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                    <td class="va_t">
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <p class="bullet" data-ui="LS:-1">모든 종목에 도입하기에는 비용이 많이 든다.</p>
+                          <p class="bullet">
+                            기술적 오류나 오작동 시 판정
+                            <br />
+                            신뢰도가 오히려 저하될 위험이 있다.
+                          </p>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <quizBtn data-id="q-2" data-skill="answerReset" class="center" data-ui="mt:50">정답</quizBtn>
+            </quizItem>
+          </div>
+
+          <div data-tab="4">
+            <!--질문-->
+            <h2 data-question="3">
+              <span>3</span>
+              <span>로봇 심판의 도입이 필요한 스포츠 종목이나 분야에는 어떤 것이 있을지 그 까닭과 함께 이야기해 보자.</span>
+            </h2>
+
+            <quizItem data-id="q-3" data-table="녹색">
+              <table>
+                <colgroup>
+                  <col data-ui="w:50%" />
+                  <col data-ui="w:50%" />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th data-ui="LS:-1 LH:65">로봇 심판 도입이 필요한 종목 <br>(분야)과 까닭</th>
+                    <th data-ui="LS:-1 LH:65">로봇 심판 도입이 불필요한 종목 <br>(분야)과 까닭</th>
+                  </tr>
+                  <tr>
+                    <td class="va_t">
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <p class="bullet">종목: 테니스</p>
+                          <p class="bullet">
+                            까닭: 공이 라인을 넘었는지 여부에 대해 빠르고 명확한 판정을 내려 경기 흐름을 방해하지 않는다.
+                          </p>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                    <td class="va_t">
+                      <assessmentitem data-response-type="show">
+                        <assessfeedback>
+                          <p class="bullet">종목: 체조</p>
+                          <p class="bullet">
+                            까닭: 체조는 선수의 창의성과 표현력이 점수에 영향을 미치기 때문에 인간 심판의 주관적 판단이
+                            필요하다.
+                          </p>
+                        </assessfeedback>
+                      </assessmentitem>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <quizBtn data-id="q-3" data-skill="answerReset" class="center" data-ui="mt:50">정답</quizBtn>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
