@@ -36,6 +36,9 @@ small {
   font-family: 'Paper';
 }
 
+.ff-3{
+	font-family: 'Tmoney';
+}
 p > b {
   font-family: 'Tmoney';
   font-size: 58px;
@@ -228,23 +231,23 @@ header [data-subject] {
   background-image: url('../../[res]/titles/중단원 마무리 정리하기.png');
 }
 [data-subject='대단원 마무리'] > span:nth-child(1) {
-  width: 475px;
-  height: 100px;
+  width: 479px;
+  height: 101px;
   background-image: url('../../[res]/titles/대단원 마무리.png');
 }
 [data-subject='대단원 마무리-2'] > span:nth-child(1) {
-  width: 475px;
-  height: 100px;
+  width: 479px;
+  height: 101px;
   background-image: url('../../[res]/titles/대단원 마무리-2.png');
 }
 [data-subject='대단원 마무리-3'] > span:nth-child(1) {
-  width: 475px;
-  height: 100px;
+  width: 479px;
+  height: 101px;
   background-image: url('../../[res]/titles/대단원 마무리-3.png');
 }
 [data-subject='대단원 마무리-4'] > span:nth-child(1) {
-  width: 475px;
-  height: 100px;
+  width: 479px;
+  height: 101px;
   background-image: url('../../[res]/titles/대단원 마무리-4.png');
 }
 
@@ -1291,6 +1294,10 @@ table th.round p {
 }
 [data-table='녹색'] table th.round p {
   background-color: #edf4dc;
+}
+
+[data-table='파랑'] table th.round p {
+  background-color: #C8E9F2;
 }
 [data-table='베이지'] table th.round p {
   background-color: #ebd6b5;

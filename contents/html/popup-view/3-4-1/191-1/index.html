@@ -53,9 +53,9 @@
       }
       .box .text-md {
         transform: rotate(-6deg);
-				text-align: center;
-				display: block;
-				width: 280px;
+        text-align: center;
+        display: block;
+        width: 280px;
       }
 
       .box quizitem.item {
@@ -64,6 +64,13 @@
       .box quizitem.item p {
         overflow: hidden;
         height: 300px;
+      }
+
+      [data-tab='4'] [data-response-type='show'] assessFeedback{
+				display: none;
+      }
+      [data-tab='4'] [data-state] [data-response-type='show'] assessFeedback {
+				display: block;
       }
     </style>
   </head>
@@ -86,8 +93,8 @@
             <h2 data-question="활동하기" data-ui="LS:-3.1">
               <span>●</span>
               <span>
-                시대에 따라 그 시대의 특징을 표현하는 대표적인 모습이 있다. 과거의 모습을 바탕으로 2050년에 어울리는
-                과학기술의 모습을 상상하여 그림 또는 글로 표현해 보자.
+                시대에 따라 그 시대의 특징을 표현하는 대표적인 모습이 있다. 과거의 모습을 바탕으로 2050년에
+                어울리는 과학기술의 모습을 상상하여 그림 또는 글로 표현해 보자.
               </span>
             </h2>
             <div class="scroll" data-ui="h:560">
@@ -121,14 +128,13 @@
               </div>
               <div class="box" data-ui="mt:20 BGc:#c6e7f8 ">
                 <p class="title pa-y" data-ui="ml:-310 BG:res/미래-타이틀.png w:290 h:120">
-
                   <span class="text-md" data-ui="Fw:800  LS:-2 P:a l:12 t:45">2050년대의 모습</span>
                 </p>
                 <quizItem data-id="q-1" class="item">
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/미래-1.png" alt="미래이미지" />
+                        <img src="res/택시1.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
@@ -138,7 +144,7 @@
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/미래-2.png" alt="미래이미지" />
+                        <img src="res/도우미1.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
@@ -148,7 +154,7 @@
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
                       <p>
-                        <img src="res/미래-3.png" alt="미래이미지" />
+                        <img src="res/스마트팜2.png" alt="미래이미지" />
                       </p>
                     </assessFeedback>
                   </assessmentItem>
@@ -168,8 +174,9 @@
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    내가 상상한 2050년에는 사람들이 하늘을 나는 교통수단을 이용하여 빠르게 목적지로 이동하고 있다. 현재 교통
-                    체증과 환경 오염 문제가 심각하기 때문에 미래에는 드론을 활용한 교통수단이 보편화될 것이라고 생각했다.
+                    내가 상상한 2050년에는 사람들이 하늘을 나는 교통수단을 이용하여 빠르게 목적지로 이동하고
+                    있다. 현재 교통 체증과 환경 오염 문제가 심각하기 때문에 미래에는 드론을 활용한 교통수단이
+                    보편화될 것이라고 생각했다.
                   </p>
                 </assessFeedback>
                 <quizBtn data-id="q-4" data-skill="answerReset" class="center">정답</quizBtn>
@@ -187,8 +194,8 @@
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    미래 교통 설계 전문가로서 드론 택시 경로를 계획하고 최적의 이동 경로를 찾는 인공지능 시스템을 개발하고
-                    있을 것이다.
+                    미래 교통 설계 전문가로서 드론 택시 경로를 계획하고 최적의 이동 경로를 찾는 인공지능
+                    시스템을 개발하고 있을 것이다.
                   </p>
                 </assessFeedback>
                 <quizBtn data-id="q-5" data-skill="answerReset" class="center">정답</quizBtn>
@@ -200,17 +207,18 @@
             <!--질문-->
             <h2 data-question="3">
               <span>3</span>
-              <span>각자 상상한 미래의 모습을 모아서 ‘우리 학급이 생각하는 2050년의 모습’을 표현해 보자.</span>
+              <span>
+                각자 상상한 미래의 모습을 모아서 ‘우리 학급이 생각하는 2050년의 모습’을 표현해 보자.
+              </span>
             </h2>
             <quizItem data-id="q-6">
-              <assessmentItem data-response-type="show" data-box="종이">
-                <assessFeedback>
-                  <!--<p>
-                    근본적인 원인을 없애기 위한 인식 개선 캠페인을 실시하고, 계급 차별을 금지하는 정책을 만들어 실시한다.
-                  </p>-->
-                </assessFeedback>
-                <quizBtn data-id="q-6" data-skill="answerReset" class="center">정답</quizBtn>
-              </assessmentItem>
+              <div class="scroll">
+                <assessmentItem data-response-type="show" data-ui="p:0 w:864 mx:auto h:640 mt:-60 " data-box="녹색">
+                  <assessFeedback><img src="res/미래도시4.png" alt="미래도시" /></assessFeedback>
+
+                  <quizBtn data-id="q-6" data-skill="answerReset" class="center">정답</quizBtn>
+                </assessmentItem>
+              </div>
             </quizItem>
           </div>
         </div>

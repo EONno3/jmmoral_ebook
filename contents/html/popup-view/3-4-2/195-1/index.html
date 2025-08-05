@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+
+    <style>
+      .img-area {
+        position: relative;
+        padding: 30px;
+        border-radius: 30px;
+        overflow: hidden;
+        background-size: contain !important;
+        background-position: right 0;
+        background-color: #fff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header data-ui="w:1740">
+        <!--주제-->
+        <h1 data-subject="탐구" class="com-flex">
+          <span>탐구</span>
+          <span data-ui="LS:-3 px:30 Fs:46" class="">
+            ‘내 인생의 중요한 문제’에 대하여 적절한 답을 해 주는 검색 기술이 더 발전하면
+          </span>
+        </h1>
+      </header>
+
+      <section data-ui="w:1740">
+        <div data-skill="tab">
+          <div data-tab="1">
+            <div data-box="라인" data-ui="p:30 h:700">
+              <div class="scroll">
+                <div class="img-area" data-ui="BG:res/bg.png">
+                  <img src="res/img-1.png" alt="" />
+                </div>
+                <p data-ui="mt:20">
+                  만약 인공지능과 데이터 분석 기술, 학습 기술 이 앞으로 더 발전한다면, 전자 우편, 인터넷, 사회
+                  관계망 서비스, 각종 스마트 기기 등을 통해 내가 입력한 정보의 특징을 바탕으로 종합하여
+                  인공지능이 나에게 맞춤형 검색 서비스를 제공해 줄 수 있다.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div data-tab="2">
+            <!--질문-->
+            <h2 data-question="탐구">
+              <span>●</span>
+              <span>
+                위와 같이 ‘내 인생의 중요한 문제’의 질문에 답을 해 주는 검색 기술을 이용한다면 우리의 삶은
+                어떤 영향을 받을지 생각해 보자.
+              </span>
+            </h2>
+
+            <quizItem data-id="q-1" data-table="파랑">
+              <table data-ui="h:100%">
+                <colgroup>
+                  <col style="width: 24%" />
+                  <col style="width: auto" />
+                </colgroup>
+                <tr>
+                  <th class="ff-1 round">
+                    <p class="text" data-ui="center">긍정적 영향</p>
+                  </th>
+                  <td data-ui="LS:-1 h:260">
+                    <assessmentItem data-response-type="show">
+                      <assessFeedback>
+                        <span data-ui="LH:70">
+                          검색 기술을 통해 필요한 정보를 빠르고 정확하게 얻을 수 있어서 중요한 결정을 내리거나
+                          문제를 해결하는 데 도움을 받을 수 있다.
+                        </span>
+                      </assessFeedback>
+                    </assessmentItem>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="ff-1 round">
+                    <p class="text" data-ui="center">부정적 영향</p>
+                  </th>
+                  <td data-ui="LS:-1 h:260">
+                    <assessmentItem data-response-type="show">
+                      <assessFeedback>
+                        <span data-ui="LH:70">
+                          검색 기술에 지나치게 의존하면 스스로 사고하거나 판단하는 능력이 약해질 수 있다.
+                        </span>
+                      </assessFeedback>
+                    </assessmentItem>
+                  </td>
+                </tr>
+              </table>
+              <quizBtn data-id="q-1" data-skill="answerReset" class="center" data-ui="ml:150">정답</quizBtn>
+            </quizItem>
+          </div>
+          <div data-tab="3">
+            <!--질문-->
+            <h2 data-question="탐구">
+              <span>●</span>
+              <span>위와 같은 기술을 이용할 때, 물어보고 싶은 질문과 그 까닭을 써 보자.</span>
+            </h2>
+
+            <quizItem data-id="q-2">
+              <assessmentItem data-response-type="show" data-box="종이" data-ui="h:336">
+                <assessFeedback>
+                  <p>
+                    나의 관심사를 바탕으로 미래 계획에 필요한 구체적인 방법을 알고 싶기 때문에 좋아하는
+                    분야에서 성공 하려면 어떤 준비가 필요할지 질문할 것이다.
+                  </p>
+                </assessFeedback>
+                <quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
