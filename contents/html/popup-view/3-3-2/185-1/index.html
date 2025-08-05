@@ -22,6 +22,8 @@
     <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
     <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
     <!-- VIEW -->
+    <script type="text/javascript" src="../../[src]/js/jquery-1.12.4.min.js"></script>
+
     <!--script type="text/javascript" src="index.js" ></script-->
 
     <style>
@@ -38,7 +40,12 @@
         font-size: 35px;
         font-weight: 800;
         text-align: center;
+        cursor: pointer;
       }
+      .item.click {
+        border-color: #666;
+      }
+
       .item:not(:first-child) {
         margin-top: 20px;
       }
@@ -51,12 +58,26 @@
       }
       .item.bg {
         background-color: #fff9de;
-        z-index: -1;
       }
 
       .item.bg::before {
         right: auto;
         left: -40px;
+      }
+      .WrongImg {
+        display: none;
+      }
+      .line {
+        z-index: 1;
+      }
+      .line path {
+        transition: 0.4s linear;
+        opacity: 0;
+      }
+      .line path.on {
+        opacity: 1;
+        transition: stroke-dashoffset 0.4s linear;
+        stroke-dashoffset: 0 !important;
       }
     </style>
   </head>
@@ -76,25 +97,20 @@
         <div data-skill="tab">
           <!--data-tab="1~|file|activity"-->
           <div data-tab="1">
-            <h2 data-question="활동하기">
-              <span>●</span>
-              <span>다음 글을 읽고 구조적 폭력에 대해 생각해 보자.</span>
-            </h2>
-            <div data-box="녹색" data-ui="h:640 LH:92 LS:-0.5">
+            <div data-box="녹색" data-ui="h:690 LS:-1">
               <div class="scroll">
-                <img src="res/img-1.png" alt="관련이미지" data-ui="w:530 A:r ml:30 mt:-13" />
+                <img src="res/img-1.png" alt="관련이미지" data-ui="w:530 A:r ml:30 mt:20" />
                 <p>
-                  매년 11월 19일은 국제 연합(UN)이 정한 ‘세계 화장실의 날(World Toilet Day)’이다. 배설과 관련된 인류의
-                  위생 문제 전반에 대해 세계인이 인식을 공유하고 개선해 나가자는 취지로 정한 날이다. 2001년 싱가포르
-                  활동가 잭 심이 ‘세계 화장실 기구(WTO)’를 설립했고, 2013년 국제 연합이 ‘세계 화장실의 날’을 공식
-                  지정했다.
+                  매년 11월 19일은 국제 연합(UN)이 정한 ‘세계 화장실의 날(World Toilet Day)’이다. 배설과 관련된 인류의 위생
+                  문제 전반에 대해 세계인이 인식을 공유하고 개선해 나가자는 취지로 정한 날이다. 2001년 싱가포르 활동가 잭
+                  심이 ‘세계 화장실 기구(WTO)’를 설립했고, 2013년 국제 연합이 ‘세계 화장실의 날’을 공식 지정했다.
                 </p>
                 <p>
                   화장실과 관련하여 인류가 당면한 가장 시급한 문제는 화장실 자체의 확보이다. 세계 보건 기구와 유니세프의
                   조사에 따르면, 2017년 기준 8억 9,200만 명이 화장실 없이 개방 된 장소에서 용변을 본다. 배설물 정화·수거
-                  시설은 당연히 없다. 물과 토양이 오염되고 각종 질병과 감염증이 발생할 수 있다. 그뿐만 아니라 용변을
-                  보는 모습이 노출될 것을 우려해 사용자가 은밀한 곳으로 이동해 용변을 볼 경우 범죄의 표적이 될 수 있다.
-                  결국 화장실 문제는 보건을 넘어 지구 환경 문제, 그리고 인간 존엄성의 문제까지 연결된다.
+                  시설은 당연히 없다. 물과 토양이 오염되고 각종 질병과 감염증이 발생할 수 있다. 그뿐만 아니라 용변을 보는
+                  모습이 노출될 것을 우려해 사용자가 은밀한 곳으로 이동해 용변을 볼 경우 범죄의 표적이 될 수 있다. 결국
+                  화장실 문제는 보건을 넘어 지구 환경 문제, 그리고 인간 존엄성의 문제까지 연결된다.
                 </p>
                 <p data-ui="Fs:45  Ta:r">- 『한국일보』, 2018. 11. 19</p>
               </div>
@@ -106,43 +122,86 @@
             <h2 data-question="1">
               <span>1</span>
               <span>
-                지구 공동체의 다양한 문제에 대해 국제 연합과 유네스코는 여러 기념일을 지정했다. 아래 날짜에 맞는
-                기념일을 찾아서 선으로 연결해 보자.
+                지구 공동체의 다양한 문제에 대해 국제 연합과 유네스코는 여러 기념일을 지정했다. 아래 날짜에 맞는 기념일을
+                찾아서 선으로 연결해 보자.
               </span>
             </h2>
-            <div class="quiz-area" data-ui="ml:100">
+            <div class="quiz-area matching_quiz" data-ui="ml:150">
               <ul class="list">
-                <li class="item">
+                <li class="item BtnItem" data-answer="q-4">
                   3월 23일
-                  <span class="line" data-ui="P:a l:416 t:26">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="386" height="277" viewBox="0 0 386 277" fill="none">
-                      <path d="M3 3L383.5 274.5" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                  <span class="line" data-ui="P:a l:424 t:27">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="364" height="283" viewBox="0 0 364 283" fill="none">
+                      <path d="M3 2.6875L361 279.564" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
                     </svg>
                   </span>
                 </li>
-                <li class="item">4월7일</li>
-                <li class="item">4월22일</li>
-                <li class="item">5월둘째주토요일</li>
-                <li class="item">6월20일</li>
-                <li class="item">8월22일</li>
-                <li class="item">10월17일</li>
+                <li class="item BtnItem" data-answer="q-7">
+                  4월7일
+
+                  <span class="line" data-ui="P:a l:424 t:27">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="359" height="462" viewBox="0 0 359 462" fill="none">
+                      <path d="M2.98438 3.10938L355.998 458.843" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item BtnItem" data-answer="q-1">
+                  4월22일
+                  <span class="line" data-ui="P:a l:424 t:-152">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="364" height="189" viewBox="0 0 364 189" fill="none">
+                      <path d="M3 185.891L361 2.50781" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item BtnItem" data-answer="q-6">
+                  5월둘째주토요일
+                  <span class="line" data-ui="P:a l:424 t:27">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="364" height="188" viewBox="0 0 364 188" fill="none">
+                      <path d="M3 2.85938L361 185.334" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item BtnItem" data-answer="q-2">
+                  6월20일
+                  <span class="line" data-ui="P:a l:424 t:-241">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="361" height="277" viewBox="0 0 361 277" fill="none">
+                      <path d="M2.99219 274.275L358.001 2.83203" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item BtnItem" data-answer="q-5">
+                  8월22일
+                  <span class="line" data-ui="P:a l:424 t:-63">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="364" height="99" viewBox="0 0 364 99" fill="none">
+                      <path d="M3 96.0562L361 3.45703" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
+                <li class="item BtnItem" data-answer="q-3">
+                  10월17일
+                  <span class="line" data-ui="P:a l:424 t:-331">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="364" height="369" viewBox="0 0 364 369" fill="none">
+                      <path d="M3 366.119L361 2.98438" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </li>
               </ul>
 
-              <ul class="list" data-ui="ml:428">
-                <li class="item bg">지구의날</li>
-                <li class="item bg">세계난민의날</li>
-                <li class="item bg">국제빈곤퇴치의날</li>
-                <li class="item bg">세계기상의날</li>
-                <li class="item bg">에너지의날</li>
-                <li class="item bg">세계기상의날</li>
-                <li class="item bg">세계기상의날</li>
+              <ul class="list" data-ui="ml:417">
+                <li class="item bg BtnTarget" data-answer="q-1">지구의날</li>
+                <li class="item bg BtnTarget" data-answer="q-2">세계난민의날</li>
+                <li class="item bg BtnTarget" data-answer="q-3">국제빈곤퇴치의날</li>
+                <li class="item bg BtnTarget" data-answer="q-4">세계기상의날</li>
+                <li class="item bg BtnTarget" data-answer="q-5">에너지의날</li>
+                <li class="item bg BtnTarget" data-answer="q-6">세계공정무역의날</li>
+                <li class="item bg BtnTarget" data-answer="q-7">세계보건의날</li>
               </ul>
             </div>
-            <img src="res/wrong.png" alt="오답" data-ui="P:a r:0 t:51" />
+            <img src="res/wrong.png" alt="오답" class="WrongImg" data-ui="P:a r:30 t:51" />
             <img
               src="res/character.png"
               alt="달력에 기념일을 표시해두고 지구 공동체를 좀 더 생각했으면 좋겠어!"
-              data-ui="P:a r:0 t:400"
+              data-ui="P:a r:30 t:400"
             />
           </div>
 
@@ -156,8 +215,8 @@
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    나는 ‘국제 빈곤 퇴치의 날’에 국제 빈곤 문제를 해결하는 데 도움이 되기 위해 1년 동안 조금씩 돈을 모아
-                    국제 연합 아동 기금(유니세프)에 기부할 것 이다.
+                    나는 ‘국제 빈곤 퇴치의 날’에 국제 빈곤 문제를 해결하는 데 도움이 되기 위해 1년 동안 조금씩 돈을 모아 국제
+                    연합 아동 기금(유니세프)에 기부할 것 이다.
                   </p>
                 </assessFeedback>
                 <quizBtn data-id="q-3" data-skill="answerReset" class="center">정답</quizBtn>
@@ -167,5 +226,52 @@
         </div>
       </section>
     </main>
+
+    <script>
+      $(function () {
+        // 초기설정
+        $('path').each(function () {
+          var length = this.getTotalLength();
+          $(this).css({
+            'stroke-dasharray': length,
+            'stroke-dashoffset': length
+          });
+        });
+
+        var selectId = null;
+
+        $('.matching_quiz .BtnItem').on('click', function () {
+          // 이미 맞춘 것 선택 불가
+          if ($(this).hasClass('done')) return;
+
+          var answer = $(this).data('answer');
+          selectId = answer;
+
+          $(this).addClass('click').siblings().removeClass('click');
+        });
+
+        $('.BtnTarget').on('click', function () {
+          if (!selectId) return;
+
+          var answer = $(this).data('answer');
+
+          if (selectId === answer) {
+            // 정답
+            $('.WrongImg').hide();
+
+            var $item = $(".BtnItem[data-answer='" + selectId + "']");
+            $item.find('path').addClass('on');
+
+            $item.addClass('done');
+            $(this).addClass('done');
+            $item.removeClass('click');
+            selectId = null;
+          } else {
+            // 오답
+            $('.WrongImg').show();
+          }
+        });
+      });
+    </script>
   </body>
 </html>
