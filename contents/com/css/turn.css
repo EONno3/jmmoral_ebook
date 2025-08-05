@@ -59,19 +59,20 @@
 		height:22px;
 		line-height:20px;
 		/*padding-inline: 5px;*/
-		border:1.5px solid #1b6519;
-		background-color:#fff;
-		border-radius: 0px 4px 4px 0;
+		border:1.5px solid #83c21b;
+		background-color:#83c21b !important;
+		border-radius: 0px 11px 11px 0px;
 		text-align:center;
 		font-size: 12px;
 		letter-spacing: -1px;
 		font-weight:800;
-		color:#269824;
+		color:#fff !important; 
 	}
 		.TURN [data-tip]:hover>.tooltip,
 		.TURN .turn-icon:hover>.tooltip{
 			border-color:#1b6519 ;
-			color:#1b6519;
+			background-color:#1b6519 !important; 
+			color:#fff !important; 
 		}
 	
 	.TURN [data-tip="자료"]>.tooltip{
@@ -88,10 +89,16 @@
 		width: 85px;
 	}
 	.TURN [data-tip="대단원 수행 평가"]>.tooltip,
-	.TURN [data-tip="스스로 점검하기"]>.tooltip,
 	.TURN [data-tip="중단원 수행 평가"]>.tooltip,
 	.TURN [data-tip="중단원 형성 평가"]>.tooltip {
 		width: 95px;
+	}
+	.TURN [data-tip="스스로 점검하기"]>.tooltip {
+    width: 65px !important;
+    font-size: 9px !important;
+    letter-spacing: -1.5px !important;
+    height: 20px !important;
+    line-height: 18px !important;
 	}
 	.TURN [data-tip="스스로 점검하기_텍스트포함"]>.tooltip {
 		width: 155px;
