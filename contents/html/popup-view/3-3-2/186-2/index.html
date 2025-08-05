@@ -72,11 +72,14 @@
       }
 
       .word img {
-        width: 100%;
+        max-width: 100%;
       }
 
       .cell.hover {
         border-color: #000;
+      }
+      .correct-img {
+        display: none;
       }
       /*
 		.cell.done::after {
@@ -102,21 +105,16 @@
         background-color: rgba(224, 224, 224, 0.7);
         background: url(res/mark.png) no-repeat center / auto 100%;
       }
-
-      .bingo {
-        display: flex;
-        flex-wrap: wrap;
+      table.bingo tr > * + * {
+        border-left: none;
       }
-
-      .bingo .cell {
+      table.bingo td {
+        border-bottom: none;
+        padding: 0px;
+        text-align: center;
         position: relative;
         width: 25%;
-        height: 159px;
-        /*border: 1px dashed #000;*/
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
+        height: 158px;
       }
     </style>
   </head>
@@ -193,95 +191,44 @@
 
         <div class="scroll" data-ui="h:850 P:a r:20 t:-190">
           <div data-ui="BG:res/빙고.png  w:724 h:1023 ">
-            <ul class="bingo" data-ui="P:r t:345 l:30 w:670 h:640">
-              <li class="cell" data-name="cel1_1"></li>
-              <li class="cell" data-name="cel1_2"></li>
-              <li class="cell" data-name="cel1_3"></li>
-              <li class="cell" data-name="cel1_4"></li>
-              <li class="cell" data-name="cel2_1"></li>
-              <li class="cell" data-name="cel2_2"></li>
-              <li class="cell" data-name="cel2_3"></li>
-              <li class="cell" data-name="cel2_4"></li>
-              <li class="cell" data-name="cel3_1"></li>
-              <li class="cell" data-name="cel3_2"></li>
-              <li class="cell" data-name="cel3_3"></li>
-              <li class="cell" data-name="cel3_4"></li>
-              <li class="cell" data-name="cel4_1"></li>
-              <li class="cell" data-name="cel4_2"></li>
-              <li class="cell" data-name="cel4_3"></li>
-              <li class="cell" data-name="cel4_4"></li>
-            </ul>
-          </div>
+            <i class="default-img" data-ui="P:a r:30 t:0"><img src="res/default.png" alt="기본" /></i>
+            <!-- 빙고 달성시 노출 -->
+            <i class="correct-img" data-ui="P:a r:20 t:-10"><img src="res/correct.png" alt="빙고" /></i>
+            <table class="bingo default" data-ui="P:r t:345 l:30 w:670 h:640">
+              <tbody>
+                <tr>
+                  <td class="cell" data-name="cel1_1"></td>
+                  <td class="cell" data-name="cel1_2"></td>
+                  <td class="cell" data-name="cel1_3"></td>
+                  <td class="cell" data-name="cel1_4"></td>
+                </tr>
+                <tr>
+                  <td class="cell" data-name="cel2_1"></td>
+                  <td class="cell" data-name="cel2_2"></td>
+                  <td class="cell" data-name="cel2_3"></td>
+                  <td class="cell" data-name="cel2_4"></td>
+                </tr>
+                <tr>
+                  <td class="cell" data-name="cel3_1"></td>
+                  <td class="cell" data-name="cel3_2"></td>
+                  <td class="cell" data-name="cel3_3"></td>
+                  <td class="cell" data-name="cel3_4"></td>
+                </tr>
 
-          <!-- 빙고   -->
-          <div data-ui="BG:res/빙고.png  w:724 h:1023 ">
-            <ul class="bingo" data-ui="P:r t:345 l:30 w:670 h:640">
-              <li class="cell done on" data-name="cel1_1">
-                <span class="word" id="6"><img src="res/word-6.png" alt="" /></span>
-                <span class="mark pa-center"><img src="res/mark.png" alt="마크" /></span>
-              </li>
-              <li class="cell done" data-name="cel1_2">
-                <span class="word" id="7"><img src="res/word-7.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel1_3">
-                <span class="word" id="4"><img src="res/word-4.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel1_4">
-                <span class="word" id="9"><img src="res/word-9.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel2_1">
-                <span class="word" id="13"><img src="res/word-13.png" alt="" /></span>
-              </li>
-              <li class="cell done on" data-name="cel2_2">
-                <span class="word" id="14"><img src="res/word-14.png" alt="" /></span>
-                <span class="mark pa-center"><img src="res/mark.png" alt="마크" /></span>
-              </li>
-              <li class="cell done" data-name="cel2_3">
-                <span class="word" id="3"><img src="res/word-3.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel2_4">
-                <span class="word" id="8"><img src="res/word-8.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel3_1">
-                <span class="word" id="5"><img src="res/word-5.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel3_2">
-                <span class="word" id="17"><img src="res/word-17.png" alt="" /></span>
-              </li>
-              <li class="cell on done" data-name="cel3_3">
-                <span class="word" id="12"><img src="res/word-12.png" alt="" /></span>
-                <span class="mark pa-center"><img src="res/mark.png" alt="마크" /></span>
-              </li>
-              <li class="cell done" data-name="cel3_4">
-                <span class="word" id="11"><img src="res/word-11.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel4_1">
-                <span class="word" id="10"><img src="res/word-10.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel4_2">
-                <span class="word" id="15"><img src="res/word-15.png" alt="" /></span>
-              </li>
-              <li class="cell done" data-name="cel4_3">
-                <span class="word" id="2"><img src="res/word-2.png" alt="" /></span>
-              </li>
-              <li class="cell done on" data-name="cel4_4">
-                <span class="word" id="16"><img src="res/word-16.png" alt="" /></span>
-                <span class="mark pa-center"><img src="res/mark.png" alt="마크" /></span>
-              </li>
-            </ul>
+                <tr>
+                  <td class="cell" data-name="cel4_1"></td>
+                  <td class="cell" data-name="cel4_2"></td>
+                  <td class="cell" data-name="cel4_3"></td>
+                  <td class="cell" data-name="cel4_4"></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <!-- 빙고 달성시 팝업 -->
-
-          <!--<div class="popup pa-center" data-ui="mt:150">
-			<img src="res/correct-1.png" alt="빙고">
-		</div>-->
         </div>
       </section>
     </main>
     <script>
       $(function () {
-        'use strict';
-
         $('[draggable]')
           .on('dragstart', function (e) {
             e.originalEvent.dataTransfer.setData('text', this.id);
@@ -293,7 +240,7 @@
 
         $('.cell ')
           .on('dragover', function (e) {
-            e.preventDefault(); // 필수!
+            e.preventDefault();
             if (!$(this).hasClass('hover')) {
               $(this).addClass('hover');
             }
@@ -318,11 +265,63 @@
             // 한번 drop 한 곳엔 다시 drop 못하게 (옵션)
             $(this).off('drop');
           });
-
-        $('.cell').on('click', function (e) {
+        // 삽화 클릭시
+        $(document).on('click', '.cell.done', function () {
           $(this).toggleClass('on');
+          checkBingo();
         });
       });
+
+      function checkBingo() {
+        var $rows = $('.bingo tbody tr');
+        var size = $rows.length;
+        var bingo = false;
+
+        // 가로줄 체크
+        $rows.each(function () {
+          if ($(this).find('td.cell.on').length === size) {
+            bingo = true;
+            return false;
+          }
+        });
+
+        // 세로줄 체크
+        for (var col = 0; col < size; col++) {
+          var onCount = 0;
+          $rows.each(function () {
+            if ($(this).find('td.cell').eq(col).hasClass('on')) onCount++;
+          });
+          if (onCount === size) {
+            bingo = true;
+            break;
+          }
+        }
+
+        // 대각선 체크 1
+        var diag1 = 0;
+        $rows.each(function (i) {
+          if ($(this).find('td.cell').eq(i).hasClass('on')) diag1++;
+        });
+        if (diag1 === size) bingo = true;
+
+        // 대각선 체크 2 
+        var diag2 = 0;
+        $rows.each(function (i) {
+          if (
+            $(this)
+              .find('td.cell')
+              .eq(size - 1 - i)
+              .hasClass('on')
+          )
+            diag2++;
+        });
+        if (diag2 === size) bingo = true;
+
+        if (bingo) {
+          $('.default-img').hide();
+          $('.correct-img').show();
+        }
+      }
     </script>
   </body>
 </html>

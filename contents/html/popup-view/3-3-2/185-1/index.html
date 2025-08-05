@@ -65,7 +65,14 @@
         left: -40px;
       }
       .WrongImg {
-        display: none;
+        opacity: 0;
+        transform: translateY(20px);
+        display: inline-block;
+      }
+      .WrongImg.on {
+        transition: 0.3s ease-in-out;
+        opacity: 1;
+        transform: translateY(0);
       }
       .line {
         z-index: 1;
@@ -139,7 +146,7 @@
                 <li class="item BtnItem" data-answer="q-7">
                   4월7일
 
-                  <span class="line" data-ui="P:a l:424 t:27">
+                  <span class="line" data-ui="P:a l:426 t:30">
                     <svg xmlns="http://www.w3.org/2000/svg" width="359" height="462" viewBox="0 0 359 462" fill="none">
                       <path d="M2.98438 3.10938L355.998 458.843" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
                     </svg>
@@ -179,7 +186,7 @@
                 </li>
                 <li class="item BtnItem" data-answer="q-3">
                   10월17일
-                  <span class="line" data-ui="P:a l:424 t:-331">
+                  <span class="line" data-ui="P:a l:428 t:-335">
                     <svg xmlns="http://www.w3.org/2000/svg" width="364" height="369" viewBox="0 0 364 369" fill="none">
                       <path d="M3 366.119L361 2.98438" stroke="#655FFF" stroke-width="5" stroke-linecap="round" />
                     </svg>
@@ -237,7 +244,13 @@
             'stroke-dashoffset': length
           });
         });
-
+        //효과
+        var sound = {
+          play: function (src) {
+            var audio = new Audio(src);
+            audio.play();
+          }
+        };
         var selectId = null;
 
         $('.matching_quiz .BtnItem').on('click', function () {
@@ -247,6 +260,7 @@
           var answer = $(this).data('answer');
           selectId = answer;
 
+          $('.BtnTarget').removeClass('click');
           $(this).addClass('click').siblings().removeClass('click');
         });
 
@@ -255,9 +269,11 @@
 
           var answer = $(this).data('answer');
 
+          $(this).addClass('click').siblings().removeClass('click');
           if (selectId === answer) {
             // 정답
-            $('.WrongImg').hide();
+            sound.play('res/effect/AnswerCorrect3.mp3');
+            $('.WrongImg').removeClass('on');
 
             var $item = $(".BtnItem[data-answer='" + selectId + "']");
             $item.find('path').addClass('on');
@@ -265,10 +281,16 @@
             $item.addClass('done');
             $(this).addClass('done');
             $item.removeClass('click');
+            $(this).removeClass('click');
             selectId = null;
           } else {
             // 오답
-            $('.WrongImg').show();
+            sound.play('res/effect/WrongAnswer.mp3');
+            $('.WrongImg').removeClass('on');
+
+            setTimeout(() => {
+              $('.WrongImg').addClass('on');
+            }, 100);
           }
         });
       });

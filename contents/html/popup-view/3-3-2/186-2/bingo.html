@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <script type="text/javascript" src="../../[src]/js/jquery-1.12.4.min.js"></script>
+    <!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+
+    <style>
+      .textarea::-moz-placeholder {
+        font-size: 24px;
+      }
+
+      .textarea::-webkit-placeholder {
+        font-size: 24px;
+      }
+
+      .textarea::-ms-placeholder {
+        font-size: 24px;
+      }
+
+      .textarea::-ms-placeholder {
+        font-size: 24px;
+      }
+
+      .textarea::placeholder {
+        font-size: 24px;
+      }
+
+      .word-list {
+        width: 1000px;
+
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -10px;
+        margin-right: -10px;
+        margin-bottom: -20px;
+      }
+
+      .word-list .word {
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-bottom: 20px;
+      }
+
+      [draggable='true'] {
+        cursor: move;
+      }
+
+      .word.on {
+        opacity: 0.5;
+      }
+
+      .word img {
+        width: 100%;
+      }
+
+      .cell.hover {
+        border-color: #000;
+      }
+      .cell.on::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 139px;
+        height: 139px;
+        background-color: rgba(224, 224, 224, 0.7);
+        background: url(res/mark.png) no-repeat center / auto 100%;
+      }
+
+      .bingo {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .bingo .cell {
+        position: relative;
+        width: 25%;
+        height: 159px;
+        /*border: 1px dashed #000;*/
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header data-ui="mb:10 w:1760">
+        <!--주제-->
+        <h1 data-subject="중단원 마무리 풀어보기"><span>중단원 마무리 풀어보기</span></h1>
+        <!--질문-->
+
+        <h2 data-question="중단원">
+          <span>●</span>
+          <span data-ui="Fw:700">지속가능한 발전 목표 빙고 게임</span>
+        </h2>
+      </header>
+
+      <section data-design="십자말풀이" data-ui="w:1760">
+        <div data-ui="Fs:40 LH:70 w:998 pl:20">
+          <i data-ui="P:a t:0 l:0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="141" viewBox="0 0 4 141" fill="none">
+              <path d="M2 0L1.99997 668" stroke="#4C71AD" stroke-width="3.5" />
+            </svg>
+          </i>
+          <dl>
+            <dd class="text-md">
+              <strong data-ui="Fw:800">참가 인원:</strong>
+              4명
+            </dd>
+            <dd class="text-md">
+              <strong data-ui="Fw:800">참가 자격:</strong>
+              세계시민
+            </dd>
+            <dd class="text-md com-flex">
+              <strong data-ui="Fw:800" class="nowrap">빙고 게임 방법:</strong>
+              <span>
+                아래 지속가능한 발전 목표 17개와 내가 생각한 목표 중 16
+                <br />
+                개를 선택해서 오른쪽 빈칸에 쓰고 빙고 게임을 해 보자.
+              </span>
+            </dd>
+          </dl>
+        </div>
+
+        <article data-ui="P:r mt:30" class="word-list">
+          <span class="word" draggable="true" id="1"><img src="res/word-1.png" alt="" /></span>
+          <span class="word" draggable="true" id="2"><img src="res/word-2.png" alt="" /></span>
+          <span class="word" draggable="true" id="3"><img src="res/word-3.png" alt="" /></span>
+          <span class="word" draggable="true" id="4"><img src="res/word-4.png" alt="" /></span>
+          <span class="word" draggable="true" id="5"><img src="res/word-5.png" alt="" /></span>
+          <span class="word" draggable="true" id="6"><img src="res/word-6.png" alt="" /></span>
+          <span class="word" draggable="true" id="7"><img src="res/word-7.png" alt="" /></span>
+          <span class="word" draggable="true" id="8"><img src="res/word-8.png" alt="" /></span>
+          <span class="word" draggable="true" id="9"><img src="res/word-9.png" alt="" /></span>
+          <span class="word" draggable="true" id="10"><img src="res/word-10.png" alt="" /></span>
+          <span class="word" draggable="true" id="11"><img src="res/word-11.png" alt="" /></span>
+          <span class="word" draggable="true" id="12"><img src="res/word-12.png" alt="" /></span>
+          <span class="word" draggable="true" id="13"><img src="res/word-13.png" alt="" /></span>
+          <span class="word" draggable="true" id="14"><img src="res/word-14.png" alt="" /></span>
+          <span class="word" draggable="true" id="15"><img src="res/word-15.png" alt="" /></span>
+          <span class="word" draggable="true" id="16"><img src="res/word-16.png" alt="" /></span>
+          <span class="word" draggable="true" id="17"><img src="res/word-17.png" alt="" /></span>
+          <span class="word" data-ui="P:r">
+            <img src="res/word-18.png" alt="" />
+
+            <textarea
+              class="textarea text-md"
+              placeholder="마음의&#10;평화"
+              data-ui="P:a l:10 px:20 t:50 w:139 h:80 LH:35 Fw:800 Fs:24 Fc:#655fff"
+            ></textarea>
+          </span>
+          <p data-ui="Fs:25 Fw:700 P:a r:50 b:-20">- 국제연합누리 집</p>
+        </article>
+
+        <div class="scroll" data-ui="h:850 P:a r:20 t:-190">
+						<!--<i class="default" data-ui="P:a r:0 t:0"><img src="res/default.png" alt="기본" ></i>-->
+						<!-- 빙고 달성시 노출 -->
+						 <i class="correct" data-ui="P:a r:-20 t:-60"><img src="res/correct-1.png" data-ui="w:380" alt="빙고" ></i>
+          <!--<div data-ui="BG:res/빙고.png  w:724 h:1023 ">
+            <ul class="bingo" data-ui="P:r t:345 l:30 w:670 h:640">
+              <li class="cell" data-name="cel1_1"></li>
+              <li class="cell" data-name="cel1_2"></li>
+              <li class="cell" data-name="cel1_3"></li>
+              <li class="cell" data-name="cel1_4"></li>
+              <li class="cell" data-name="cel2_1"></li>
+              <li class="cell" data-name="cel2_2"></li>
+              <li class="cell" data-name="cel2_3"></li>
+              <li class="cell" data-name="cel2_4"></li>
+              <li class="cell" data-name="cel3_1"></li>
+              <li class="cell" data-name="cel3_2"></li>
+              <li class="cell" data-name="cel3_3"></li>
+              <li class="cell" data-name="cel3_4"></li>
+              <li class="cell" data-name="cel4_1"></li>
+              <li class="cell" data-name="cel4_2"></li>
+              <li class="cell" data-name="cel4_3"></li>
+              <li class="cell" data-name="cel4_4"></li>
+            </ul>
+          </div>-->
+
+           <!-- 빙고  -->
+					 <!-- 빙고 삽화 클릭시 toggleClass on -->
+
+          <div data-ui="BG:res/빙고.png  w:724 h:1023 ">
+
+            <ul class="bingo" data-ui="P:r t:345 l:30 w:670 h:640">
+              <li class="cell done on" data-name="cel1_1">
+                <span class="word" id="6"><img src="res/word-6.png" alt="" /></span>
+              
+              </li>
+              <li class="cell done" data-name="cel1_2">
+                <span class="word" id="7"><img src="res/word-7.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel1_3">
+                <span class="word" id="4"><img src="res/word-4.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel1_4">
+                <span class="word" id="9"><img src="res/word-9.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel2_1">
+                <span class="word" id="13"><img src="res/word-13.png" alt="" /></span>
+              </li>
+              <li class="cell done on" data-name="cel2_2">
+                <span class="word" id="14"><img src="res/word-14.png" alt="" /></span>
+              
+              </li>
+              <li class="cell done" data-name="cel2_3">
+                <span class="word" id="3"><img src="res/word-3.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel2_4">
+                <span class="word" id="8"><img src="res/word-8.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel3_1">
+                <span class="word" id="5"><img src="res/word-5.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel3_2">
+                <span class="word" id="17"><img src="res/word-17.png" alt="" /></span>
+              </li>
+              <li class="cell on done" data-name="cel3_3">
+                <span class="word" id="12"><img src="res/word-12.png" alt="" /></span>
+              
+              </li>
+              <li class="cell done" data-name="cel3_4">
+                <span class="word" id="11"><img src="res/word-11.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel4_1">
+                <span class="word" id="10"><img src="res/word-10.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel4_2">
+                <span class="word" id="15"><img src="res/word-15.png" alt="" /></span>
+              </li>
+              <li class="cell done" data-name="cel4_3">
+                <span class="word" id="2"><img src="res/word-2.png" alt="" /></span>
+              </li>
+              <li class="cell done on" data-name="cel4_4">
+                <span class="word" id="16"><img src="res/word-16.png" alt="" /></span>
+              
+              </li>
+            </ul>
+          </div>
+          <!-- 빙고 달성시 팝업 -->
+
+          <!--<div class="popup pa-center" data-ui="mt:150">
+			<img src="res/correct-1.png" alt="빙고">
+		</div>-->
+        </div>
+      </section>
+    </main>
+    <script>
+      $(function () {
+        'use strict';
+
+        $('[draggable]')
+          .on('dragstart', function (e) {
+            e.originalEvent.dataTransfer.setData('text', this.id);
+            $(this).addClass('on');
+          })
+          .on('dragend', function () {
+            $(this).removeClass('on');
+          });
+
+        $('.cell ')
+          .on('dragover', function (e) {
+            e.preventDefault(); // 필수!
+            if (!$(this).hasClass('hover')) {
+              $(this).addClass('hover');
+            }
+          })
+          .on('dragleave', function () {
+            $(this).removeClass('hover');
+          })
+          .on('drop', function (e) {
+            e.preventDefault();
+            var id = e.originalEvent.dataTransfer.getData('text');
+            var $element = $('#' + id);
+
+            $(this).removeClass('hover').append($element);
+
+            // 드래그 다시 못하게
+            $element.removeAttr('draggable');
+
+            // 정답 체크
+
+            $(this).addClass('done');
+
+            // 한번 drop 한 곳엔 다시 drop 못하게 (옵션)
+            $(this).off('drop');
+          });
+					// 삽화 클릭시 
+				$(document).on("click", ".cell.done", function () {
+          $(this).toggleClass('on');
+				});
+      });
+    </script>
+  </body>
+</html>
