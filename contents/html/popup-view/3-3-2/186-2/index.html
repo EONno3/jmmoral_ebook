@@ -56,10 +56,13 @@
         margin-right: -10px;
         margin-bottom: -20px;
       }
-
-      .word-list .word {
+      .word {
         padding-left: 10px;
         padding-right: 10px;
+				text-align: left;
+      }
+
+      .word-list .word {
         margin-bottom: 20px;
       }
 
@@ -75,25 +78,10 @@
         max-width: 100%;
       }
 
-      .cell.hover {
-        border-color: #000;
-      }
-      .correct-img {
-        display: none;
-      }
-      /*
-		.cell.done::after {
-			content: '';
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			width: 139px;
-			height: 139px;
-			background-color: rgba(224, 224, 224, 0.7);
-			
-		}*/
-
+			.cell.done{
+				cursor: pointer;
+			}
+			/* 스티커 */
       .cell.on::after {
         content: '';
         position: absolute;
@@ -115,6 +103,26 @@
         position: relative;
         width: 25%;
         height: 158px;
+      }
+      .popup {
+        border-radius: 30px;
+        background-color: #fff;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        text-align: center;
+        padding: 30px 60px 40px;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        opacity: 0;
+        transition: 0.3s cubic-bezier(0.83, 0, 0.5, 1.73);
+        pointer-events: none;
+      }
+      .popup.on {
+        transition: 0.3s cubic-bezier(0.83, 0, 0.5, 1.73);
+        opacity: 1;
+        pointer-events: visible;
+        transform: translate(-50%, -50%) scale(1);
       }
     </style>
   </head>
@@ -159,7 +167,7 @@
           </dl>
         </div>
 
-        <article data-ui="P:r mt:30" class="word-list">
+        <article data-ui="P:r mt:30" class="word-list" id="wordContainer">
           <span class="word" draggable="true" id="1"><img src="res/word-1.png" alt="" /></span>
           <span class="word" draggable="true" id="2"><img src="res/word-2.png" alt="" /></span>
           <span class="word" draggable="true" id="3"><img src="res/word-3.png" alt="" /></span>
@@ -177,7 +185,7 @@
           <span class="word" draggable="true" id="15"><img src="res/word-15.png" alt="" /></span>
           <span class="word" draggable="true" id="16"><img src="res/word-16.png" alt="" /></span>
           <span class="word" draggable="true" id="17"><img src="res/word-17.png" alt="" /></span>
-          <span class="word" data-ui="P:r">
+          <span class="word" draggable="true" id="18" data-ui="P:r">
             <img src="res/word-18.png" alt="" />
 
             <textarea
@@ -191,9 +199,6 @@
 
         <div class="scroll" data-ui="h:850 P:a r:20 t:-190">
           <div data-ui="BG:res/빙고.png  w:724 h:1023 ">
-            <i class="default-img" data-ui="P:a r:30 t:0"><img src="res/default.png" alt="기본" /></i>
-            <!-- 빙고 달성시 노출 -->
-            <i class="correct-img" data-ui="P:a r:20 t:-10"><img src="res/correct.png" alt="빙고" /></i>
             <table class="bingo default" data-ui="P:r t:345 l:30 w:670 h:640">
               <tbody>
                 <tr>
@@ -226,9 +231,18 @@
           </div>
         </div>
       </section>
+      <!--<button id="btnReset">리셋</button>-->
+      <!-- 빙고 달성시 노출 -->
+      <div id="popupSuccess" class="popup">
+        <i class="correct-img"><img src="res/correct.png" alt="빙고" /></i>
+      </div>
     </main>
     <script>
       $(function () {
+        var originalWordsHtml;
+
+        originalWordsHtml = $('#wordContainer').html(); // 원본
+        //드래그
         $('[draggable]')
           .on('dragstart', function (e) {
             e.originalEvent.dataTransfer.setData('text', this.id);
@@ -265,26 +279,57 @@
             // 한번 drop 한 곳엔 다시 drop 못하게 (옵션)
             $(this).off('drop');
           });
-        // 삽화 클릭시
+        // 단어 클릭시
         $(document).on('click', '.cell.done', function () {
           $(this).toggleClass('on');
           checkBingo();
+        });
+        //리셋
+        $('#btnReset').on('click', function () {
+          // 단어 영역 초기화
+          $('#wordContainer').html(originalWordsHtml);
+
+          // 빙고 셀 초기화
+          $('.cell')
+            .removeClass('hover done on')
+            .empty()
+            .on('drop', function (e) {
+              e.preventDefault();
+              var id = e.originalEvent.dataTransfer.getData('text');
+              var $element = $('#' + id);
+
+              $(this).removeClass('hover').append($element);
+              $element.removeAttr('draggable');
+              $(this).addClass('done');
+              $(this).off('drop');
+            });
+
+          // 드래그 이벤트 다시 바인딩
+          $('[draggable]')
+            .on('dragstart', function (e) {
+              e.originalEvent.dataTransfer.setData('text', this.id);
+              $(this).addClass('on');
+            })
+            .on('dragend', function () {
+              $(this).removeClass('on');
+            });
+
+          // 성공 팝업 제거
+          $('.PopupSuccess').removeClass('on');
         });
       });
 
       function checkBingo() {
         var $rows = $('.bingo tbody tr');
         var size = $rows.length;
-        var bingo = false;
+        var lineCount = 0;
 
         // 가로줄 체크
         $rows.each(function () {
           if ($(this).find('td.cell.on').length === size) {
-            bingo = true;
-            return false;
+            lineCount++;
           }
         });
-
         // 세로줄 체크
         for (var col = 0; col < size; col++) {
           var onCount = 0;
@@ -292,8 +337,7 @@
             if ($(this).find('td.cell').eq(col).hasClass('on')) onCount++;
           });
           if (onCount === size) {
-            bingo = true;
-            break;
+            lineCount++;
           }
         }
 
@@ -302,9 +346,9 @@
         $rows.each(function (i) {
           if ($(this).find('td.cell').eq(i).hasClass('on')) diag1++;
         });
-        if (diag1 === size) bingo = true;
+        if (diag1 === size) lineCount++;
 
-        // 대각선 체크 2 
+        // 대각선 체크 2
         var diag2 = 0;
         $rows.each(function (i) {
           if (
@@ -315,11 +359,14 @@
           )
             diag2++;
         });
-        if (diag2 === size) bingo = true;
+        if (diag2 === size) lineCount++;
+        // 3줄 이상일 때 빙고
+        if (lineCount >= 3) {
+          $('#popupSuccess').addClass('on');
 
-        if (bingo) {
-          $('.default-img').hide();
-          $('.correct-img').show();
+          setTimeout(() => {
+            $('#popupSuccess').removeClass('on');
+          }, 2000);
         }
       }
     </script>
