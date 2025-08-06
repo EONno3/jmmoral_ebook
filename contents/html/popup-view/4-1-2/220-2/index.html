@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="index.js" ></script-->
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="자료 읽기">
+          <span>자료 읽기</span>
+          <span>지금 이대로는 안 돼!</span>
+        </h1>
+      </header>
+
+      <section>
+        <div data-skill="tab">
+          <div data-tab="1">
+            <div data-box="파랑" data-ui="LS:-1 pb:20">
+              <div data-ui="A:r ml:40 w:621 Ta:center mt:18">
+                <img src="res/img-1.png" alt="관련이미지" />
+              </div>
+              <p>
+                기후 변화에 관한 정부 간 협의체(IPCC)의 「지구 온난화 1.5°C 특별 보고서」에 따르면, 지구 온난화가 현재
+                속도로 지속된다면 2030~2052년 사이에 평균 기온이 1.5°C 상승할 가능성이 있다. 더욱이 평균 기온이 1.5°C를
+                넘어 2~3°C까지 상승할 경우 나타날 예측 시나리오에서는 ‘위기’라는 말로도 표현이 부족할 정도로 변화하는
+                지구의 모습이 나타난다.
+              </p>
+              <p data-ui="Fs:45 mt:-20 Ta:r">- IPCC, 2018</p>
+            </div>
+          </div>
+          <div data-tab="2">
+            <div data-table="">
+              <table>
+                <colgroup>
+                  <col data-ui="w:20%" />
+                  <col />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th data-ui="BGc:#F2DADA">온도 상승</th>
+                    <th data-ui="BGc:#F2DADA">지구의 모습</th>
+                  </tr>
+                  <tr>
+                    <th data-ui="BGc:#F2DADA">1.5°C</th>
+                    <td>
+                      생물 다양성 손실(동식물의 멸종과 서식지 감소), 폭염 난민, 뜨거워지는 바다, 녹아 사라지는 빙산,
+                      해수면 상승
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-ui="BGc:#D99593">2°C</th>
+                    <td>일반적인 식량 생산에 위협, 아프리카의 극단적 가뭄, 아마존 열대 우림의 상실</td>
+                  </tr>
+                  <tr>
+                    <th data-ui="BGc:#953734 Fc:#fff">3°C</th>
+                    <td>
+                      얼음 없는 북극해, 치명적인 홍수, 서식지를 잃은 야생 동물과 인류, 무너지는 빙하, 역사상 가장 무더운
+                      날씨
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div data-tab="3">
+            <h2 data-question="자료 읽기">
+              <span>●</span>
+              <span>우리의 미래를 위해 지금 당장 무엇을 해야 할까?</span>
+            </h2>
+            <quizItem data-id="q-2">
+              <assessmentItem data-response-type="show" data-box="종이">
+                <assessFeedback>
+                  <p class="bullet">개인적 차원: 에너지 절약, 대중교통 이용 등</p>
+                  <p class="bullet">사회 · 국제적 차원: 온실가스 감축, 탄소 배출 규제 등</p>
+                </assessFeedback>
+
+                <quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

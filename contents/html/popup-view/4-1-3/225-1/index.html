@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--script type="text/javascript" src="index.js" ></script-->
+    <style>
+      [data-table='파랑'] table {
+        border-bottom: 2px solid #aaa;
+        /*opacity: 0.3;*/
+      }
+      [data-table='파랑'] table td {
+        background-color: #fff;
+        font-weight: 600;
+      }
+      [data-table='파랑'] table td,
+      [data-table='파랑'] table th {
+        border-color: #aaa;
+        border: 2px solid #aaa;
+        font-size: 30px;
+        padding: 13px 10px;
+      }
+      [data-table='파랑'] table td:first-child {
+        border-left: 0;
+      }
+      [data-table='파랑'] table td:last-child {
+        border-right: 0;
+      }
+      [data-table='파랑'] table tr:first-child th {
+        border-color: #fff;
+        border-bottom-color: #aaa;
+      }
+      quizItem assessFeedback {
+        font-size: 30px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="활동하기">
+          <span>활동하기</span>
+          <span>기후 행동 실천하기</span>
+        </h1>
+        <h2 data-question="활동하기">
+          <span>●</span>
+          <span>
+            우리는 기후 행동을 더 이상 미룰 수 없으며 당장 실천해야 한다. 일상생활에서 실천할 수 있는 개인의 기후 행동을
+            다음 목록에서 확인하여 실천해 보고, 그 날짜를 표에 써 보자.
+          </span>
+        </h2>
+      </header>
+      <section data-ui="w:1740">
+        <div class="scroll" data-ui="h:500">
+          <div data-ui="BG:res/bg.png w:1720 h:1272  mt:20 pt:30 pl:30">
+            <quizItem data-id="q-1" data-table="파랑" data-ui="w:1600 ">
+              <table>
+                <colgroup>
+                  <col data-ui="w:15%" />
+                  <col />
+                  <col data-ui="w:18%" />
+                  <col data-ui="w:18%" />
+                </colgroup>
+                <tbody>
+                  <tr>
+                    <th colspan="2"><p>기후 행동 목록</p></th>
+                    <th><p>실천 도전 1</p></th>
+                    <th><p>실천 도전 2</p></th>
+                  </tr>
+                  <tr>
+                    <td rowspan="2" data-ui="Fw:800 Ta:center">
+                      기후 행동 관련
+                      <br />
+                      지식 실천하기
+                    </td>
+                    <td>기후위기의 뜻과 실천 방법 알아보기</td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback style="opacity: 1">
+                          <p data-ui="Ta:center">11월 11일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback style="opacity: 1">
+                          <p data-ui="Ta:center">12월 1일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>제품 구매 시 저탄소 제품(환경 마크) 인증 마크 확인하기</td>
+                   
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback style="opacity: 1">
+                          <p data-ui="Ta:center">11월 4일   </p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback style="opacity: 1">
+                          <p data-ui="Ta:center">12월 24일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </quizItem>
+
+            <quizBtn data-id="q-1" data-skill="answerReset" class="center" data-ui="ml:360 mt:20">정답</quizBtn>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

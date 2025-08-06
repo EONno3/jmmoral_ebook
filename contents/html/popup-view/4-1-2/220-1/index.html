@@ -23,6 +23,17 @@
     <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
     <!-- VIEW -->
     <!--script type="text/javascript" src="index.js" ></script-->
+    <style>
+      [data-table] table th,
+      [data-table] table td {
+        padding: 15px 20px;
+      }
+
+      [data-table] table assessFeedback {
+        font-size: 42px;
+        text-align: center;
+      }
+    </style>
   </head>
 
   <body>
@@ -60,9 +71,12 @@
               <span>1</span>
               <span>모둠 활동을 통해 이상 기후 현상별로 나누어 이상 기후가 일어난 사례를 찾아 조사해 보자.</span>
             </h2>
-            <div data-ui="h:600" class="scroll">
+            <div data-ui="h:580" class="scroll">
               <div data-table="녹색">
-                <quizBtn data-id="q-1-1" data-connect="1" data-skill="answer" data-ui="ml:10">정답</quizBtn>
+                <quizBtn data-id="q-1" data-skill="answerReset" data-ui="l:380 t:400">정답</quizBtn>
+                <quizBtn data-id="q-2" data-skill="answerReset" data-ui="l:748 t:400">정답</quizBtn>
+                <quizBtn data-id="q-3" data-skill="answerReset" data-ui="l:1108 t:400">정답</quizBtn>
+                <quizBtn data-id="q-4" data-skill="answerReset" data-ui="l:1475 t:400">정답</quizBtn>
                 <table>
                   <colgroup>
                     <col />
@@ -78,75 +92,66 @@
                     </tr>
                     <tr>
                       <th data-ui="px:10 Fs:42">발생한 날</th>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-1-1" data-connect="1">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">2024년 9월</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-2-1">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">2024년 1월</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-3-1">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">2022년 9월</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-4-1">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">홍수, 가뭄</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
                     </tr>
                     <tr>
                       <th data-ui="px:10 Fs:42">발생한 곳</th>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-1-2">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">일본 전역</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-2-2">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">미국 전역</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-3-2">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">대한민국 전역</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-4-2">
-                          <assessmentItem data-response-type="show">
-                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">대한민국 서울</assessFeedback>
-                          </assessmentItem>
-                        </quizItem>
-                      </td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
                     </tr>
                     <tr>
                       <th data-ui="px:10 Fs:42">피해 상황</th>
-                      <td data-ui="px:20">
-                        <quizItem data-id="q-1-3">
-                          <assessmentItem data-response-type="show">
+                      <td class="va_t">
+                        <quizItem data-id="q-1" data-ui="P:s">
+                          <assessmentItem data-response-type="show" data-ui="P:s">
+                            <assessFeedback data-ui="w:364 P:a l:230 t:85 ">2024년 9월</assessFeedback>
+                            <assessFeedback data-ui="w:364 P:a l:230 t:175">일본 전역</assessFeedback>
                             <assessFeedback data-ui="Fs:42 Ta:center LH:54">
                               도쿄는 9월 임에도 35도가 넘는 더위가 지속되었는데 이는 82년 만에 가장 늦은 시기에 나타난
                               폭염이었다. 후쿠오카현은 최고 기온이 38.3도로 35도 이상인 폭염 일수가 60일을 넘어서며 전국
                               최장 기록을 세웠다.
+                            </assessFeedback>
+                          </assessmentItem>
+                        </quizItem>
+                      </td>
+                      <td class="va_t">
+                        <quizItem data-id="q-2" data-ui="P:s">
+                          <assessmentItem data-response-type="show" data-ui="P:s">
+                            <assessFeedback data-ui="w:364 P:a l:593 t:85 ">2024년 1월</assessFeedback>
+                            <assessFeedback data-ui="w:364 P:a l:593 t:175">미국 전역</assessFeedback>
+                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">
+                              미국에 북극 한파가 닥치면서 사망자가 한 주 동안 89명 발생했다. 일부 지역에서는 영하 35.6℃,
+                              체감 온도 영하 56℃를 기록했으고, 약 1억1000만 명이 한파 경보 또는 주의보를 받았다.
+                            </assessFeedback>
+                          </assessmentItem>
+                        </quizItem>
+                      </td>
+                      <td class="va_t">
+                        <quizItem data-id="q-3" data-ui="P:s">
+                          <assessmentItem data-response-type="show" data-ui="P:s">
+                            <assessFeedback data-ui="w:364 P:a l:957 t:85 ">2022년 9월</assessFeedback>
+                            <assessFeedback data-ui="w:364 P:a l:957 t:175">대한민국 전역</assessFeedback>
+                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">
+                              11호 태풍 힌남노로 인해 14명이 사망하고, 6명이 부상을 입었다. 전국적으로 6만여 호가 정전
+                              피해를 입었고, 침수 피해 등으로 인해 임시주거시설로 일시 대피한 주민은 2,906명인 것으로
+                              집계되었다.
+                            </assessFeedback>
+                          </assessmentItem>
+                        </quizItem>
+                      </td>
+                      <td class="va_t">
+                        <quizItem data-id="q-4" data-ui="P:s">
+                          <assessmentItem data-response-type="show" data-ui="P:s">
+                            <assessFeedback data-ui="w:364 P:a l:1324 t:85 ">2022년 8월 8일</assessFeedback>
+                            <assessFeedback data-ui="w:364 P:a l:1324 t:175">대한민국 서울</assessFeedback>
+                            <assessFeedback data-ui="Fs:42 Ta:center LH:54">
+                              시간당 최대 110mm의 폭우가 쏟아져 강남 지역이 침수되고 8명이 사망하였으며, 4,300여 건의 재산 피해가 발생하였다. 또한 주택과 상가가 물에 잠기
+                              고, 지하철역과 도로가 마비되었다.
                             </assessFeedback>
                           </assessmentItem>
                         </quizItem>
@@ -162,18 +167,15 @@
             <!--질문-->
             <h2 data-question="1">
               <span>1</span>
-              <span>모둠 활동을 통해 이상 기후 현상별로 나누어 이상 기후가 일어난 사례를 찾아 조사해 보자.</span>
+              <span>이상 기후가 예전보다 더 자주 나타나는 까닭은 무엇일까?</span>
             </h2>
             <quizItem data-id="q-5">
               <assessmentItem data-response-type="show" data-box="종이">
                 <assessFeedback>
                   <p>
-                    안녕하세요, 저는 하늘다람쥐입니다. 저는 지금 아주 힘든 시간을 보내고 있어요. 예전에는 울창한 숲에서
-                    나무 사이를 날아다니며 살았지만, 이제는 많은 친구를 잃고 숲도 점점 사라지고 있어요. 저희에게 숲은
-                    집이고 길이고 세상 전부예요. 저희가 살아갈 수 있도록 나무를 베지 말아 주세요. 저희도 이 아름다운
-                    자연 속에서 사람들과 함께 살고 싶어요.
+                    산업화 이후 온실가스 배출이 급격히 증가하면 서 지구 온난화가 진행되었기 때문이다. 산림 파괴, 에너지
+                    과소비, 화석 연료 사용 등 인간의 활동이 자연 생태계를 파괴하고 기후 변화를 가속화하고 있다.
                   </p>
-                  <p data-ui="Fs:45 mt:10 Ta:r pr:10">- 하늘다람쥐 드림</p>
                 </assessFeedback>
                 <quizBtn data-id="q-5" data-skill="answerReset" class="center">정답</quizBtn>
               </assessmentItem>
@@ -182,26 +184,5 @@
         </div>
       </section>
     </main>
-    <style>
-      [data-skill='tab'] [data-tab='1'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='2'] {
-        display: block !important;
-      }
-
-      [data-skill='tab'] [data-tab='3'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='4'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='5'] {
-        display: none !important;
-      }
-    </style>
   </body>
 </html>

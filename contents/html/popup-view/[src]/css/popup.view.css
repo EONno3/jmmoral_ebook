@@ -1296,7 +1296,8 @@ table th.round p {
   background-color: #edf4dc;
 }
 
-[data-table='파랑'] table th.round p {
+[data-table='파랑'] table th.round p,
+[data-table='파랑'] table th {
   background-color: #C8E9F2;
 }
 [data-table='베이지'] table th.round p {
