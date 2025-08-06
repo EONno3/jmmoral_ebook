@@ -29,15 +29,15 @@ small {
 }
 
 .ff-1 {
-  font-family: 'Nanum';
+  font-family: 'Nanum' !important;
 }
 
 .ff-2 {
-  font-family: 'Paper';
+  font-family: 'Paper' !important;
 }
 
 .ff-3{
-	font-family: 'Tmoney';
+	font-family: 'Tmoney' !important;
 }
 p > b {
   font-family: 'Tmoney';

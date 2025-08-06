@@ -33,12 +33,21 @@
       header {
         width: 1740px;
       }
+      .badge.line {
+        border: 3px solid #89c650;
+        color: #000;
+        background-color: #fff;
+        width: 120px;
+        text-align: center;
+				font-size: 36px;
+				font-weight: 800;
+      }
     </style>
   </head>
 
   <body>
     <main id="popup-view">
-      <section data-ui="w:1740">
+      <section data-ui="w:1750">
         <!--data-tab="아이콘 타입"-->
         <div data-skill="tab">
           <!--data-tab="1~|file|activity"-->
@@ -121,95 +130,92 @@
 
             <quizItem data-id="q-2" data-ui="">
               <assessmentItem>
-                  <ul class="list" data-ui="LH:70">
-                    <li>
-                      <p data-ui="P:r pl:60 mb:20" class="text-xl">
-                        <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">1</span>
-                        <span>인공지능 기술이 미치는 긍정적인 영향은 무엇일까?</span>
-                      </p>
-                      <quizItem data-id="q-2-1" data-ui="ml:">
-                        <assessmentItem data-response-type="show" data-box="종이" data-ui="px:40 LS:-1" class="mh-auto">
-                          <assessFeedback>
-                            <p>
-                              인공지능 기술은 우리의 삶을 편리하게 만든다. 예를 들어 생성형 인공지능을 사용하여 내가
-                              찾고 싶은 정보를 훨씬 빠르고 정확하게 찾을 수 있다.
-                            </p>
-                          </assessFeedback>
-                          <quizBtn data-id="q-2-1" data-skill="answerReset" class="center">정답</quizBtn>
-                        </assessmentItem>
-                      </quizItem>
-                    </li>
-                    <li data-ui="mt:30">
-                      <p data-ui="P:r pl:60 mb:10" class="text-xl">
-                        <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">2</span>
-                        <span>인공지능 기술의 위험 요소에는 무엇이 있을까?</span>
-                      </p>
-                      <quizItem data-id="q-2-2" data-ui="ml:">
-                        <assessmentItem data-response-type="show" data-box="종이" data-ui="px:40 LS:-1" class="mh-auto">
-                          <assessFeedback>
-                            <p>인공지능 기술에 과도하게 의존하면 우리가 지닌 힘을 잃어버릴 수도 있다.</p>
-                          </assessFeedback>
-                          <quizBtn data-id="q-2-2" data-skill="answerReset" class="center">정답</quizBtn>
-                        </assessmentItem>
-                      </quizItem>
-                    </li>
-                  </ul>
+                <ul class="list" data-ui="LH:70">
+                  <li>
+                    <p data-ui="P:r pl:60 mb:20" class="text-xl">
+                      <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">1</span>
+                      <span>인공지능 기술이 미치는 긍정적인 영향은 무엇일까?</span>
+                    </p>
+                    <quizItem data-id="q-2-1" data-ui="ml:">
+                      <assessmentItem data-response-type="show" data-box="종이" data-ui="px:40 LS:-1" class="mh-auto">
+                        <assessFeedback>
+                          <p>
+                            인공지능 기술은 우리의 삶을 편리하게 만든다. 예를 들어 생성형 인공지능을 사용하여 내가 찾고
+                            싶은 정보를 훨씬 빠르고 정확하게 찾을 수 있다.
+                          </p>
+                        </assessFeedback>
+                        <quizBtn data-id="q-2-1" data-skill="answerReset" class="center">정답</quizBtn>
+                      </assessmentItem>
+                    </quizItem>
+                  </li>
+                  <li data-ui="mt:30">
+                    <p data-ui="P:r pl:60 mb:10" class="text-xl">
+                      <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">2</span>
+                      <span>인공지능 기술의 위험 요소에는 무엇이 있을까?</span>
+                    </p>
+                    <quizItem data-id="q-2-2" data-ui="ml:">
+                      <assessmentItem data-response-type="show" data-box="종이" data-ui="px:40 LS:-1" class="mh-auto">
+                        <assessFeedback>
+                          <p>인공지능 기술에 과도하게 의존하면 우리가 지닌 힘을 잃어버릴 수도 있다.</p>
+                        </assessFeedback>
+                        <quizBtn data-id="q-2-2" data-skill="answerReset" class="center">정답</quizBtn>
+                      </assessmentItem>
+                    </quizItem>
+                  </li>
+                </ul>
               </assessmentItem>
               <!--<quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>-->
             </quizItem>
           </div>
           <div data-tab="4">
-
             <header>
               <!--주제-->
               <h1 data-subject="대단원 마무리-3">
                 <span>대단원 마무리</span>
-                <span>인공지능의 발달과 풀어야 할 숙제</span>
+                <span data-ui="pl:35 pr:30 LS:-2 Fs:43">세계시민과 함께하는 인공지능 윤리 헌장 만들기</span>
               </h1>
 
               <!--질문-->
-              <h2 data-question="대단원 마무리-3" data-ui="LS:-1">
+              <h2 data-question="대단원 마무리-3">
                 <span>●</span>
-                <span>위의 두 자료를 읽고 인공지능 윤리에 대해 생각해 보자.</span>
+                <span>
+                  세계시민의 관점에서 인공지능이 긍정적인 기능을 잘 발휘하도록 ‘인공지능 윤리&nbsp;
+                  <span data-ui="P:r">
+                    <i class="text-dote s" data-ui="t:-5"></i>
+                    헌장’
+                  </span>
+                  을 만들어 보자.
+                </span>
               </h2>
+              <div data-ui="Ta:r mt:-95">
+                <p data-ui="P:r pl:30 mt:30 LS:-1 D:ib Fs:35">
+                  <i class="text-dote" data-ui="P:a l:0 t:3"></i>
+                  <strong data-ui="Fw:900">헌장 :</strong>
+                  <span>어떤 규칙을 지키자고 약속하는 규범을 말한다.</span>
+                </p>
+              </div>
             </header>
-            <div class="scroll" data-ui="h:560 pr:30">
-              <h2 data-question="세상속으로" data-ui="pl:170">
-                <span data-icon="단계">1단계</span>
-                <span>스스로 되돌아보기</span>
-              </h2>
+            <div data-ui="pl:60 mt:50">
+              <ul>
+                <p class="badge" data-ui="Fs:40 mb:20">활동 방법</p>
 
-              <ul class="list" data-ui="LH:70">
                 <li>
-                  <p data-ui="P:r pl:60 mb:20" class="text-xl">
+                  <p data-ui="P:r pl:60 mb:20 LS:-1" class="text-xl">
                     <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">1</span>
-                    <span>나는 어떨 때 외로움을 느끼며, 외로움에 어떻게 대처하고 있을까?</span>
+                    <span>각 모둠원이 아래 4개의 항목별로 아이디어를 하나씩 붙임쪽지에 적는다.</span>
                   </p>
-                  <quizItem data-id="q-3-1" data-ui="ml:">
-                    <assessmentItem data-response-type="show" data-box="종이" data-ui="px:50" class="mh-auto">
-                      <assessFeedback>
-                        <p>
-                          학교를 마치고 집에 돌아왔는데 집안에 아무도 없을 때 외로움을 느낀다. 그럴 때는 이어폰을 끼고
-                          내가 좋아하는 가수의 음악을 들으며 외로움에 대처한다.
-                        </p>
-                      </assessFeedback>
-                      <quizBtn data-id="q-3-1" data-skill="answerReset" class="center">정답</quizBtn>
-                    </assessmentItem>
-                  </quizItem>
                 </li>
                 <li data-ui="mt:30">
                   <p data-ui="P:r pl:60 mb:10" class="text-xl">
                     <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">2</span>
-                    <span>외로움으로 힘들어하는 친구에게 가장 필요한 도움은 무엇일까?</span>
+                    <span>서로 작성한 내용을 발표하고 이야기한다.</span>
                   </p>
-                  <quizItem data-id="q-3-2" data-ui="ml:">
-                    <assessmentItem data-response-type="show" data-box="종이" data-ui="px:50 h:160" class="mh-auto">
-                      <assessFeedback>
-                        <p>힘든 점을 편하게 이야기할 수 있는 친구가 필요할 것 같다.</p>
-                      </assessFeedback>
-                      <quizBtn data-id="q-3-2" data-skill="answerReset" class="center">정답</quizBtn>
-                    </assessmentItem>
-                  </quizItem>
+                </li>
+                <li data-ui="mt:30">
+                  <p data-ui="P:r pl:60 mb:10" class="text-xl">
+                    <span data-icon="숫자 원" data-ui="P:a l:0 t:3 mt:10">2</span>
+                    <span>발표한 내용 중 중요한 순위를 선정하여 세 가지 항목을 작성한다.</span>
+                  </p>
                 </li>
               </ul>
             </div>
@@ -217,123 +223,233 @@
           <div data-tab="5">
             <header>
               <!--주제-->
-              <h1 data-subject="대단원 마무리-2">
+              <h1 data-subject="대단원 마무리-3">
                 <span>대단원 마무리</span>
-                <span>우리의 마음속 외로움 돌보기</span>
+                <span data-ui="pl:35 pr:30 LS:-2 Fs:43">세계시민과 함께하는 인공지능 윤리 헌장 만들기</span>
               </h1>
+
+              <!--질문-->
+              <h2 data-question="대단원 마무리-3">
+                <span>●</span>
+                <span>
+                  세계시민의 관점에서 인공지능이 긍정적인 기능을 잘 발휘하도록 ‘인공지능 윤리&nbsp;
+                  <span data-ui="P:r">
+                    <i class="text-dote s" data-ui="t:-5"></i>
+                    헌장’
+                  </span>
+                  을 만들어 보자.
+                </span>
+              </h2>
+              <div data-ui="Ta:r mt:-95">
+                <p data-ui="P:r pl:30 mt:30 LS:-1 D:ib Fs:35">
+                  <i class="text-dote" data-ui="P:a l:0 t:3"></i>
+                  <strong data-ui="Fw:900">헌장 :</strong>
+                  <span>어떤 규칙을 지키자고 약속하는 규범을 말한다.</span>
+                </p>
+              </div>
             </header>
-
-            <h2 data-question="세상속으로" data-ui="pl:160">
-              <span data-icon="단계">2단계</span>
-              <span>기획서 작성하기</span>
-            </h2>
-
-            <div class="scroll" data-ui="h:600">
-              <quizItem data-id="q-4" data-ui="BG:res/bg.png w:1720 h:813 mx:auto">
-                <assessmentItem data-response-type="show">
-                  <assessFeedback>
-                    <p data-ui="P:a l:420 t:190 w:1250  Fs:51 LH:65 ">“너만의 비밀 친구가 되어 줄게.”</p>
-                    <p data-ui="P:a l:420 t:391 w:1250  Fs:51 LH:65 LS:-1">
-                      사회 관계망 서비스에 익명의 대화방을 개설한다. 힘들 때 대화방에 고민을 편하게 털어 놓을 수 있다.
-                    </p>
-                    <p data-ui="P:a l:420 t:620 w:1250  Fs:51 LH:65 LS:-1">
-                      자신의 신상이 드러나는 것을 꺼리는 학생이 있을 수 있으므로, 개인의 정보와 관련된 질문은 하지
-                      않도록 미리 약속을 정한다.
-                    </p>
+            <p data-ui="Ta:center mt:60 mb:70 Fw:500" class="ff-2 text-xl">인공지능 윤리 헌장</p>
+            <quizItem data-id="q-5-1">
+              <assessmentItem data-response-type="show" data-id="q-5-1" data-box="라인" data-ui="p:30 pt:50">
+                <p class="text-lg pa-x" data-ui="BGc:#fff p:20 t:-55 Fs:48">
+                  <img src="res/check.png" alt="체크" data-ui="mr:10" />
+                  개발자가 지켜야 할 것
+                </p>
+                <div class="com-flex align-center">
+                  <span class="badge line">하나</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 개발의 목적은 인류의 복리 향상임을 기억한다.</p>
                   </assessFeedback>
-                </assessmentItem>
-                <quizBtn data-id="q-4" data-skill="answerReset" class="center">정답</quizBtn>
-              </quizItem>
-            </div>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">둘</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 개발에 필요한 데이터는 정당한 방법으로 수집한다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">셋</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 개발로 발생하는 사회적 문제를 외면하지 않고 해결 방법을 함께 탐구한다.</p>
+                  </assessFeedback>
+                </div>
+                <quizBtn data-id="q-5-1" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
           </div>
           <div data-tab="6">
             <header>
               <!--주제-->
-              <h1 data-subject="대단원 마무리-2">
+              <h1 data-subject="대단원 마무리-3">
                 <span>대단원 마무리</span>
-                <span>우리의 마음속 외로움 돌보기</span>
+                <span data-ui="pl:35 pr:30 LS:-2 Fs:43">세계시민과 함께하는 인공지능 윤리 헌장 만들기</span>
               </h1>
+
+              <!--질문-->
+              <h2 data-question="대단원 마무리-3">
+                <span>●</span>
+                <span>
+                  세계시민의 관점에서 인공지능이 긍정적인 기능을 잘 발휘하도록 ‘인공지능 윤리&nbsp;
+                  <span data-ui="P:r">
+                    <i class="text-dote s" data-ui="t:-5"></i>
+                    헌장’
+                  </span>
+                  을 만들어 보자.
+                </span>
+              </h2>
+              <div data-ui="Ta:r mt:-95">
+                <p data-ui="P:r pl:30 mt:30 LS:-1 D:ib Fs:35">
+                  <i class="text-dote" data-ui="P:a l:0 t:3"></i>
+                  <strong data-ui="Fw:900">헌장 :</strong>
+                  <span>어떤 규칙을 지키자고 약속하는 규범을 말한다.</span>
+                </p>
+              </div>
             </header>
+            <p data-ui="Ta:center mt:60 mb:70 Fw:500" class="ff-2 text-xl">인공지능 윤리 헌장</p>
+            <quizItem data-id="q-6-1">
+              <assessmentItem data-response-type="show" data-id="q-6-1" data-box="라인" data-ui="p:30 pt:50">
+                <p class="text-lg pa-x" data-ui="BGc:#fff p:20 t:-55 Fs:48">
+                  <img src="res/check.png" alt="체크" data-ui="mr:10" />
+                  사용자가 지켜야 할 것
+                </p>
+                <div class="com-flex align-center">
+                  <span class="badge line">하나</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능의 개발 목적을 이해하고, 부정한 방법으로 인공지능을 사용하지 않는다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">둘</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 윤리에 관심을 갖고, 앞장서서 이를 실천한다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">셋</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능을 활용하여 삶을 개선하고자 노력한다.</p>
+                  </assessFeedback>
+                </div>
+                <quizBtn data-id="q-6-1" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+          <div data-tab="7">
+            <header>
+              <!--주제-->
+              <h1 data-subject="대단원 마무리-3">
+                <span>대단원 마무리</span>
+                <span data-ui="pl:35 pr:30 LS:-2 Fs:43">세계시민과 함께하는 인공지능 윤리 헌장 만들기</span>
+              </h1>
 
-            <h2 data-question="세상속으로" data-ui="pl:160">
-              <span data-icon="단계">3단계</span>
-              <span>활동 소감 나누기</span>
-            </h2>
+              <!--질문-->
+              <h2 data-question="대단원 마무리-3">
+                <span>●</span>
+                <span>
+                  세계시민의 관점에서 인공지능이 긍정적인 기능을 잘 발휘하도록 ‘인공지능 윤리&nbsp;
+                  <span data-ui="P:r">
+                    <i class="text-dote s" data-ui="t:-5"></i>
+                    헌장’
+                  </span>
+                  을 만들어 보자.
+                </span>
+              </h2>
+              <div data-ui="Ta:r mt:-95">
+                <p data-ui="P:r pl:30 mt:30 LS:-1 D:ib Fs:35">
+                  <i class="text-dote" data-ui="P:a l:0 t:3"></i>
+                  <strong data-ui="Fw:900">헌장 :</strong>
+                  <span>어떤 규칙을 지키자고 약속하는 규범을 말한다.</span>
+                </p>
+              </div>
+            </header>
+            <p data-ui="Ta:center mt:60 mb:70 Fw:500" class="ff-2 text-xl">인공지능 윤리 헌장</p>
+            <quizItem data-id="q-7-1">
+              <assessmentItem data-response-type="show" data-id="q-7-1" data-box="라인" data-ui="p:30 pt:50">
+                <p class="text-lg pa-x" data-ui="BGc:#fff p:20 t:-55 Fs:48">
+                  <img src="res/check.png" alt="체크" data-ui="mr:10" />
+                  언론이 지켜야 할 것
+                </p>
+                <div class="com-flex align-center">
+                  <span class="badge line">하나</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능의 개발 및 사용 과정에 사회적 문제가 발생하지는 않는지를 감시한다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">둘</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 윤리의 확립 과정을 보도하고 알린다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">셋</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 기술의 현황을 보도하고, 개선 방안을 알린다.</p>
+                  </assessFeedback>
+                </div>
+                <quizBtn data-id="q-7-1" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
+          </div>
+          <div data-tab="8">
+            <header>
+              <!--주제-->
+              <h1 data-subject="대단원 마무리-3">
+                <span>대단원 마무리</span>
+                <span data-ui="pl:35 pr:30 LS:-2 Fs:43">세계시민과 함께하는 인공지능 윤리 헌장 만들기</span>
+              </h1>
 
-            <p data-ui="Fs:48 LH:60 LS:-2 mb:30 Fw:800">
-              • 프로그램 기획이 완료되었다면 모둠별로 프로그램을 직접 실행해 보고 소감을 나누어 보자.
-            </p>
-            <div class="scroll" data-ui="h:580">
-              <quizItem data-id="q-5" data-table="베이지">
-                <table>
-                  <colgroup>
-                    <col data-ui="w:410" />
-                    <col />
-                  </colgroup>
-                  <tbody>
-                    <tr>
-                      <th data-ui="py:10 px:10">느낀 점</th>
-                      <td data-ui="py:15">
-                        <assessmentitem data-response-type="show">
-                          <assessfeedback>
-                            <span data-ui="LH:70">
-                              점점 서로를 편하게 대하고 마음속 고민도 털어 놓을 수 있게 되었다.
-                            </span>
-                          </assessfeedback>
-                        </assessmentitem>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th data-ui="py:10 px:10">좋았던 순간</th>
-                      <td data-ui="py:15">
-                        <assessmentitem data-response-type="show">
-                          <assessfeedback>
-                            <span data-ui="LH:70">
-                              서로 좋아하는 가수 이야기를 하면서 밤 늦은 시간까지 대화방에서 대화를 나누었던 순간
-                            </span>
-                          </assessfeedback>
-                        </assessmentitem>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th data-ui="py:10 px:10">보완해야 할 점</th>
-                      <td data-ui="h:160">
-                        <assessmentitem data-response-type="show">
-                          <assessfeedback>
-                            <span data-ui="LH:70">대화하는 시간을 맞추어야겠다.</span>
-                          </assessfeedback>
-                        </assessmentitem>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-                <quizBtn data-id="q-5" data-skill="answerReset" class="center" data-ui="ml:100">정답</quizBtn>
-              </quizItem>
-            </div>
+              <!--질문-->
+              <h2 data-question="대단원 마무리-3">
+                <span>●</span>
+                <span>
+                  세계시민의 관점에서 인공지능이 긍정적인 기능을 잘 발휘하도록 ‘인공지능 윤리&nbsp;
+                  <span data-ui="P:r">
+                    <i class="text-dote s" data-ui="t:-5"></i>
+                    헌장’
+                  </span>
+                  을 만들어 보자.
+                </span>
+              </h2>
+              <div data-ui="Ta:r mt:-95">
+                <p data-ui="P:r pl:30 mt:30 LS:-1 D:ib Fs:35">
+                  <i class="text-dote" data-ui="P:a l:0 t:3"></i>
+                  <strong data-ui="Fw:900">헌장 :</strong>
+                  <span>어떤 규칙을 지키자고 약속하는 규범을 말한다.</span>
+                </p>
+              </div>
+            </header>
+            <p data-ui="Ta:center mt:60 mb:70 Fw:500" class="ff-2 text-xl">인공지능 윤리 헌장</p>
+            <quizItem data-id="q-8-1">
+              <assessmentItem data-response-type="show" data-id="q-8-1" data-box="라인" data-ui="p:30 pt:50">
+                <p class="text-lg pa-x" data-ui="BGc:#fff p:20 t:-55 Fs:48">
+                  <img src="res/check.png" alt="체크" data-ui="mr:10" />
+                  국가가 지켜야 할 것
+                </p>
+                <div class="com-flex align-center">
+                  <span class="badge line">하나</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 관련 법안을 정비한다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">둘</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>국제 사회의 인공지능 윤리 개발에 참여한다.</p>
+                  </assessFeedback>
+                </div>
+                <div class="com-flex align-center">
+                  <span class="badge line">셋</span>
+                  <assessFeedback data-ui="Fs:45 ml:20">
+                    <p>인공지능 관련 기업의 활동을 점검한다.</p>
+                  </assessFeedback>
+                </div>
+                <quizBtn data-id="q-8-1" data-skill="answerReset" class="center">정답</quizBtn>
+              </assessmentItem>
+            </quizItem>
           </div>
         </div>
       </section>
     </main>
-    <style>
-      [data-skill='tab'] [data-tab='1'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='2'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='3'] {
-        display: none !important;
-      }
-
-      [data-skill='tab'] [data-tab='4'] {
-        display: block !important;
-      }
-
-      [data-skill='tab'] [data-tab='5'] {
-        display: none !important;
-      }
-    </style>
   </body>
 </html>
