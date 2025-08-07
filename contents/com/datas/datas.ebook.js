@@ -767,6 +767,19 @@ page_13: [{
 	tip: '예시 답안',
 	link: '[예시 답안] MD2-1-1-01-2.pptx',
 	iconMode: 'file'
+},
+//테스트 
+{
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '500',
+	y: '840',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '1-1-1',
+	group: '13-2'
 }],
 page_14: [{
 	idx: '1',
