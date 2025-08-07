@@ -1,3 +1,4 @@
+
 #popup-view {
   position: absolute;
   left: 0px;
@@ -39,12 +40,8 @@ small {
 .ff-3{
 	font-family: 'Tmoney' !important;
 }
-p > b {
-  font-family: 'Tmoney';
-  font-size: 58px;
-  font-weight: normal;
-  text-indent: 0;
-  color: #4764af;
+ b {
+	font-weight: 800;
 }
 
 h1 b {
@@ -58,6 +55,7 @@ h1 b {
 .nowrap{
 	white-space: nowrap;
 }
+
 
 /**=============
  * 	subject
@@ -125,7 +123,7 @@ header [data-subject] {
 
   left: -30px;
   top: 18px;
-}
+} 
 
 [data-subject='생각 열기'] > span:nth-child(1) {
   width: 200px;
@@ -140,7 +138,7 @@ header [data-subject] {
 [data-subject='자료 읽기'] > span:nth-child(2) {
   left: -30px;
   top: 6px;
-  background-color: #58afe2;
+  background-color: #58afe2; 
 }
 [data-subject='탐구'] > span:nth-child(1) {
   width: 165px;
@@ -469,6 +467,7 @@ header > [data-question] {
   font-weight: 900;
 	font-size: 48px;
 }
+
 
 [data-note='소점'] {
   padding-left: 44px;
@@ -1263,6 +1262,23 @@ table tr > * + * {
   background-color: #fff;
 }
 
+[data-table].line{
+  border: 2px solid #a9aaaa;
+}
+
+[data-table].line table td,
+[data-table].line table th {
+  border-bottom: 2px solid #a9aaaa;
+}
+[data-table].line table tr:last-child td,
+[data-table].line table tr:last-child th {
+	border-bottom: 0;
+}
+
+[data-table].line table tr > * + * {
+  border-left: 2px solid #a9aaaa;
+}
+
 table .ff-2 {
   font-family: 'Paper';
 }
@@ -1684,7 +1700,9 @@ quizItem[data-design='단어'] quizBtn {
 .com-flex > .col-1 {
   flex: 1;
 }
-
+.com-flex.center {
+  justify-content: center;
+}
 .com-flex.align-center {
   align-items: center;
 }

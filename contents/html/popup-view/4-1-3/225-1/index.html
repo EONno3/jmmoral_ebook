@@ -24,30 +24,24 @@
     <!-- VIEW -->
     <!--script type="text/javascript" src="index.js" ></script-->
     <style>
-      [data-table='파랑'] table {
-        border-bottom: 2px solid #aaa;
-        /*opacity: 0.3;*/
-      }
-      [data-table='파랑'] table td {
-        background-color: #fff;
+      table.default td {
         font-weight: 600;
       }
-      [data-table='파랑'] table td,
-      [data-table='파랑'] table th {
-        border-color: #aaa;
-        border: 2px solid #aaa;
-        font-size: 30px;
-        padding: 13px 10px;
+      table.default tr > * + * {
+        border-left: none;
       }
-      [data-table='파랑'] table td:first-child {
-        border-left: 0;
+      table.default td,
+      table.default th {
+        border-bottom: none;
       }
-      [data-table='파랑'] table td:last-child {
-        border-right: 0;
+      table.default td,
+      table.default th {
+        font-size: 28px;
+        line-height: 1.5;
+        padding: 11.3px 20px;
       }
-      [data-table='파랑'] table tr:first-child th {
-        border-color: #fff;
-        border-bottom-color: #aaa;
+      table.default td {
+        letter-spacing: -1px;
       }
       quizItem assessFeedback {
         font-size: 30px;
@@ -72,16 +66,16 @@
           </span>
         </h2>
       </header>
-      <section data-ui="w:1740">
-        <div class="scroll" data-ui="h:500">
-          <div data-ui="BG:res/bg.png w:1720 h:1272  mt:20 pt:30 pl:30">
-            <quizItem data-id="q-1" data-table="파랑" data-ui="w:1600 ">
-              <table>
+      <section>
+        <div class="scroll" data-ui="h:540 mt:-20">
+          <div data-ui="BG:res/bg.png w:1500 h:1110  pt:23 pl:28 ml:150">
+            <quizItem data-id="q-1" data-ui="w:1380 ">
+              <table class="default">
                 <colgroup>
                   <col data-ui="w:15%" />
                   <col />
-                  <col data-ui="w:18%" />
-                  <col data-ui="w:18%" />
+                  <col data-ui="w:18.6%" />
+                  <col data-ui="w:18.6%" />
                 </colgroup>
                 <tbody>
                   <tr>
@@ -98,14 +92,14 @@
                     <td>기후위기의 뜻과 실천 방법 알아보기</td>
                     <td>
                       <assessmentItem data-response-type="show">
-                        <assessFeedback style="opacity: 1">
+                        <assessFeedback>
                           <p data-ui="Ta:center">11월 11일</p>
                         </assessFeedback>
                       </assessmentItem>
                     </td>
                     <td>
                       <assessmentItem data-response-type="show">
-                        <assessFeedback style="opacity: 1">
+                        <assessFeedback>
                           <p data-ui="Ta:center">12월 1일</p>
                         </assessFeedback>
                       </assessmentItem>
@@ -113,18 +107,234 @@
                   </tr>
                   <tr>
                     <td>제품 구매 시 저탄소 제품(환경 마크) 인증 마크 확인하기</td>
-                   
+
                     <td>
                       <assessmentItem data-response-type="show">
-                        <assessFeedback style="opacity: 1">
-                          <p data-ui="Ta:center">11월 4일   </p>
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 4일</p>
                         </assessFeedback>
                       </assessmentItem>
                     </td>
                     <td>
                       <assessmentItem data-response-type="show">
-                        <assessFeedback style="opacity: 1">
+                        <assessFeedback>
                           <p data-ui="Ta:center">12월 24일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td rowspan="4" data-ui="Fw:800 Ta:center">
+                      절약을 통한
+                      <br />
+                      기후 행동
+                    </td>
+                    <td>사용하지 않는 방의 전등 끄기</td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 30일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 31일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>사용하지 않는 전자 기기 코드 뽑아 두기</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 29일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 30일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>스마트폰 사용 시간 줄이기(절전 모드 사용하기)</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 29일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">10월 30일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>목욕·샤워 시간 줄이기</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 2일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 5일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td rowspan="3" data-ui="Fw:800 Ta:center">
+                      환경을
+                      <br />
+                      생각하는
+                      <br />
+                      기후 행동
+                    </td>
+                    <td>음식 남기지 않기</td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">12월 24일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">12월 25일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>육식을 줄이거나 채식하는 날 실천하기</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 30일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">12월 9일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>가까운 거리는 걷거나 자전거 타기</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 15일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 21일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td rowspan="3" data-ui="Fw:800 Ta:center">
+                      에너지(자원)
+                      <br />
+                      효율 높이기
+                    </td>
+                    <td>읽지 않은 전자 우편 삭제하기</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 22일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 23일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>더 이상 사용하지 않는 물건 나눔하기(중고 거래하기)</td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 14일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">11월 22일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      종이 상자는 테이프를 떼고, 페트병은 상표를 떼어 분리
+                      <br />
+                      배출하기
+                    </td>
+
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">12월 8일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                    <td>
+                      <assessmentItem data-response-type="show">
+                        <assessFeedback>
+                          <p data-ui="Ta:center">12월 9일</p>
+                        </assessFeedback>
+                      </assessmentItem>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="4" data-ui="P:r">
+                      <span data-ui="px:20 Br:20 Fc:#000 BGc:#bbb Fs:26 P:a l:20 t:20">나만의 기후 행동 쓰기</span>
+
+                      <assessmentItem data-response-type="show" data-ui="ml:300">
+                        <assessFeedback>
+                          <p class="bullet" data-ui="LH:42">
+                            환경 다큐멘터리를 시청하고, 가족들과 기후 변화에 대해 이야기하기
+                          </p>
+
+                          <p class="bullet" data-ui="LH:42">LED 전구 교체 하기</p>
+
+                          <p class="bullet" data-ui="LH:42">난방 온도 낮추고 따뜻한 옷 입기</p>
                         </assessFeedback>
                       </assessmentItem>
                     </td>
@@ -133,7 +343,7 @@
               </table>
             </quizItem>
 
-            <quizBtn data-id="q-1" data-skill="answerReset" class="center" data-ui="ml:360 mt:20">정답</quizBtn>
+            <quizBtn data-id="q-1" data-skill="answerReset" class="center" data-ui="ml:50">정답</quizBtn>
           </div>
         </div>
       </section>
