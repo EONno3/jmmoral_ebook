@@ -25,47 +25,60 @@
     <!--link rel="stylesheet" type="text/css" href="index.css" />
     <script type="text/javascript" src="index.js" ></script-->
     <style>
-			.table-wrap{
-				border-radius: 20px;
-				overflow: hidden;
-				border:3px solid #91ABD4;
-			}
-      table.default th,
-      table.default td {
-        height: 42px;
-        text-align: center;
-        border: 1px solid #91ABD4 !important;
-        padding: 0;
-				font-weight: 600;
-      }
-			    table.default tr{
-						border:none !important;
-					}
       .anwser {
         position: absolute;
         z-index: 10;
         display: flex;
       }
+      .anwser i {
+        position: absolute;
+        top: -10px;
+        left: -5px;
+        color: #fff;
+        border-radius: 24px;
+        width: 24px;
+        height: 24px;
+        background-color: #0062b1;
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-style: normal;
+      }
       .anwser em {
         display: inline-block;
         text-align: center;
         font-size: 30px;
-        font-weight: 600;
-        width: 69px;
+        font-weight: 700;
+        width: 70px;
         height: 43px;
         line-height: 43px;
-        background-color: #f8d4bd;
       }
-      .anwser em:first-child {
+      .anwser em:nth-of-type(1) {
         border-radius: 30px 0 0 30px;
       }
       .anwser em:last-child {
         border-radius: 0 30px 30px 0;
       }
+      .anwser[data-type='세로'] {
+        flex-direction: column;
+        align-items: center;
+        width: 70px;
+      }
+      .anwser[data-type='세로'] em {
+        flex-direction: column;
+        width: 50px;
+      }
+      .anwser[data-type='세로'] em:nth-of-type(1) {
+        border-radius: 30px 30px 0 0;
+      }
+      .anwser[data-type='세로'] em:last-child {
+        border-radius: 0 0 30px 30px;
+      }
     </style>
   </head>
 
-  <body> 
+  <body>
     <main id="popup-view">
       <header data-ui="w:1740">
         <!--주제-->
@@ -80,11 +93,71 @@
 
       <section data-design="십자말풀이" data-ui="w:1760">
         <div class="scroll" data-ui="h:580">
-          <article data-ui="BG:res/puzzle-off.png w:1732 h:765"></article>
-          <!-- 활성화 이미지  -->
-          <!--<article data-ui="BG:res/puzzle-on.png w:1732 h:765 pt:18">-->
-      
+          <article data-ui="BG:res/puzzle-off.png w:1732 h:765">
+            <span class="q-1 anwser" data-ui="t:275 l:294">
+              <i>1</i>
+              <em data-ui="BGc:#F6DAEB">북</em>
+              <em data-ui="BGc:#F6DAEB">극</em>
+              <em data-ui="BGc:#F6DAEB">곰</em>
+            </span>
+            <span class="q-2 anwser" data-ui="t:619 l:363">
+              <i>2</i>
+              <em data-ui="BGc:#DDF3FD">생</em>
+              <em data-ui="BGc:#DDF3FD">태</em>
+              <em data-ui="BGc:#DDF3FD">적</em>
+              <em data-ui="BGc:#DDF3FD">감</em>
+              <em data-ui="BGc:#DDF3FD">수</em>
+              <em data-ui="BGc:#DDF3FD">성</em>
+            </span>
+            <span class="q-3 anwser" data-ui="t:189 l:433">
+              <i>3</i>
+              <em data-ui="BGc:#D7F2DC">지</em>
+              <em data-ui="BGc:#D7F2DC">구</em>
+              <em data-ui="BGc:#D7F2DC">온</em>
+              <em data-ui="BGc:#D7F2DC">난</em>
+              <em data-ui="BGc:#D7F2DC">화</em>
+            </span>
+            <span class="q-4 anwser" data-type="세로" data-ui="t:189 l:85">
+              <i>4</i>
+              <em data-ui="BGc:#F8E1DE">탄</em>
+              <em data-ui="BGc:#F8E1DE">소</em>
+              <em data-ui="BGc:#F8E1DE">중</em>
+              <em data-ui="BGc:#F8E1DE">립</em>
+            </span>
+            <span class="q-5 anwser" data-ui="t:490 l:85">
+              <i>5</i>
+              <em data-ui="BGc:#D6D6FF">지</em>
+              <em data-ui="BGc:#D6D6FF">속</em>
+              <em data-ui="BGc:#D6D6FF">가</em>
+              <em data-ui="BGc:#D6D6FF">능</em>
+              <em data-ui="BGc:#D6D6FF">한</em>
+              <em data-ui="BGc:#D6D6FF">삶</em>
+            </span>
+            <span class="q-6 anwser" data-ui="t:60 l:223">
+              <i>6</i>
+              <em data-ui="BGc:#F8D4BD">인</em>
+              <em data-ui="BGc:#F8D4BD">류</em>
+              <em data-ui="BGc:#F8D4BD">세</em>
+            </span>
+            <span class="q-7 anwser" data-type="세로" data-ui="t:275 l:645">
+              <i>7</i>
+              <em data-ui="BGc:#FFE4E2">기</em>
+              <em data-ui="BGc:#FFE4E2">후</em>
+              <em data-ui="BGc:#FFE4E2">위</em>
+              <em data-ui="BGc:#FFE4E2">기</em>
+            </span>
+            <span class="q-8 anwser" data-type="세로" data-ui="t:405 l:505">
+              <i>8</i>
+              <em data-ui="BGc:#E2E7EB">생</em>
+              <em data-ui="BGc:#E2E7EB">물</em>
+              <em data-ui="BGc:#E2E7EB">다</em>
+              <em data-ui="BGc:#E2E7EB">양</em>
+              <em data-ui="BGc:#E2E7EB">성</em>
+            </span>
           </article>
+          <!-- 활성화 이미지  -->
+          <!--<article data-ui="BG:res/puzzle-on.png w:1732 h:765 pt:18">
+        </article>-->
         </div>
       </section>
     </main>
