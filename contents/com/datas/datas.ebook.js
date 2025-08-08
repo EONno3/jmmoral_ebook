@@ -4987,7 +4987,7 @@ page_208: [{
 		link: 'https://code.jihak.co.kr/qr/orDGbRTAqzdPKXlQ',
 		iconMode: 'url'
 	}],
-		page_146: [{
+	page_146: [{
 		idx: '1',
 		type: 'popup',
 		w: '31',
@@ -5062,8 +5062,8 @@ page_208: [{
 		type: 'popup',
 		w: '31',
 		h: '31',
-		x: '378',
-		y: '100',
+		x: '202',
+		y: '202',
 		icon: 'turn/icons/동영상.png',
 		tip: '동영상',
 		popup: '3-1-2',
@@ -5073,8 +5073,8 @@ page_208: [{
 		type: 'popup',
 		w: '31',
 		h: '31',
-		x: '378',
-		y: '500',
+		x: '569',
+		y: '790',
 		icon: 'turn/icons/예시 답안.png',
 		tip: '예시 답안',
 		popup: '3-1-2',
@@ -5082,6 +5082,38 @@ page_208: [{
 	}],
 	page_151: [{
 		idx: '1',
+		type: 'popup',
+		w: '31',
+		h: '31',
+		x: '418',
+		y: '534',
+		icon: 'turn/icons/예시 답안.png',
+		tip: '예시 답안',
+		popup: '3-1-2',
+		group: '151-1'
+	}],
+	page_153: [{
+		idx: '1',
+		type: 'popup',
+		w: '31',
+		h: '31',
+		x: '310',
+		y: '526',
+		icon: 'turn/icons/예시 답안.png',
+		tip: '예시 답안',
+		popup: '3-1-2',
+		group: '153-1'
+	},{
+		idx: '2',	
+    type: 'popup',
+		w: '31',
+		h: '31',
+		x: '390',
+		y: '804',
+		icon: 'turn/icons/스스로 점검하기.png',
+		tip: '스스로 점검하기',
+		popup: '3-1-2',
+		group: '153-2'
 	}],
 
 //4단원-khr

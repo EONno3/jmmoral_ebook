@@ -233,7 +233,7 @@ FILES = {
             {
               icon: 'ppt',
               title: '내용 정리',
-              url: 'book/내용 정리/3-1. 정의로운 공동체는 어떤 공동체일까.pptx' /*end*/
+              url: 'book/내용 정리/3-1_정의로운 공동체는 어떤 공동체일까.pptx' /*end*/
             },
             {
               icon: 'pdf',
