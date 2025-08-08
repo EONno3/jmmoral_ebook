@@ -95,6 +95,9 @@ header [data-subject] {
   width: 1670px;
   height: 940px;
 }
+.VIDEO .v-screen video{
+	background-color: #fff;
+}
 
 /**=============
  * 	subject
