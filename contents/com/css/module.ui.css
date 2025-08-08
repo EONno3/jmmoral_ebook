@@ -166,10 +166,13 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
+	src: url('../../files/fonts/eot/OpenSans-Semibold.eot'); /* IE9 이하 */
   src:
+	url('../../files/fonts/eot/OpenSans-Semibold.eot?#iefix') format('embedded-opentype'), /* IE 호환 */
 	url('../../files/fonts/woff/OpenSans-Semibold.woff') format("woff"), 
 	url('../../files/fonts/woff/OpenSans-Semibold.woff2') format("woff2"), 
 }
+
 /*--------------------------------------------------------------
   	폰트 기본 셋팅 [띄어 쓰기 : &#xA0; / &#160; / &#32; 줄 바꿈 <br>]
 ----------------------------------------------------------------*/
@@ -193,8 +196,8 @@ body{
 	#screen>#content{
 		position:absolute; left:200px; top:0px;
 		width:1920px; height:1080px;
-		/*left:0;
-		width:1720px;*/
+		left:0;
+		/*width:1720px;*/
 	}
 	/*html,body{
 			overflow-x:auto;

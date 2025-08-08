@@ -54,7 +54,7 @@
 		top:50%;
 		transform:translateY(-50%);
 		z-index:1;
-		font-family: "Open Sans";
+    font-family: "Open Sans", sans-serif;
 		width:70px;
 		height:22px;
 		line-height:22px !important; 
@@ -70,6 +70,7 @@
 		display: flex !important;
     	align-items: center !important;
     	justify-content: center !important; 
+			white-space: nowrap;
 	}
 		.TURN [data-tip]:hover>.tooltip,
 		.TURN .turn-icon:hover>.tooltip{
