@@ -19,10 +19,10 @@ body.pointer #view:after{
 	z-index:999;
 }
 
-section#body{
+/*section#body{
 	position: relative;
 	z-index: 10;
-}
+}*/
 /*========
  * 배경 설정
  =========*/
@@ -129,7 +129,23 @@ section#body{
 
 	#nav{
 		display:inline-block;
-		position:absolute;right:40px;top:-14px;
+		position:absolute;right:0px;top:-22px;
+		width: 370px;
+		height: 59px;
+		padding: 12px 0 0 66px;
+	  
+	}
+	[data-lesson="1"] #nav{
+		background-image: url('./../ui/btns/lesson-1-bg.png');
+	}
+	[data-lesson="2"] #nav{
+		background-image: url('./../ui/btns/lesson-2-bg.png');
+	}
+	[data-lesson="3"] #nav{
+		background-image: url('./../ui/btns/lesson-3-bg.png');
+	}
+	[data-lesson="4"] #nav{
+		background-image: url('./../ui/btns/lesson-4-bg.png');
 	}
 	#nav>li{display:inline-block;}
 	#nav>li+li{margin-left:14px;}
