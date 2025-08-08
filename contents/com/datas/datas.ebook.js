@@ -692,8 +692,8 @@ page_11: [{
 	y: '92',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1',
-	group: '11-1'
+	popup: '1-1-1',
+	group: '10-1'
 }],
 page_12: [{
 	idx: '1',
@@ -750,31 +750,18 @@ page_13: [{
 	type: 'popup',
 	w: '31',
 	h: '31',
-	x: '250',
+	x: '240',
 	y: '204',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-01-1',
+	popup: '1-1-1',
 	group: '13-1'
 }, {
 	idx: '2',
-	type: 'link',
-	w: '31',
-	h: '31',
-	x: '390',
-	y: '840',
-	icon: 'turn/icons/예시 답안.png',
-	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-01-2.pptx',
-	iconMode: 'file'
-},
-//테스트 
-{
-	idx: '3',
 	type: 'popup',
 	w: '31',
 	h: '31',
-	x: '500',
+	x: '390',
 	y: '840',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
@@ -790,20 +777,20 @@ page_14: [{
 	y: '323',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-01-3',
+	popup: '1-1-1',
 	group: '14-1'
 }],
 page_15: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '466',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-01-4.pptx',
-	iconMode: 'file'
+	popup: '1-1-1',
+	group: '15-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -818,15 +805,15 @@ page_15: [{
 }],
 page_16: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '380',
 	y: '414',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-01-5.pptx',
-	iconMode: 'file'
+	popup: '1-1-1',
+	group: '16-1'
 }],
 page_17: [{
 	idx: '1',
@@ -837,20 +824,20 @@ page_17: [{
 	y: '115',
 	icon: 'turn/icons/자료.png',
 	tip: '자료',
-	link: 'https://code.jihak.co.kr/qr/RiuFYEjIhIMJONZi',
+	link: 'https://www.jihak.co.kr/qr/RiuFYEjIhIMJONZi',
 	iconMode: 'url'
 }],
 page_18: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '383',
 	y: '232.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-01-6.pptx',
-	iconMode: 'file'
+	popup: '1-1-1',
+	group: '18-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -860,8 +847,8 @@ page_18: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-1-01-7',
-	group: '18-1'
+	popup: '1-1-1',
+	group: '18-2'
 }],
 page_19: [{
 	idx: '1',
@@ -872,43 +859,43 @@ page_19: [{
 	y: '229',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-02-1',
+	popup: '1-1-2',
 	group: '19-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '703',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-02-2.pptx',
-	iconMode: 'file'
+	popup: '1-1-2',
+	group: '19-2'
 }],
 page_21: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '374',
 	y: '423',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-02-3.pptx',
-	iconMode: 'file'
+	popup: '1-1-2',
+	group: '21-1'
 }],
 page_22: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '397',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-02-4.pptx',
-	iconMode: 'file'
+	popup: '1-1-2',
+	group: '22-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -918,8 +905,8 @@ page_22: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-1-02-5',
-	group: '22-1'
+	popup: '1-1-2',
+	group: '22-2'
 }],
 page_23: [{
 	idx: '1',
@@ -930,55 +917,55 @@ page_23: [{
 	y: '205',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-03-1',
+	popup: '1-1-3',
 	group: '23-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '477',
 	y: '792',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-03-2.pptx',
-	iconMode: 'file'
+	popup: '1-1-3',
+	group: '23-2'
 }],
 page_24: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '377',
 	y: '601',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-03-3.pptx',
-	iconMode: 'file'
+	popup: '1-1-3',
+	group: '24-1'
 }],
 page_25: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '341',
 	y: '290.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-03-4.pptx',
-	iconMode: 'file'
+	popup: '1-1-3',
+	group: '25-1'
 }],
 page_27: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '425',
 	y: '90.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-03-6.pptx',
-	iconMode: 'file'
+	popup: '1-1-3',
+	group: '27-2'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -988,7 +975,7 @@ page_27: [{
 	y: '173',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-03-5',
+	popup: '1-1-3',
 	group: '27-1'
 }],
 page_28: [{
@@ -1000,20 +987,20 @@ page_28: [{
 	y: '145',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-03-7',
+	popup: '1-1-3',
 	group: '28-1'
 }],
 page_29: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '328',
 	y: '192.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-03-8.pptx',
-	iconMode: 'file'
+	popup: '1-1-3',
+	group: '29-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -1023,8 +1010,8 @@ page_29: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-1-03-9',
-	group: '29-1'
+	popup: '1-1-3',
+	group: '29-2'
 }],
 page_30: [{
 	idx: '1',
@@ -1035,31 +1022,31 @@ page_30: [{
 	y: '203',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-1-04-1',
+	popup: '1-1-4',
 	group: '30-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '480',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-2.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '30-2'
 }],
 page_31: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '449',
 	y: '457',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-3.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '31-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -1074,27 +1061,27 @@ page_31: [{
 }],
 page_32: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '322',
 	y: '458',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-4.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '32-1'
 }],
 page_33: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '327',
-	y: '89.5',
+	y: '89.7',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-5.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '33-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -1104,8 +1091,8 @@ page_33: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-1-04-6',
-	group: '33-1'
+	popup: '1-1-4',
+	group: '33-2'
 }],
 page_34: [{
 	idx: '1',
@@ -1131,27 +1118,27 @@ page_34: [{
 	iconMode: 'file'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '162',
 	y: '126',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-7.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '34-1'
 }],
 page_35: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '478',
 	y: '100',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-1-04-8.pptx',
-	iconMode: 'file'
+	popup: '1-1-4',
+	group: '35-1'
 }],
 page_36: [{
 	idx: '1',
@@ -1212,31 +1199,31 @@ page_37: [{
 	y: '204',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-2-01-1',
+	popup: '1-2-1',
 	group: '37-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '434',
 	y: '861',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-01-2.pptx',
-	iconMode: 'file'
+	popup: '1-2-1',
+	group: '37-2'
 }],
 page_38: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '598',
 	y: '495',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-01-3.pptx',
-	iconMode: 'file'
+	popup: '1-2-1',
+	group: '38-1'
 }],
 page_39: [{
 	idx: '1',
@@ -1247,30 +1234,30 @@ page_39: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-2-01-6',
-	group: '39-1'
+	popup: '1-2-1',
+	group: '39-3'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '381',
 	y: '382',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-01-5.pptx',
-	iconMode: 'file'
+	popup: '1-2-1',
+	group: '39-2'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '476',
 	y: '230',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-01-4.pptx',
-	iconMode: 'file'
+	popup: '1-2-1',
+	group: '39-1'
 }],
 page_40: [{
 	idx: '1',
@@ -1285,15 +1272,15 @@ page_40: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '544',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-02-1.pptx',
-	iconMode: 'file'
+	popup: '1-2-2',
+	group: '40-1'
 }],
 page_41: [{
 	idx: '1',
@@ -1308,15 +1295,15 @@ page_41: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '466',
 	y: '623',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-02-2.pptx',
-	iconMode: 'file'
+	popup: '1-2-2',
+	group: '41-1'
 }, {
 	idx: '3',
 	type: 'link',
@@ -1331,15 +1318,15 @@ page_41: [{
 }],
 page_42: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '355',
 	y: '544',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-02-3.pptx',
-	iconMode: 'file'
+	popup: '1-2-2',
+	group: '42-1'
 }],
 page_43: [{
 	idx: '1',
@@ -1354,15 +1341,15 @@ page_43: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '331',
 	y: '455',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-02-4.pptx',
-	iconMode: 'file'
+	popup: '1-2-2',
+	group: '43-1'
 }, {
 	idx: '3',
 	type: 'link',
@@ -1383,8 +1370,8 @@ page_43: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-2-02-5',
-	group: '43-1'
+	popup: '1-2-2',
+	group: '43-2'
 }],
 page_44: [{
 	idx: '1',
@@ -1399,50 +1386,50 @@ page_44: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '458',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-1.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '44-1'
 }],
 page_45: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '399',
 	y: '321',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-2.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '45-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '330',
 	y: '536.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-3.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '45-2'
 }],
 page_46: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '315',
 	y: '603',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-4.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '46-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -1457,15 +1444,15 @@ page_46: [{
 }],
 page_47: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '395',
 	y: '90.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-5.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '47-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -1475,31 +1462,31 @@ page_47: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-2-03-6',
-	group: '47-1'
+	popup: '1-2-3',
+	group: '47-2'
 }],
 page_48: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '158',
 	y: '535',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-8.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '48-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '159',
 	y: '129',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-7.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '48-2'
 }, {
 	idx: '3',
 	type: 'popup',
@@ -1525,22 +1512,22 @@ page_48: [{
 }],
 page_49: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '397',
 	y: '100',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-2-03-9.pptx',
-	iconMode: 'file'
+	popup: '1-2-3',
+	group: '49-1'
 }],
 page_50: [{
 	idx: '1',
 	type: 'link',
 	w: '31',
 	h: '31',
-	x: '620',
+	x: '630',
 	y: '831',
 	icon: 'turn/icons/자료.png',
 	tip: '자료',
@@ -1573,65 +1560,65 @@ page_50: [{
 	tY: '10',
 	iconMode: 'popup',
 	tState: 'popup'
-}, {
-	idx: '4',
-	type: 'popup',
-	w: '31',
-	h: '31',
-	x: '658',
-	y: '140',
-	icon: 'turn/icons/단어 사전.png',
-	tip: '단어 사전',
-	popup: '[단어 사전] 지학_도덕②_1_3_마음의 평화.pdf',
-	group: '50-1'
+// }, {
+// 	idx: '4',
+// 	type: 'popup',
+// 	w: '31',
+// 	h: '31',
+// 	x: '658',
+// 	y: '140',
+// 	icon: 'turn/icons/단어 사전.png',
+// 	tip: '단어 사전',
+// 	popup: '[단어 사전] 지학_도덕②_1_3_마음의 평화.pdf',
+// 	group: '50-1'
 }],
 page_51: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '630',
 	y: '833',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-01-1.pptx',
-	iconMode: 'file'
+	popup: '1-3-1',
+	group: '51-1'
 }],
 page_52: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '318',
 	y: '392',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-01-2.pptx',
-	iconMode: 'file'
+	popup: '1-3-1',
+	group: '52-1'
 }],
 page_54: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '309',
 	y: '601',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-01-3.pptx',
-	iconMode: 'file'
+	popup: '1-3-1',
+	group: '54-1'
 }],
 page_55: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '404',
 	y: '568',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-01-4.pptx',
-	iconMode: 'file'
+	popup: '1-3-1',
+	group: '55-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -1665,19 +1652,19 @@ page_57: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-3-01-5',
-	group: '57-1'
+	popup: '1-3-1',
+	group: '57-2'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '404',
 	y: '89.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-01-6.pptx',
-	iconMode: 'file'
+	popup: '1-3-1',
+	group: '57-1'
 }],
 page_58: [{
 	idx: '1',
@@ -1688,19 +1675,19 @@ page_58: [{
 	y: '203',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-3-02-1',
+	popup: '1-3-2',
 	group: '58-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '500',
 	y: '858',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-2.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '58-2'
 }],
 page_59: [{
 	idx: '1',
@@ -1727,39 +1714,39 @@ page_60: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '278',
 	y: '560.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-3.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '60-1'
 }],
 page_62: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '477',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-4.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '62-1'
 }],
 page_63: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '365',
 	y: '95',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-5.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '63-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -1769,8 +1756,8 @@ page_63: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-3-02-6',
-	group: '63-1'
+	popup: '1-3-2',
+	group: '63-2'
 }],
 page_64: [{
 	idx: '1',
@@ -1796,38 +1783,38 @@ page_64: [{
 	iconMode: 'file'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '157',
 	y: '131',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-7.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '64-1'
 }, {
 	idx: '4',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '157',
 	y: '585',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-8.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '64-2'
 }],
 page_65: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '370',
 	y: '97',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-3-02-9.pptx',
-	iconMode: 'file'
+	popup: '1-3-2',
+	group: '65-1'
 }],
 page_66: [{
 	idx: '1',
@@ -1888,31 +1875,31 @@ page_67: [{
 	y: '206',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-1-4-01-1',
+	popup: '1-4-1',
 	group: '67-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '520',
 	y: '863',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-01-2.pptx',
-	iconMode: 'file'
+	popup: '1-4-1',
+	group: '67-2'
 }],
 page_68: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '469',
 	y: '594',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-01-3.pptx',
-	iconMode: 'file'
+	popup: '1-4-1',
+	group: '68-1'
 }],
 page_69: [{
 	idx: '1',
@@ -1950,15 +1937,15 @@ page_70: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '449',
 	y: '374',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-01-4.pptx',
-	iconMode: 'file'
+	popup: '1-4-1',
+	group: '70-1'
 }],
 page_71: [{
 	idx: '1',
@@ -1969,32 +1956,32 @@ page_71: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-4-01-5',
+	popup: '1-4-1',
 	group: '71-1'
 }],
 page_72: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '384',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-1.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '72-1'
 }],
 page_73: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '395',
 	y: '479',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-2.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '73-1'
 }],
 page_74: [{
 	idx: '1',
@@ -2009,15 +1996,15 @@ page_74: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '166',
 	y: '667',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-3.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '74-1'
 }],
 page_75: [{
 	idx: '1',
@@ -2032,38 +2019,38 @@ page_75: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '190',
 	y: '513',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-4.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '75-1'
 }],
 page_76: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '208',
 	y: '384',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-5.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '76-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '204',
 	y: '797',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-6.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '76-2'
 }],
 page_77: [{
 	idx: '1',
@@ -2074,42 +2061,42 @@ page_77: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-1-4-02-8',
-	group: '77-1'
+	popup: '1-4-2',
+	group: '77-2'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '430',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-7.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '77-1'
 }],
 page_78: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '167',
 	y: '129',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-9.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '78-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '167',
 	y: '511',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-10.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '78-2'
 }, {
 	idx: '3',
 	type: 'popup',
@@ -2135,15 +2122,15 @@ page_78: [{
 }],
 page_79: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '378',
 	y: '100',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-11.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '79-1'
 }],
 page_80: [{
 	idx: '1',
@@ -2170,15 +2157,15 @@ page_80: [{
 }],
 page_81: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '456',
 	y: '87',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-1-4-02-12.pptx',
-	iconMode: 'file'
+	popup: '1-4-2',
+	group: '81-1'
 }],
 page_82: [{
 	idx: '1',
@@ -2244,8 +2231,8 @@ page_85: [{
 	y: '76',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-2',
-	group: '85-1'
+	popup: '2-1-1',
+	group: '84-1'
 }],
 page_86: [{
 	idx: '1',
@@ -2274,17 +2261,17 @@ page_86: [{
 	tip: '내용 정리 PPT',
 	link: '[내용 정리 PPT] 지학_도덕②_2_1_타인',
 	iconMode: 'file'
-}, {
-	idx: '3',
-	type: 'popup',
-	w: '31',
-	h: '31',
-	x: '440',
-	y: '155',
-	icon: 'turn/icons/단어 사전.png',
-	tip: '단어 사전',
-	popup: 'MH2-2-1_words',
-	group: '86-1'
+// }, {
+// 	idx: '3',
+// 	type: 'popup',
+// 	w: '31',
+// 	h: '31',
+// 	x: '440',
+// 	y: '155',
+// 	icon: 'turn/icons/단어 사전.png',
+// 	tip: '단어 사전',
+// 	popup: 'MH2-2-1_words',
+// 	group: '86-1'
 }, {
 	idx: '4',
 	type: 'link',
@@ -2306,7 +2293,7 @@ page_87: [{
 	y: '202',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-2-1-01-1',
+	popup: '2-1-1',
 	group: '87-1'
 }, {
 	idx: '2',
@@ -2332,38 +2319,38 @@ page_87: [{
 	iconMode: 'url'
 }, {
 	idx: '4',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '537',
 	y: '858',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-01-2.pptx',
-	iconMode: 'file'
+	popup: '2-1-1',
+	group: '87-2'
 }],
 page_88: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '570',
 	y: '371',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-01-3.pptx',
-	iconMode: 'file'
+	popup: '2-1-1',
+	group: '88-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '413',
 	y: '595',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-01-4.pptx',
-	iconMode: 'file'
+	popup: '2-1-1',
+	group: '88-2'
 }],
 page_89: [{
 	idx: '1',
@@ -2379,27 +2366,27 @@ page_89: [{
 }],
 page_90: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '267',
 	y: '555',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-01-5.pptx',
-	iconMode: 'file'
+	popup: '2-1-1',
+	group: '90-1'
 }],
 page_91: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '420',
 	y: '89',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-01-6.pptx',
-	iconMode: 'file'
+	popup: '2-1-1',
+	group: '91-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -2409,44 +2396,44 @@ page_91: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-1-01-7',
-	group: '91-1'
+	popup: '2-1-1',
+	group: '91-2'
 }],
 page_92: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '449',
 	y: '857',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-02-1.pptx',
-	iconMode: 'file'
+	popup: '2-1-2',
+	group: '92-1'
 }],
 page_93: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '443',
 	y: '567',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-02-2.pptx',
-	iconMode: 'file'
+	popup: '2-1-2',
+	group: '93-1'
 }],
 page_94: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '310',
 	y: '596',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-02-3.pptx',
-	iconMode: 'file'
+	popup: '2-1-2',
+	group: '94-1'
 }],
 page_95: [{
 	idx: '1',
@@ -2457,19 +2444,19 @@ page_95: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-1-02-5',
-	group: '95-1'
+	popup: '2-1-2',
+	group: '95-2'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '320',
 	y: '594',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-02-4.pptx',
-	iconMode: 'file'
+	popup: '2-1-2',
+	group: '95-1'
 }],
 page_96: [{
 	idx: '1',
@@ -2480,66 +2467,66 @@ page_96: [{
 	y: '205',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-2-1-03-1',
+	popup: '2-1-3',
 	group: '96-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '595',
 	y: '832',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-2.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '96-2'
 }],
 page_97: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '335',
 	y: '586.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-4.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '97-2'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '435',
 	y: '395',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-3.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '97-1'
 }],
 page_98: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '339',
 	y: '556',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-5.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '98-1'
 }],
 page_99: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '347',
 	y: '89.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-6.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '99-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -2549,31 +2536,31 @@ page_99: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-1-03-7',
-	group: '99-1'
+	popup: '2-1-3',
+	group: '99-2'
 }],
 page_100: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '160',
 	y: '123',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-8.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '100-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '160',
 	y: '477',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-9.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '100-2'
 }, {
 	idx: '3',
 	type: 'link',
@@ -2610,15 +2597,15 @@ page_101: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '344',
 	y: '115',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-1-03-10.pptx',
-	iconMode: 'file'
+	popup: '2-1-3',
+	group: '101-1'
 }],
 page_102: [{
 	idx: '1',
@@ -2647,17 +2634,17 @@ page_102: [{
 	tY: '10',
 	iconMode: 'popup',
 	tState: 'popup'
-}, {
-	idx: '3',
-	type: 'popup',
-	w: '31',
-	h: '31',
-	x: '483',
-	y: '185',
-	icon: 'turn/icons/단어 사전.png',
-	tip: '단어 사전',
-	popup: 'MH2-2-2_words',
-	group: '102-1'
+// }, {
+// 	idx: '3',
+// 	type: 'popup',
+// 	w: '31',
+// 	h: '31',
+// 	x: '483',
+// 	y: '185',
+// 	icon: 'turn/icons/단어 사전.png',
+// 	tip: '단어 사전',
+// 	popup: 'MH2-2-2_words',
+// 	group: '102-1'
 }, {
 	idx: '4',
 	type: 'link',
@@ -2672,87 +2659,87 @@ page_102: [{
 }],
 page_103: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '578',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-1.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '103-1'
 }],
 page_104: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '310',
 	y: '524',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-2.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '104-1'
 }],
 page_105: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '328',
 	y: '600',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-3.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '105-1'
 }],
 page_106: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '255',
 	y: '621',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-4.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '106-1'
 }],
 page_107: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '337',
 	y: '429',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-5.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '107-1'
 }],
 page_108: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '290',
 	y: '612',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-6.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '108-1'
 }],
 page_109: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '376',
-	y: '80',
+	y: '90.5',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-01-7.pptx',
-	iconMode: 'file'
+	popup: '2-2-1',
+	group: '109-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -2762,8 +2749,8 @@ page_109: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-2-01-8',
-	group: '109-1'
+	popup: '2-2-1',
+	group: '109-2'
 }],
 page_110: [{
 	idx: '1',
@@ -2774,7 +2761,7 @@ page_110: [{
 	y: '206',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-2-2-02-1',
+	popup: '2-2-2',
 	group: '110-1'
 }, {
 	idx: '2',
@@ -2789,51 +2776,51 @@ page_110: [{
 	iconMode: 'url'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '510',
 	y: '862',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-2.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '110-2'
 }],
 page_111: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '387',
 	y: '594',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-3.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '111-1'
 }],
 page_112: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '401',
-	y: '471.5',
+	y: '471.2',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-4.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '112-1'
 }],
 page_113: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '480',
 	y: '336',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-5.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '113-1'
 }],
 page_114: [{
 	idx: '1',
@@ -2848,27 +2835,27 @@ page_114: [{
 	iconMode: 'url'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '293',
 	y: '433',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-6.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '114-1'
 }],
 page_115: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '315',
 	y: '574',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-7.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '115-1'
 }],
 page_116: [{
 	idx: '1',
@@ -2884,15 +2871,15 @@ page_116: [{
 }],
 page_117: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '322',
 	y: '330',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-8.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '117-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -2902,7 +2889,8 @@ page_117: [{
 	y: '808',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-2-02-9'
+	popup: '2-2-2',
+	group: '117-2'
 }],
 page_118: [{
 	idx: '1',
@@ -2928,38 +2916,38 @@ page_118: [{
 	iconMode: 'file'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '159',
 	y: '125',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-10.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '118-1'
 }, {
 	idx: '4',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '159',
 	y: '679',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-11.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '118-2'
 }],
 page_119: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '375',
 	y: '100',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-2-02-12.pptx',
-	iconMode: 'file'
+	popup: '2-2-2',
+	group: '119-1'
 }],
 page_120: [{
 	idx: '1',
@@ -2988,17 +2976,17 @@ page_120: [{
 	tY: '10',
 	iconMode: 'popup',
 	tState: 'popup'
-}, {
-	idx: '3',
-	type: 'link',
-	w: '31',
-	h: '31',
-	x: '445',
-	y: '165',
-	icon: 'turn/icons/단어 사전.png',
-	tip: '단어 사전',
-	link: '[단어 사전] 지학_도덕②_2_3_성윤리.pdf',
-	iconMode: 'file'
+// }, {
+// 	idx: '3',
+// 	type: 'link',
+// 	w: '31',
+// 	h: '31',
+// 	x: '445',
+// 	y: '165',
+// 	icon: 'turn/icons/단어 사전.png',
+// 	tip: '단어 사전',
+// 	link: '[단어 사전] 지학_도덕②_2_3_성윤리.pdf',
+// 	iconMode: 'file'
 }, {
 	idx: '4',
 	type: 'link',
@@ -3020,54 +3008,55 @@ page_121: [{
 	y: '204',
 	icon: 'turn/icons/동영상.png',
 	tip: '동영상',
-	popup: 'MD2-2-3-01-1'
+	popup: '2-3-1',
+	group: '121-1'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '472',
 	y: '782',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-01-2.pptx',
-	iconMode: 'file'
+	popup: '2-3-1',
+	group: '121-2'
 }],
 page_122: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '540',
 	y: '569',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-01-3.pptx',
-	iconMode: 'file'
+	popup: '2-3-1',
+	group: '122-1'
 }],
 page_123: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '337',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-01-4.pptx',
-	iconMode: 'file'
+	popup: '2-3-1',
+	group: '123-1'
 }],
 page_124: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '361',
 	y: '544',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-01-5.pptx',
-	iconMode: 'file'
+	popup: '2-3-1',
+	group: '124-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -3077,31 +3066,32 @@ page_124: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-3-01-6'
+	popup: '2-3-1',
+	group: '124-2'
 }],
 page_125: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '535',
 	y: '860',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-02-1.pptx',
-	iconMode: 'file'
+	popup: '2-3-2',
+	group: '125-1'
 }],
 page_126: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '516',
-	y: '575',
+	y: '580',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-02-2.pptx',
-	iconMode: 'file'
+	popup: '2-3-2',
+	group: '126-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -3116,15 +3106,15 @@ page_126: [{
 }],
 page_127: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '397',
 	y: '90',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-02-3.pptx',
-	iconMode: 'file'
+	popup: '2-3-2',
+	group: '127-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -3139,15 +3129,15 @@ page_127: [{
 }],
 page_128: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '469',
 	y: '595',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-02-4.pptx',
-	iconMode: 'file'
+	popup: '2-3-2',
+	group: '128-1'
 }],
 page_129: [{
 	idx: '1',
@@ -3158,18 +3148,19 @@ page_129: [{
 	y: '803',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-3-02-6'
+	popup: '2-3-2',
+	group: '129-2'
 }, {
 	idx: '2',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '525',
 	y: '123',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-02-5.pptx',
-	iconMode: 'file'
+	popup: '2-3-2',
+	group: '129-1'
 }, {
 	idx: '3',
 	type: 'link',
@@ -3184,27 +3175,27 @@ page_129: [{
 }],
 page_130: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '363',
 	y: '858',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-1.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '130-1'
 }],
 page_131: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '397',
 	y: '623',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-2.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '131-1'
 }, {
 	idx: '2',
 	type: 'link',
@@ -3219,27 +3210,27 @@ page_131: [{
 }],
 page_132: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '312',
 	y: '665',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-3.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '132-1'
 }],
 page_133: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '523',
 	y: '122',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-4.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '133-1'
 }, {
 	idx: '2',
 	type: 'popup',
@@ -3249,7 +3240,8 @@ page_133: [{
 	y: '833',
 	icon: 'turn/icons/스스로 점검하기.png',
 	tip: '스스로 점검하기',
-	popup: 'MD2-2-3-03-5'
+	popup: '2-3-3',
+	group: '133-2'
 }],
 page_134: [{
 	idx: '1',
@@ -3275,38 +3267,38 @@ page_134: [{
 	iconMode: 'file'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '158',
 	y: '129',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-6.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '134-1'
 }, {
 	idx: '4',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '158',
 	y: '555',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-7.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '134-2'
 }],
 page_135: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '617',
 	y: '100',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-8.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '135-1'
 }],
 page_136: [{
 	idx: '1',
@@ -3355,15 +3347,15 @@ page_136: [{
 }],
 page_137: [{
 	idx: '1',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '520',
 	y: '84',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-9.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '137-1'
 }],
 page_138: [{
 	idx: '1',
@@ -3389,79 +3381,1468 @@ page_138: [{
 	iconMode: 'url'
 }, {
 	idx: '3',
-	type: 'link',
+	type: 'popup',
 	w: '31',
 	h: '31',
 	x: '602',
 	y: '171',
 	icon: 'turn/icons/예시 답안.png',
 	tip: '예시 답안',
-	link: '[예시 답안] MD2-2-3-03-10.pptx',
-	iconMode: 'file'
+	popup: '2-3-3',
+	group: '138-1'
 }],
-//4단원-khr
-	page_211: [{
-		idx: '1',
-		type: 'popup',
-		w: '31',
-		h: '31',
-		x: '652',
-		y: '92',
-		icon: 'turn/icons/동영상.png',
-		tip: '동영상',
-		popup: '4-1-1',
-		group: '210-1'
-	}],
- page_212: [{
-		idx: '1',
-		type: 'link',
-		w: '31',
-		h: '31',
-		x: '383',
-		y: '140',
-		icon: 'turn/icons/내용 정리 PPT.png',
-		tip: '내용 정리 PPT',
-		link: 'book/내용 정리/4-1_자연을 어떻게 바라보며 관계를 맺어야 할까.pptx',
-		iconMode: 'file'
-	},{
-		idx: '2',
-		type: 'switch',
-		w: '31',
-		h: '31',
-		x: '504',
-		y: '140',
-		icon: 'turn/icons/중단원 구조도.png',
-		tip: '중단원 구조도',
-		tImg: 'turn/targets/중단원 구조도_212p.png',
-		tW: '0',
-		tH: '0',
-		tX: '10',
-		tY: '10',
-		iconMode: 'popup',
-		tState: 'popup'
-	},
-	{ idx: '3',
-		type: 'link',
-		w: '31',
-		h: '31',
-		x: '626',
-		y: '140',
-		icon: 'turn/icons/단어 사전.png',
-		tip: '단어 사전',
-		link: 'book/단어 사전/단어 사전_4-1.pdf',
-		iconMode: 'file'
-	},{
-		idx: '4',
-		type: 'link',
-		w: '31',
-		h: '31',
-		x: '642',
-		y: '204',
-		icon: 'turn/icons/자료.png',
-		tip: '자료',
-		link: 'https://code.jihak.co.kr/qr/2gFZV2IVkL2KTieG',
-		iconMode: 'url'
-	}],
-		
+page_140: [{
+	idx: '1',
+	type: 'page',
+	w: '280',
+	h: '41',
+	x: '140',
+	y: '719',
+	icon: 'turn/images/soft_gray_rect.png',
+	tip: '',
+	page: 142,
+}, {
+	idx: '2',
+	type: 'page',
+	w: '230',
+	h: '41',
+	x: '140',
+	y: '769',
+	icon: 'turn/images/soft_gray_rect.png',
+	tip: '',
+	page: 156,
+}, {
+	idx: '3',
+	type: 'page',
+	w: '340',
+	h: '41',
+	x: '140',
+	y: '815',
+	icon: 'turn/images/soft_gray_rect.png',
+	tip: '',
+	page: 172,
+}, {
+	idx: '4',
+	type: 'page',
+	w: '310',
+	h: '41',
+	x: '140',
+	y: '861',
+	icon: 'turn/images/soft_gray_rect.png',
+	tip: '',
+	page: 188
+}],
+page_141: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '637',
+	y: '82',
+	icon: 'turn/icons/동영상.png',
+	tip: '동영상',
+	popup: '3-1-1',
+	group: '140-1'
+}],
+page_142: [{
+	idx: '1',
+	type: 'switch',
+	w: '31',
+	h: '31',
+	x: '330',
+	y: '178',
+	icon: 'turn/icons/중단원 구조도.png',
+	tip: '중단원 구조도',
+	tImg: 'turn/targets/142_popup_1.png',
+	tW: '0',
+	tH: '0',
+	tX: '10',
+	tY: '10',
+	iconMode: 'popup',
+	tState: 'popup'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '210',
+	y: '178',
+	icon: 'turn/icons/내용 정리 PPT.png',
+	tip: '내용 정리 PPT',
+	link: '[내용 정리 PPT] 지학_도덕②_3_1_정의.pptx',
+	iconMode: 'file'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '640',
+	y: '160',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/EQhxlMKaysji9882',
+	iconMode: 'url'
+}],
+page_143: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '544',
+	y: '861',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '143-1'
+}],
+page_144: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '351',
+	y: '83',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=xX1hGaUIy2s',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '380',
+	y: '263',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '144-1'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '444',
+	y: '620',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '144-2'
+}],
+page_145: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '597',
+	y: '575',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=f2DRYRDG1Eo',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '648',
+	y: '833',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/orDGbRTAqzdPKXlQ',
+	iconMode: 'url'
+}],
+page_146: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '437',
+	y: '469.5',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '146-1'
+}],
+page_147: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '397',
+	y: '574.5',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '147-1'
+}],
+page_148: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '162',
+	y: '165',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=Un3LaZ8rS7U',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '382',
+	y: '418',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '148-1'
+}],
+page_149: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '390',
+	y: '833',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-1-1',
+	group: '149-2'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '476',
+	y: '90',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-1',
+	group: '149-1'
+}],
+page_150: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '200',
+	y: '204',
+	icon: 'turn/icons/동영상.png',
+	tip: '동영상',
+	popup: '3-1-2',
+	group: '150-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '571',
+	y: '794',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '150-2'
+}],
+page_151: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '415',
+	y: '534',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '151-1'
+}],
+page_153: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '306',
+	y: '523',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '153-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '390',
+	y: '808',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-1-2',
+	group: '153-2'
+}],
+page_154: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '361',
+	y: '53',
+	icon: 'turn/icons/중단원 형성 평가.png',
+	tip: '중단원 형성 평가',
+	link: '[중단원핵심평가문제] 지학_도덕②_3_1_정의.hwp',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '233',
+	y: '53',
+	icon: 'turn/icons/중단원 수행 평가.png',
+	tip: '중단원 수행 평가',
+	link: '[온라인 수행 평가] 지학_도덕②_3_1_정의.pdf',
+	iconMode: 'file'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '161',
+	y: '126',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '154-1'
+}, {
+	idx: '4',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '161',
+	y: '613',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '154-2'
+}],
+page_155: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '550',
+	y: '102',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-1-2',
+	group: '155-1'
+}],
+page_156: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '209',
+	y: '161',
+	icon: 'turn/icons/내용 정리 PPT.png',
+	tip: '내용 정리 PPT',
+	link: '[내용 정리 PPT] 지학_도덕②_3_2_국가와 시민.pptx',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'switch',
+	w: '31',
+	h: '31',
+	x: '328',
+	y: '161',
+	icon: 'turn/icons/중단원 구조도.png',
+	tip: '중단원 구조도',
+	tImg: 'turn/targets/156_popup_1.png',
+	tW: '0',
+	tH: '0',
+	tX: '10',
+	tY: '10',
+	iconMode: 'popup',
+	tState: 'popup'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '643',
+	y: '833',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/mLyQW9DUnQzbAiLp',
+	iconMode: 'url'
+}],
+page_157: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '523',
+	y: '860',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '157-1'
+}],
+page_158: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '421',
+	y: '665',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=1P_5aicCuL0',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '325',
+	y: '665',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '158-1'
+}],
+page_159: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '629',
+	y: '235',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=jFICRFKtAc4',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '652',
+	y: '640',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/YbenuSsitQPlJcHy',
+	iconMode: 'url'
+}],
+page_160: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '362',
+	y: '90',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '160-1'
+}],
+page_162: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '65',
+	y: '83',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=CI0PnfOsfA0&t=16s',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '65',
+	y: '221',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=wRvr6CJMmUc',
+	iconMode: 'url'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '406',
+	y: '596',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '162-3'
+}],
+page_163: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '440',
+	y: '467',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '163-1'
+}],
+page_164: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '272',
+	y: '170',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=qKJsbDJnfJU',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '361',
+	y: '90.5',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-1',
+	group: '164-2'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '355',
+	y: '806',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-2-1',
+	group: '163-1'
+}],
+page_165: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '646',
+	y: '832',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '165-1'
+}],
+page_167: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '295',
+	y: '168',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '167-1'
+}],
+page_168: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '351',
+	y: '90.5',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '168-1'
+}],
+page_169: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '549',
+	y: '467',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '169-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '390',
+	y: '808',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-2-2',
+	group: '169-1'
+}],
+page_170: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '361',
+	y: '53',
+	icon: 'turn/icons/중단원 형성 평가.png',
+	tip: '중단원 형성 평가',
+	link: '[중단원핵심평가문제] 지학_도덕②_3_2_국가와 시민.hwp',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '233',
+	y: '53',
+	icon: 'turn/icons/중단원 수행 평가.png',
+	tip: '중단원 수행 평가',
+	link: '[온라인 수행 평가] 지학_도덕②_3_2_국가와 시민.pdf',
+	iconMode: 'file'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '163',
+	y: '127',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '170-3'
+}],
+page_171: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '354',
+	y: '101',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-2-2',
+	group: '171-1'
+}],
+page_172: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '335',
+	y: '164',
+	icon: 'turn/icons/내용 정리 PPT.png',
+	tip: '내용 정리 PPT',
+	link: '[내용 정리 PPT] 지학_도덕②_3_3_세계시민.pptx',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'switch',
+	w: '31',
+	h: '31',
+	x: '363',
+	y: '165',
+	icon: 'turn/icons/중단원 구조도.png',
+	tip: '중단원 구조도',
+	tImg: 'turn/targets/172_popup_1.png',
+	tW: '0',
+	tH: '0',
+	tX: '10',
+	tY: '10',
+	iconMode: 'popup',
+	tState: 'popup'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '494',
+	y: '926',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/5eCXyMbJ8nBXzr0N',
+	iconMode: 'url'
+}],
+page_173: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '213',
+	y: '242',
+	icon: 'turn/icons/동영상.png',
+	tip: '동영상',
+	popup: '3-3-1',
+	group: '173-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '452',
+	y: '856',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '173-2'
+}],
+page_174: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '322',
+	y: '739',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '174-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '318',
+	y: '131',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '174-2'
+}],
+page_175: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '285',
+	y: '434',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '175-1'
+}],
+page_176: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '382',
+	y: '745',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '176-1'
+}],
+page_177: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '223',
+	y: '124',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-1',
+	group: '177-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '335',
+	y: '871',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-3-1',
+	group: '177-1'
+}],
+page_178: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '184',
+	y: '235',
+	icon: 'turn/icons/동영상.png',
+	tip: '동영상',
+	popup: '3-3-2',
+	group: '178-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '552',
+	y: '918',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '178-2'
+}],
+page_179: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '609',
+	y: '250',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=LtWMV1pmNZQ',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '609',
+	y: '250',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=MrvmSsxMmXo',
+	iconMode: 'url'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '322',
+	y: '739',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '179-3'
+}, {
+	idx: '4',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '318',
+	y: '131',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '179-4'
+}],
+page_180: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '77',
+	y: '497',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=YOqUmFGWDDM',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '45',
+	y: '499',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=sn1dle4zaWo',
+	iconMode: 'url'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '48',
+	y: '171',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=rZ-VaaHyBsU',
+	iconMode: 'url'
+}, {
+	idx: '4',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '285',
+	y: '434',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '180-4'
+}],
+page_181: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '261',
+	y: '233',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '181-1'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '573',
+	y: '725',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=EArAZa3Lg3o&t=5s',
+	iconMode: 'url'
+}],
+page_184: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '411',
+	y: '220',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '184-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '304',
+	y: '661',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '184-2'
+}],
+page_185: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '333',
+	y: '109',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '185-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '334',
+	y: '868',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-3-2',
+	group: '185-1'
+}],
+page_186: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '156',
+	y: '142',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '186-1'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '231',
+	y: '83',
+	icon: 'turn/icons/중단원 수행 평가.png',
+	tip: '중단원 수행 평가',
+	link: '[온라인 수행 평가] 지학_도덕②_3_3_세계시민.pdf',
+	iconMode: 'file'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '209',
+	y: '83',
+	icon: 'turn/icons/중단원 형성 평가.png',
+	tip: '중단원 형성 평가',
+	link: '[중단원핵심평가문제] 지학_도덕②_3_3_세계시민.hwp',
+	iconMode: 'file'
+}, {
+	idx: '4',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '154',
+	y: '142',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '186-4'
+}],
+page_187: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '399',
+	y: '118',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-3-2',
+	group: '187-1'
+}],
+page_188: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '299',
+	y: '158',
+	icon: 'turn/icons/내용 정리 PPT.png',
+	tip: '내용 정리 PPT',
+	link: '[내용 정리 PPT] 지학_도덕②_3_4_과학기술.pptx',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'switch',
+	w: '31',
+	h: '31',
+	x: '328',
+	y: '159',
+	icon: 'turn/icons/중단원 구조도.png',
+	tip: '중단원 구조도',
+	tImg: 'turn/targets/188_popup_1.png',
+	tW: '0',
+	tH: '0',
+	tX: '10',
+	tY: '10',
+	iconMode: 'popup',
+	tState: 'popup'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '489',
+	y: '880',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/uxYsYfOkJJWBi7lJ',
+	iconMode: 'url'
+}],
+page_189: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '217',
+	y: '235',
+	icon: 'turn/icons/동영상.png',
+	tip: '동영상',
+	popup: '3-4-1',
+	group: '189-1'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '243',
+	y: '235',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=moxV13rq3uA',
+	iconMode: 'url'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '430',
+	y: '859',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '189-3'
+}],
+page_190: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '377',
+	y: '586',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '190-1'
+}],
+page_191: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '332',
+	y: '286',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '191-1'
+}],
+page_192: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '453',
+	y: '181',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=A_yd1J8lZwQ',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '313',
+	y: '715',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '192-2'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '429',
+	y: '190',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '192-3'
+}],
+page_193: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '273',
+	y: '298',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1',
+	group: '193-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '333',
+	y: '896',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-4-1',
+	group: '193-1'
+}],
+page_194: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '185',
+	y: '243',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=EZNoC4jmGzg',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '215',
+	y: '859',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '194-2'
+}],
+page_195: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '448',
+	y: '364',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '195-1'
+}],
+page_196: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '133',
+	y: '400',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=FzDZE8ZQHLs',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '291',
+	y: '586',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '196-2'
+}],
+page_197: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '453',
+	y: '183',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=A_yd1J8lZwQ',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '313',
+	y: '715',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '197-2'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '429',
+	y: '190',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '197-3'
+}],
+page_198: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '474',
+	y: '276',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-2',
+	group: '198-1'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '309',
+	y: '895',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-4-2',
+	group: '198-1'
+}],
+page_199: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '185',
+	y: '241',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=EZNoC4jmGzg',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '508',
+	y: '862',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-3',
+	group: '199-2'
+}],
+page_200: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '448',
+	y: '364',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-1-2',
+	group: '200-1'
+}],
+page_202: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '335',
+	y: '525',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-3',
+	group: '202-1'
+}],
+page_203: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '500',
+	y: '758',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/LAuyjlyJILZOKjKR',
+	iconMode: 'url'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '336',
+	y: '894',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-4-3',
+	group: '203-1'
+}],
+page_204: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '202',
+	y: '93',
+	icon: 'turn/icons/중단원 수행 평가.png',
+	tip: '중단원 수행 평가',
+	link: '[온라인 수행 평가] 지학_도덕②_3_4_과학기술.pdf',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '230',
+	y: '94',
+	icon: 'turn/icons/중단원 형성 평가.png',
+	tip: '중단원 형성 평가',
+	link: '[중단원핵심평가문제] 지학_도덕②_3_4_과학기술.hwp',
+	iconMode: 'file'
+}, {
+	idx: '3',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '154',
+	y: '144',
+	icon: 'turn/icons/스스로 점검하기.png',
+	tip: '스스로 점검하기',
+	popup: '3-4-3',
+	group: '204-1'
+}],
+page_205: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '478',
+	y: '319',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://code.jihak.co.kr/qr/DOOxDPoRlmpRmnGd',
+	iconMode: 'url'
+}],
+page_207: [{
+	idx: '1',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '342',
+	y: '156',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-3',
+	group: '207-1'
+}, {
+	idx: '2',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '368',
+	y: '157',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=Z5Qv-eaEyqo',
+	iconMode: 'url'
+}, {
+	idx: '3',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '396',
+	y: '159',
+	icon: 'turn/icons/자료.png',
+	tip: '자료',
+	link: 'https://www.youtube.com/watch?v=RXVMp0oMHIo',
+	iconMode: 'url'
+}],
+page_208: [{
+	idx: '1',
+	type: 'link',
+	w: '31',
+	h: '31',
+	x: '213',
+	y: '130',
+	icon: 'turn/icons/대단원 수행 평가.png',
+	tip: '대단원 수행 평가',
+	link: '[대단원 수행평가] 지학_도덕②_3_사회공동체와의 관계.pdf',
+	iconMode: 'file'
+}, {
+	idx: '2',
+	type: 'popup',
+	w: '31',
+	h: '31',
+	x: '481',
+	y: '195',
+	icon: 'turn/icons/예시 답안.png',
+	tip: '예시 답안',
+	popup: '3-4-3',
+	group: '208-2'
+}],
 
 };
