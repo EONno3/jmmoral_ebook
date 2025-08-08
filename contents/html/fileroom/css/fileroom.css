@@ -123,6 +123,9 @@
 			line-height:55.5px;
 			text-align:center;
 			background-color: #fff;
+			height: 700px;
+			overflow-x: hidden;
+			overflow-y: auto;
 		}
 			
 			/*==============================*/
@@ -140,16 +143,14 @@
 				color:#000000;
 				
 			}
-				#view section.view-2>[data-dp="1"]>li:nth-child(1)>p,
-				#view section.view-2>[data-dp="1"]>li:nth-child(2)>p,
-				#view section.view-2>[data-dp="1"]>li:nth-child(3)>p{
+				#view section.view-2>[data-dp="1"]>li:not(:last-child)>p{
 					position:relative;top:80px;
 					text-align:left;
 					text-indent:40px;
 				}
 			
 			#view section.view-2>[data-dp="1"][data-lesson="4"]:before{
-				content:'';
+				/*content:'';*/
 				display:inline-block;
 				width:1286px;height:808px;
 				/*background-image:url('./../ui/bg-2.png');*/

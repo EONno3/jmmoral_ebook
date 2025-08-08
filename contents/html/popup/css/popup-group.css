@@ -19,7 +19,10 @@ body.pointer #view:after{
 	z-index:999;
 }
 
-
+section#body{
+	position: relative;
+	z-index: 10;
+}
 /*========
  * 배경 설정
  =========*/

@@ -115,7 +115,7 @@
 	/*=======================*/	
 	/*=======================*/
 	#chapter{
-		position:absolute;left:610px;top: 51px;
+		position:absolute;left:610px;top: 35px;
 		width:750px;
 	}
 	[data-depth="2"]{
@@ -133,10 +133,13 @@
 			font-weight:bold;
 			line-height:60px;
 		}
+		[data-chapter] span:nth-of-type(2){
+			letter-spacing: -1px;
+		}
 		[data-chapter]:before{
 			content:'';
 			display:inline-block;
-			width:28px;height:30px;
+			width:28px;height:28px;
 			background-size:200% 100%;
 			background-image: url("./../ui/btns/extend.png");
 			position:absolute;

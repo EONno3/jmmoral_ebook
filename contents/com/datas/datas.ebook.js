@@ -3399,4 +3399,69 @@ page_138: [{
 	link: '[예시 답안] MD2-2-3-03-10.pptx',
 	iconMode: 'file'
 }],
+//4단원-khr
+	page_211: [{
+		idx: '1',
+		type: 'popup',
+		w: '31',
+		h: '31',
+		x: '652',
+		y: '92',
+		icon: 'turn/icons/동영상.png',
+		tip: '동영상',
+		popup: '4-1-1',
+		group: '210-1'
+	}],
+ page_212: [{
+		idx: '1',
+		type: 'link',
+		w: '31',
+		h: '31',
+		x: '383',
+		y: '140',
+		icon: 'turn/icons/내용 정리 PPT.png',
+		tip: '내용 정리 PPT',
+		link: 'book/내용 정리/4-1_자연을 어떻게 바라보며 관계를 맺어야 할까.pptx',
+		iconMode: 'file'
+	},{
+		idx: '2',
+		type: 'switch',
+		w: '31',
+		h: '31',
+		x: '504',
+		y: '140',
+		icon: 'turn/icons/중단원 구조도.png',
+		tip: '중단원 구조도',
+		tImg: 'turn/targets/중단원 구조도_212p.png',
+		tW: '0',
+		tH: '0',
+		tX: '10',
+		tY: '10',
+		iconMode: 'popup',
+		tState: 'popup'
+	},
+	{ idx: '3',
+		type: 'link',
+		w: '31',
+		h: '31',
+		x: '626',
+		y: '140',
+		icon: 'turn/icons/단어 사전.png',
+		tip: '단어 사전',
+		link: 'book/단어 사전/단어 사전_4-1.pdf',
+		iconMode: 'file'
+	},{
+		idx: '4',
+		type: 'link',
+		w: '31',
+		h: '31',
+		x: '642',
+		y: '204',
+		icon: 'turn/icons/자료.png',
+		tip: '자료',
+		link: 'https://code.jihak.co.kr/qr/2gFZV2IVkL2KTieG',
+		iconMode: 'url'
+	}],
+		
+
 };
