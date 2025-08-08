@@ -30,9 +30,7 @@ DEV=(function(){
 	 */
 	function loadContent(){
 		
-		UTIL.query('#screen').attr('data-lesson', USER.depths[0]+1);
-
-		
+		UTIL.query('#screen').attr('data-lesson',parseInt(USER.depths[0])+1);
 		/*페이지*/
 		var $page=UTIL.query('#page').attr('data-page',USER.page);
 		$page.query('.page').text(USER.page);
@@ -40,117 +38,19 @@ DEV=(function(){
 		/*컨텐츠 정보*/
 		var ol=DATAS.index[USER.depths[0]];
 		if(ol){
-			if(ol.icon!=''){
-				/*lesson*/
-				var $d1=UTIL.query('[data-path="lesson"]');
-				$d1.innerHTML='<span class="icon">'+ol.icon+'</span>'; /*'<span>'+ol.title+'</span>';*/
-				/*chapter*/
-				var oc=ol.list[USER.depths[1]];
-				if(oc){
-					var $d2=UTIL.query('[data-path="chapter"]');
-					$d2.innerHTML='<span class="icon">'+oc.icon+'</span> <span>'+oc.title+'</span>';
-					
-					/*corner*/
-					var on=oc.list[USER.depths[2]];
-					var $d3=UTIL.query('[data-path="corner"]');
-					
-					switch(USER.group){
-						case '112-2':
-							$d3.hide();
-							// 'ol.title'을 'oc.title'로 바꾸고, 아이콘도 함께 표시해줍니다.
-							$d2.innerHTML = '<span class="icon">' + oc.icon + '</span> <span>' + oc.title + '</span>';
-						break;
-						case '132-1':
-							$d3.hide();
-							$d2.innerHTML = '<span class="icon">' + oc.icon + '</span> <span>' + oc.title + '</span>';
-						break;
-						case '172-1':
-							$d3.hide();
-							$d2.innerHTML='<span>'+ol.title+'</span>';
-						break;
-						case '244-1':
-							$d3.hide();
-							$d2.innerHTML='<span>'+ol.title+'</span>';
-						break;
-						break;
-						case '40-1': // <-- 1. 40페이지 팝업의 실제 ID로 바꿔주세요.
-						$d3.hide(); // 2. 아래 소제목은 숨깁니다.
-						$d2.innerHTML = '<span>' + ol.title + '</span>'; // 3. 제목 위치에 대단원 제목을 넣습니다.
-						break;
-						case '70-1': // <-- 1. 40페이지 팝업의 실제 ID로 바꿔주세요.
-						$d3.hide(); // 2. 아래 소제목은 숨깁니다.
-						$d2.innerHTML = '<span>' + ol.title + '</span>'; // 3. 제목 위치에 대단원 제목을 넣습니다.
-						break;
-						case '108-1': // <-- 1. 40페이지 팝업의 실제 ID로 바꿔주세요.
-						$d3.hide(); // 2. 아래 소제목은 숨깁니다.
-						$d2.innerHTML = '<span>' + ol.title + '</span>'; // 3. 제목 위치에 대단원 제목을 넣습니다.
-						break;
-						case '214-1': // <-- 1. 40페이지 팝업의 실제 ID로 바꿔주세요.
-						$d3.hide(); // 2. 아래 소제목은 숨깁니다.
-						$d2.innerHTML = '<span>' + ol.title + '</span>'; // 3. 제목 위치에 대단원 제목을 넣습니다.
-						break;
-						case '140-1': // <-- 1. 40페이지 팝업의 실제 ID로 바꿔주세요.
-						$d3.hide(); // 2. 아래 소제목은 숨깁니다.
-						$d2.innerHTML = '<span>' + ol.title + '</span>'; // 3. 제목 위치에 대단원 제목을 넣습니다.
-						break;
-						case '10-2':
-						case '20-2':
-						case '32-1':
-						case '18-2':
-						case '32-2':
-						case '44-2':
-						case '52-2':
-
-						case '60-1':
-						case '70-1':
-						case '60-2':
-						case '70-2':
-						case '74-2':
-						case '80-2':
-						case '90-2':
-
-						case '96-1':
-						case '108-1':
-						case '96-2':
-						case '108-2':
-						case '126-2':
-						case '132-2':		
-						case '136-1':
-						case '144-2':	
-						case '136-2':
-						case '154-2':
-						case '164-2':
-						case '186-2':
-						case '194-2':
-						
-						case '176-1':
-						case '176-2':
-							$d3.hide();
-						break;
-						default:
-							if(on){
-								$d3.innerHTML='<span class="icon">'+on.icon+'</span> <span>'+on.title+'</span>';
-								$d3.show();
-							}else{
-								$d3.hide();
-							};
-						break;
-					};
-				}else{
-					
-				};
-			}else{
-				
-				var $d1=UTIL.query('[data-path="lesson"]');
-				$d1.empty();
-				
+			/*lesson*/
+			var $d1=UTIL.query('[data-path="lesson"]');
+			$d1.innerHTML='<span class="icon">'+ol.icon+'</span> <span>'+ol.title+'</span>';
+			/*chapter*/
+			var oc=ol.list[USER.depths[1]];
+			if(oc){
 				var $d2=UTIL.query('[data-path="chapter"]');
-				$d2.innerHTML='<span>'+ol.title+'</span>';
-					
-				var oc=ol.list[USER.depths[1]];
-				if(oc){
+				$d2.innerHTML='<span class="icon">'+oc.icon+'</span> <span>'+oc.title+'</span>';
+				/*corner*/
+				var on=oc.list[USER.depths[2]];
+				if(on){
 					var $d3=UTIL.query('[data-path="corner"]');
-					$d3.innerHTML='<span class="icon">'+oc.icon+'</span> <span>'+oc.title+'</span>';
+					$d3.innerHTML='<span class="icon">'+on.icon+'</span> <span>'+on.title+'</span>';
 				};
 			};
 		};
@@ -170,7 +70,7 @@ DEV=(function(){
 			UTIL.iframe.unselectRemove($view, $ifr.attr('name'));
 			
 			$ifr.css('opacity',1);
-
+			
 			/*플러그인 정보 교체*/
 			changePlugins();
 		});
@@ -262,12 +162,6 @@ return{
 							var $span=$page.querySelector('span');
 							$span.text(obj.page);
 						};
-					break;
-					case 'single':
-						document.body.addClass('single');
-					break;
-					case 'normal':
-						document.body.removeClass('single');
 					break;
 				};
 			};

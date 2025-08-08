@@ -193,7 +193,12 @@ body{
 	#screen>#content{
 		position:absolute; left:200px; top:0px;
 		width:1920px; height:1080px;
+		/*left:0;
+		width:1720px;*/
 	}
+	/*html,body{
+			overflow-x:auto;
+	}*/
 
 /* ============
   색상
