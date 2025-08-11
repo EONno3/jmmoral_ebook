@@ -288,7 +288,7 @@
             sound.play('res/effect/WrongAnswer.mp3');
             $('.WrongImg').removeClass('on');
 
-            setTimeout(() => {
+            setTimeout(function() {
               $('.WrongImg').addClass('on');
             }, 100);
           }

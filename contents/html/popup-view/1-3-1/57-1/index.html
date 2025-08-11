@@ -217,7 +217,9 @@
 									</div>
 								</li>
 							</ul>
-							<span id="totalScore" data-ui="P:a b:445 l:550 Fs:30 Fw:900"></span>
+							<span id="totalScore" data-ui="P:a b:445 l:550 Fs:30 Fw:900">
+								
+							</span>
 
 							<!-- 구간표시 -->
 							<div id="range" class="range" data-ui="P:a"></div>
@@ -246,7 +248,7 @@
 				// 총점 계산
 				$('.check-list [data-radio]').click(function () {
 					var $this = $(this);
-					var $parent = $this.closest('[data-skill="radio" class="com-flex"]');
+					var $parent = $this.closest('[data-skill="radio"]');
 
 					$parent.find('[data-radio]').removeClass('radio-on');
 					$this.addClass('radio-on');
@@ -269,7 +271,7 @@
 						}
 					});
 
-					$('#totalScore').text(total);
+					$('#totalScore').text(total + '점');
 					//구간 추가
 					var $target = $('#range');
 					$target.removeClass('range_1 range_2 range_3');

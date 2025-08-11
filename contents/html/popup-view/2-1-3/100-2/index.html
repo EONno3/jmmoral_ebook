@@ -168,7 +168,7 @@
 		$(function () {
 			$(document).on('click', 'quizitem', function () {
 				const id = $(this).data('id');
-				$(`.answer[data-id="${id}"]`).show();
+				$('.answer[data-id="' + id + '"]').show();
 
 				if (
 					$('.answer[data-id="q-1"]').is(':visible') &&
@@ -180,7 +180,7 @@
 			});
 			$('.BtnLink').on('click', function () {
 				const id = $(this).data('id');
-				$(`.popup[data-id="${id}"]`).show();
+				$('.popup[data-id="' + id + '"]').show();
 			});
 			$('.BtnBack').on('click', function () {
 				$(this).closest('.popup').hide();
