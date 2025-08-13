@@ -3404,6 +3404,47 @@ page_138: [{
 }],
 
 //3단원-khr
+  page_140: [{
+		idx: '1',
+		type: 'page',
+		w: '300',
+		h: '41',
+		x: '140',
+		y: '719',
+		icon: 'turn/images/soft_gray_rect.png',
+		tip: '',
+		page: 142,
+	}, {
+		idx: '2',
+		type: 'page',
+		w: '230',
+		h: '41',
+		x: '140',
+		y: '769',
+		icon: 'turn/images/soft_gray_rect.png',
+		tip: '',
+		page: 156,
+	}, {
+		idx: '3',
+		type: 'page',
+		w: '300',
+		h: '41',
+		x: '140',
+		y: '815',
+		icon: 'turn/images/soft_gray_rect.png',
+		tip: '',
+		page: 172,
+	}, {
+		idx: '4',
+		type: 'page',
+		w: '290',
+		h: '41',
+		x: '140',
+		y: '861',
+		icon: 'turn/images/soft_gray_rect.png',
+		tip: '',
+		page: 188
+	}],
 	page_141: [{
 		idx: '1',
 		type: 'popup',
@@ -4751,6 +4792,17 @@ page_208: [{
 }],
 
 //4단원-khr
+  page_210: [{
+		idx: '1',
+		type: 'page',
+		w: '300',
+		h: '41',
+		x: '140',
+		y: '719',
+		icon: 'turn/images/soft_gray_rect.png',
+		tip: '',
+		page: 212
+	}],
 	page_211: [{
 		idx: '1',
 		type: 'popup',
