@@ -4822,7 +4822,7 @@ page_208: [{
 		y: '162',
 		icon: 'turn/icons/자료.png',
 		tip: '자료',
-		link: 'https://code.jihak.co.kr/qr/2gFZV2IVkL2KTieG',
+		link: 'https://code.jihak.co.kr/qr/VGEfmyhtQRTpPjAr',
 		iconMode: 'url'
 	},{
 		idx: '2',

@@ -27,7 +27,6 @@
     <style>
       .anwser {
         position: absolute;
-        z-index: 10;
         display: flex;
       }
       .anwser i {
@@ -44,8 +43,10 @@
         align-items: center;
         justify-content: center;
         font-style: normal;
+				z-index: 10;
       }
       .anwser em {
+				position: relative;
         display: inline-block;
         text-align: center;
         font-size: 30px;
@@ -53,6 +54,9 @@
         width: 70px;
         height: 43px;
         line-height: 43px;
+				font-style: normal;
+				font-size: 0;
+				z-index: 0;
       }
       .anwser em:nth-of-type(1) {
         border-radius: 30px 0 0 30px;
@@ -93,7 +97,8 @@
 
       <section data-design="십자말풀이" data-ui="w:1760">
         <div class="scroll" data-ui="h:580">
-          <article data-ui="BG:res/puzzle-off.png w:1732 h:765">
+          <article data-ui="w:1732 h:765 P:r">
+						<img src="res/puzzle-off.png" alt="" data-ui="w:1732 h:765 P:a t:-1 z:1">
             <span class="q-1 anwser" data-ui="t:275 l:294">
               <i>1</i>
               <em data-ui="BGc:#F6DAEB">북</em>
@@ -117,7 +122,7 @@
               <em data-ui="BGc:#D7F2DC">난</em>
               <em data-ui="BGc:#D7F2DC">화</em>
             </span>
-            <span class="q-4 anwser" data-type="세로" data-ui="t:189 l:85">
+            <span class="q-4 anwser" data-type="세로" data-ui="t:235 l:85">
               <i>4</i>
               <em data-ui="BGc:#F8E1DE">탄</em>
               <em data-ui="BGc:#F8E1DE">소</em>
