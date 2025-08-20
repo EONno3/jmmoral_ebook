@@ -116,7 +116,6 @@
 				width: 486px;
 				height: 74px;
 				border-radius: 30px;
-				font-family: 'KCC-DodamdodamR' ,'Nanum';
 				background-color: #fcefee;
 				border: 1px dotted #f2a6a3;
 				font-size: 26px;
@@ -131,6 +130,7 @@
 				cursor: pointer;
 				padding-left: 60px;
 				letter-spacing: -1px;
+       	font-family: 'RixXladywatermelonR','Nanum' !important;
 			}
 
 			.item:hover img{
@@ -164,6 +164,7 @@
 					var $el = $(this);
 					var duration = $el.data('animate-duration') || 0.5;
 					var delay = $el.data('animate-delay') || 0;
+					
 					$el.css({
 						'animation-duration': duration + 's',
 						'animation-delay': delay + 's'

@@ -4,7 +4,7 @@
  * 	플러그인  버튼 설정
  */
 [data-btn-plugin]{
-	background-size:100% 100%; 
+	background-size:200% 100%; 
 	cursor: pointer;
 }
 [data-btn-plugin]:hover{background-position-x: 100%;}

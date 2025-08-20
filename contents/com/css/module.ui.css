@@ -172,6 +172,21 @@
 	url('../../files/fonts/woff/OpenSans-Semibold.woff') format("woff"), 
 	url('../../files/fonts/woff/OpenSans-Semibold.woff2') format("woff2"), 
 }
+@font-face {
+    font-family: 'RixXladywatermelonR';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-4@1.0/RixXladywatermelonR.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+	font-family:'RixXladywatermelonR'; 
+	font-style:normal; 
+	font-weight:bold; 
+	src:local('※'), 
+	url('../../files/fonts/woff/RixXladywatermelonR.woff2') format("woff2"), 
+	url('../../files/fonts/otf/RixXladywatermelonR.otf') format("otf");
+}
 
 /*--------------------------------------------------------------
   	폰트 기본 셋팅 [띄어 쓰기 : &#xA0; / &#160; / &#32; 줄 바꿈 <br>]

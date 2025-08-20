@@ -7,7 +7,7 @@
   height: 940px;
   text-align: justify;
   padding: 30px 90px 60px;
-  /*border-bottom: 1px solid #ddd;*/
+  border-bottom: 1px solid #ddd;
   word-break: break-all;
 }
 #popup-view.xs {
@@ -38,6 +38,10 @@ small {
 
 .ff-3 {
   font-family: 'Tmoney' !important;
+}
+
+.ff-4{
+	font-family: 'RixXladywatermelonR' !important;
 }
 b {
   font-weight: 800;
@@ -76,21 +80,7 @@ header.mb_no {
 header [data-subject] {
   margin-bottom: 0;
 }
-/**=============
- * 	popupVideo
- =============*/
-#popup-view .popupVideo {
-  background-color: #fff;
-}
-#popup-view .popupVideo > .VIDEO {
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1670px;
-  height: 940px;
-}
-.VIDEO .v-screen video {
-  background-color: #fff;
-}
+
 
 /**=============
  * 	subject
@@ -1304,6 +1294,8 @@ table .ff-1 {
   font-family: 'Nanum';
   font-weight: 900;
 }
+
+
 quizItem table th.ff-1 {
   font-size: 56px;
 }
@@ -1662,6 +1654,29 @@ quizItem[data-design='단어'] quizBtn {
 #popup-view .popupVideo {
   z-index: 999;
 }
+
+/**=============
+ * 	popupVideo
+ =============*/
+#popup-view .popupVideo {
+  background-color:#fff;
+    position: absolute;
+    width: 1850px;
+    left: 50%;
+   transform: translateX(-50%);
+	 border-radius: 0 0 14px 14px;
+	 overflow: hidden;
+}
+#popup-view .popupVideo > .VIDEO {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1670px;
+  height: 940px;
+}
+.VIDEO .v-screen video {
+  background-color: #fff;
+}
+
 
 /**=============
  * 	data-skill="tab"

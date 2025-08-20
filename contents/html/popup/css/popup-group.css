@@ -159,7 +159,7 @@ body.pointer #view:after{
 #tools{
 	display:none;
 	position:absolute;
-	right:40px; top:-68px;
+	right:40px; top:-88px;
 	
 	width:370px; height:78px;
 	background-image: url('./../ui/tools/tools.png');
