@@ -178,6 +178,10 @@ return{
 		/*셋팅 속성*/
 		var $body=document.querySelector('body');
 		$body.attr('data-grade', USER.grade);
+
+		
+		$body.attr('data-grade', USER.grade);
+		
 		if(!EXE.is()) $body.addClass('web');
 		if(USER.controls) $body.addClass('hide-controls');
 		/*LOG*/

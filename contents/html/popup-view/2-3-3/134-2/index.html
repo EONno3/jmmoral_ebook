@@ -1,51 +1,202 @@
 <!DOCTYPE html>
 <html lang="ko">
-
-<head>
-	<!--메타 데이타-->
-	<meta charset="UTF-8" />
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-	<!--COMMON CSS-->
-	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
-	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
-	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
-	<link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
-	<!--COMMON JS-->
-	<script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
-	<script type="text/javascript" src="../../../../com/js/module.util.js"></script>
-	<script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
-	<script type="text/javascript" src="../../../../com/js/module.media.js"></script>
-	<script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
-	<!-- VIEW SRC-->
-	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
-	<link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
-	<link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
-	<script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
-	<script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
-	<!-- VIEW -->
-	<!--link rel="stylesheet" type="text/css" href="index.css" />
+  <head>
+    <!--메타 데이타-->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <!--COMMON CSS-->
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.ui.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.media.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../com/css/module.quiz.css" />
+    <!--COMMON JS-->
+    <script type="text/javascript" src="../../../../com/js/module.exe.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.util.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.fn.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.media.js"></script>
+    <script type="text/javascript" src="../../../../com/js/module.quiz.js"></script>
+    <!-- VIEW SRC-->
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.skill.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/popup.view.css" />
+    <link rel="stylesheet" type="text/css" href="../../[src]/css/screen.css" />
+    <script type="text/javascript" src="../../[src]/js/popup.skill.js"></script>
+    <script type="text/javascript" src="../../[src]/js/popup.view.js"></script>
+    <!-- VIEW -->
+    <!--link rel="stylesheet" type="text/css" href="index.css" />
     <script type="text/javascript" src="index.js" ></script-->
-</head>
 
-<body>
-	<main id="popup-view">
-		<header>
-			<!--주제-->
-    	<h1 data-subject="중단원 마무리 풀어보기"><span>중단원 마무리 풀어보기</span></h1>
-			<!--질문-->
+    <style>
+      .anwser {
+        position: absolute;
+        display: flex;
+      }
+      [data-design="십자말풀이"] i {
+        color: #fff;
+        border-radius: 30px;
+        width: 30px;
+        height: 30px;
+        background-color: #0062b1;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-style: normal;
+        z-index: 10;
+      }
+      .anwser em {
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 700;
+        width: 90px;
+        height: 90px;
+        line-height: 90px;
+        font-style: normal;
+        font-size: 0;
+        z-index: 0;
+      }
+      .anwser em:nth-of-type(1) {
+        border-radius: 90px 0 0 90px;
+      }
+      .anwser em:last-child {
+        border-radius: 0 90px 90px 0;
+      }
+      .anwser {
+        flex-direction: column;
+        align-items: center;
+        width: 90px;
+      }
 
-			<h2 data-question="중단원"><span>●</span> <span>오른쪽 설명에 해당하는 개념을 표에서 찾아 가로, 세로, 대각선으로 묶어 표시해 보자.</span></h2>
-			
-		</header>
+      .anwser em {
+        flex-direction: column;
+        width: 76px;
+      }
+      .anwser em:nth-of-type(1) {
+        border-radius: 90px 90px 0 0;
+      }
+      .anwser em:last-child {
+        border-radius: 0 0 90px 90px;
+      }
+      .anwser[data-type='45도'] {
+        width: 90px;
+        transform: rotate(45deg);
+      }
+      .anwser[data-type='45도'] em {
+        height: 110px;
+        line-height: 110px;
+      }
+      .anwser[data-type='45도'] i {
+        transform: rotate(-45deg);
+        left: -17px;
+        top: 4px;
+      }
 
-		<section data-design="십자말풀이" data-ui="w:1760">
-			<div class="scroll" data-ui="h:580">
-        <article data-ui="BG:res/puzzle-off.png w:1755 h:835"></article>
-				<!-- 활성화 이미지  -->
-        <!--<article data-ui="BG:res/puzzle-on.png w:1755 h:835"></article>-->
-			</div>
-		</section>
-	</main>
-</body>
+      .anwser[data-type='-45도'] {
+        width: 90px;
+        transform: rotate(-45deg);
+      }
+      .anwser[data-type='-45도'] em {
+        height: 110px;
+        line-height: 110px;
+      }
+      .anwser[data-type='-45도'] i {
+        transform: rotate(45deg);
+        left: 91px;
+        top: 16px;
+      }
+      .anwser[data-type='가로'] {
+        flex-direction: row;
+        align-items: center;
+        height: 90px;
+        width: auto;
+      }
+      .anwser[data-type='가로'] em {
+        height: 76px;
+        width: 90px;
+      }
+      .anwser[data-type='가로'] em:nth-of-type(1) {
+        border-radius: 90px 0 0 90px;
+      }
+      .anwser[data-type='가로'] em:last-child {
+        border-radius: 0 90px 90px 0;
+      }
+      .anwser[data-type='가로'] {
+        border-radius: 0 90px 90px 0;
+      }
+    </style>
+  </head>
 
+  <body>
+    <main id="popup-view">
+      <header>
+        <!--주제-->
+        <h1 data-subject="중단원 마무리 풀어보기"><span>중단원 마무리 풀어보기</span></h1>
+        <!--질문-->
+
+        <h2 data-question="중단원">
+          <span>●</span>
+          <span>오른쪽 설명에 해당하는 개념을 표에서 찾아 가로, 세로, 대각선으로 묶어 표시해 보자.</span>
+        </h2>
+      </header>
+
+      <section data-design="십자말풀이" data-ui="w:1770">
+        <div class="scroll" data-ui="h:620 mt:-20">
+          <article data-ui="w:1755 h:853 P:r">
+            <img src="res/puzzle-off.png" alt="" data-ui="P:a t:0 w:1755 z:1" />
+            <i data-ui="P:a t:455 l:47 ">1</i>
+            <span class="q-1 anwser" data-type="세로" data-ui="t:471 l:18">
+              <em data-ui="BGc:#F6DAEB">고</em>
+              <em data-ui="BGc:#F6DAEB">정</em>
+              <em data-ui="BGc:#F6DAEB">관</em>
+              <em data-ui="BGc:#F6DAEB">념</em>
+            </span>
+
+              <i data-ui="P:a t:366 l:385">2</i>
+            <span class="q-2 anwser" data-type="45도" data-ui="t:361 l:285">
+              <em data-ui="BGc:#D7F2DC">성</em>
+              <em data-ui="BGc:#D7F2DC">역</em>
+              <em data-ui="BGc:#D7F2DC">할</em>
+            </span>
+              <i data-ui="P:a t:366 l:450">3</i>
+            <span class="q-3 anwser" data-type="-45도" data-ui="t:352 l:469">
+              <em data-ui="BGc:#DDF3FD">성</em>
+              <em data-ui="BGc:#DDF3FD">윤</em>
+              <em data-ui="BGc:#DDF3FD">리</em>
+            </span>
+              <i data-ui="P:a t:96 l:627">4</i>
+            <span class="q-4 anwser" data-type="45도" data-ui="t:90 l:516">
+              <em data-ui="BGc:#EFE9E6">편</em>
+              <em data-ui="BGc:#EFE9E6">견</em>
+            </span>
+              <i data-ui="P:a t:12 l:810">5</i>
+            <span class="q-5 anwser" data-type="45도" data-ui="t:0 l:700">
+              <em data-ui="BGc:#D6D6FF">차</em>
+              <em data-ui="BGc:#D6D6FF">별</em>
+            </span>
+
+              <i data-ui="P:a t:737 l:465">6</i>
+            <span class="q-6 anwser" data-type="가로" data-ui="t:745 l:472">
+              <em data-ui="BGc:#CDD6C2">수</em>
+              <em data-ui="BGc:#CDD6C2">치</em>
+              <em data-ui="BGc:#CDD6C2">심</em>
+            </span>
+              <i data-ui="P:a t:108 l:100">7</i>
+            <span class="q-7 anwser" data-type="-45도" data-ui="t:89 l:153">
+              <em data-ui="BGc:#F8E1DE">동</em>
+              <em data-ui="BGc:#F8E1DE">의</em>
+            </span>
+              <i data-ui="P:a t:276 l:684">8</i>
+            <span class="q-8 anwser" data-type="세로" data-ui="t:289 l:654">
+              <em data-ui="BGc:#DFE4E8">음</em>
+              <em data-ui="BGc:#DFE4E8">란</em>
+              <em data-ui="BGc:#DFE4E8">물</em>
+            </span>
+          </article>
+          <!-- 활성화 이미지  -->
+          <!--<article data-ui="BG:res/puzzle-on.png w:1755 h:835"></article>-->
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

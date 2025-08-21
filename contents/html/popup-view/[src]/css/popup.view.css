@@ -43,6 +43,10 @@ small {
 .ff-4{
 	font-family: 'RixXladywatermelonR' !important;
 }
+
+.ff-5{
+  font-family: 'Open Sans' !important;
+}
 b {
   font-weight: 800;
 }
@@ -1277,7 +1281,7 @@ table tr > * + * {
 [data-table="베이지"].line-2 table td {
   border-bottom: 4px solid #d7bb8e;
   border-top: 4px solid #d7bb8e;
-  border-right: 4px solid #d7bb8e;
+  border-right: none;
 }
 
 [data-table="베이지"].line-2 table td {

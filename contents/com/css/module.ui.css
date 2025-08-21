@@ -165,26 +165,20 @@
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
-	src: url('../../files/fonts/eot/OpenSans-Semibold.eot'); /* IE9 이하 */
-  src:
-	url('../../files/fonts/eot/OpenSans-Semibold.eot?#iefix') format('embedded-opentype'), /* IE 호환 */
+	src:local('※'), 
+	url('../../files/fonts/eot/OpenSans-Semibold.eot') format('eot'),
 	url('../../files/fonts/woff/OpenSans-Semibold.woff') format("woff"), 
 	url('../../files/fonts/woff/OpenSans-Semibold.woff2') format("woff2"), 
 }
-@font-face {
-    font-family: 'RixXladywatermelonR';
-    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-4@1.0/RixXladywatermelonR.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-}
+
 
 @font-face {
 	font-family:'RixXladywatermelonR'; 
 	font-style:normal; 
 	font-weight:bold; 
 	src:local('※'), 
-	url('../../files/fonts/woff/RixXladywatermelonR.woff2') format("woff2"), 
+	url('../../files/fonts/eot/RixXladywatermelonR.eot') format("eot"), 
+	url('../../files/fonts/woff/RixXladywatermelonR.woff') format("woff"), 
 	url('../../files/fonts/otf/RixXladywatermelonR.otf') format("otf");
 }
 
@@ -198,6 +192,11 @@ body{
 	line-height:24px; 
 	letter-spacing:0px; 
 	text-indent:0px;
+}
+
+html {
+	
+	overflow-x: auto !important;
 }
 
 /*---------

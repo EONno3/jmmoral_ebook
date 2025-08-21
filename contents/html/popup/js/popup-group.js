@@ -33,6 +33,7 @@ DEV=(function(){
 		UTIL.query('#screen').attr('data-lesson',parseInt(USER.depths[0])+1);
 		/*페이지*/
 		var $page=UTIL.query('#page').attr('data-page',USER.page);
+		UTIL.query('#screen').attr('data-page',USER.page);
 		$page.query('.page').text(USER.page);
 		
 		/*컨텐츠 정보*/
