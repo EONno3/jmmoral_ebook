@@ -165,6 +165,265 @@
         </article>-->
         </div>
       </section>
+      <style>
+        article > img { pointer-events: none; z-index: 1 !important; }
+        .anwser { position: absolute; z-index: 5; }
+        .anwser em { position: relative; z-index: 6; background: transparent !important; }
+        [data-design="십자말풀이"] i { display:none; }
+      </style>
+      <script>
+        (function(){
+          var article = document.querySelector('article');
+          var finished = {};
+          var finishedOverlays = [];
+          var finishedOverlayById = {};
+          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false };
+          // 고정 오버레이 레이어(오답 클릭 등 외부 영향에서도 유지)
+          var overlayRoot = document.createElement('div');
+          function updateOverlayRootBounds(){
+            try {
+              var left = article.offsetLeft;
+              var top = article.offsetTop;
+              overlayRoot.style.left = left + 'px';
+              overlayRoot.style.top = top + 'px';
+              overlayRoot.style.width = article.offsetWidth + 'px';
+              overlayRoot.style.height = article.offsetHeight + 'px';
+            } catch(e){}
+          }
+          overlayRoot.style.position='absolute';
+          overlayRoot.style.pointerEvents='none';
+          overlayRoot.style.zIndex='11';
+          var scrollWrap = article.parentNode; // .scroll
+          (scrollWrap || article).appendChild(overlayRoot);
+          updateOverlayRootBounds();
+          window.addEventListener('resize', updateOverlayRootBounds);
+          if (scrollWrap && scrollWrap.addEventListener){ scrollWrap.addEventListener('scroll', updateOverlayRootBounds, true); }
+
+          function getCenter(el){
+            var aRect = article.getBoundingClientRect();
+            var r = el.getBoundingClientRect();
+            return { x: Math.round(r.left + r.width/2 - aRect.left), y: Math.round(r.top + r.height/2 - aRect.top), w: Math.round(r.width), h: Math.round(r.height) };
+          }
+          function createOverlay(color, start, end, thickness){
+            removeOverlay();
+            var dx = end.x - start.x;
+            var dy = end.y - start.y;
+            var len = Math.sqrt(dx*dx + dy*dy);
+            var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            var ux = len === 0 ? 0 : dx / len;
+            var uy = len === 0 ? 0 : dy / len;
+            // 각 글자 박스의 진행방향 반경(반쪽 길이)을 더해 원본 도형과 동일 길이가 되도록 확장
+            var EXT = 0.9;
+            var rStart = EXT * 0.5 * (Math.abs(ux) * start.w + Math.abs(uy) * start.h);
+            var rEnd   = EXT * 0.5 * (Math.abs(ux) * end.w   + Math.abs(uy) * end.h);
+            var adjStartX = start.x - ux * rStart;
+            var adjStartY = start.y - uy * rStart;
+            var adjLen = len + rStart + rEnd;
+            var X_OFFSET = 0; // 위치 치우침 제거
+            var ov = document.createElement('div');
+            ov.className = 'jm-select-overlay';
+            var style = ov.style;
+            style.position = 'absolute';
+            style.left = (adjStartX + X_OFFSET) + 'px';
+            style.top = (adjStartY - thickness/2) + 'px';
+            style.width = adjLen + 'px';
+            style.height = thickness + 'px';
+            style.background = color;
+            style.opacity = 0.4;
+            style.borderRadius = (thickness/2) + 'px';
+            style.transformOrigin = 'left center';
+            style.transform = 'rotate(' + angle + 'deg)';
+            style.pointerEvents = 'none';
+            style.zIndex = 10;
+            // 단일 글자: 실제 글자 박스 크기에 맞춰 표시(원본 도형과 동일)
+            if (len < Math.max(2, thickness * 0.3)){
+              style.left = (start.x - start.w/2 + X_OFFSET) + 'px';
+              style.top = (start.y - start.h/2) + 'px';
+              style.width = start.w + 'px';
+              style.height = start.h + 'px';
+              style.borderRadius = (start.h/2) + 'px';
+              style.transform = 'none';
+            }
+            article.appendChild(ov);
+            drag.overlay = ov;
+          }
+          function removeOverlay(){ if(drag.overlay){ drag.overlay.remove(); drag.overlay=null; } }
+
+          function playWrongSound(){
+            var audio = new Audio('../../../../files/sounds/오답.mp3');
+            audio.play().catch(function(){ /* ignore */ });
+          }
+
+          function getThicknessForWrap(wrap, firstEm){
+            var type = (wrap.getAttribute('data-type')||'').trim();
+            var r = firstEm.getBoundingClientRect();
+            if (type === '세로') return Math.round(r.width); // 세로는 너비 기준
+            return Math.round(r.height); // 기본: 가로
+          }
+          function findNumberElById(id){
+            var els = Array.prototype.slice.call(document.querySelectorAll('[data-design="십자말풀이"] i'));
+            for (var k=0;k<els.length;k++){
+              if ((els[k].textContent||'').trim() === String(id)) return els[k];
+            }
+            return null;
+          }
+          function buildPath(wrap){
+            var ems = Array.prototype.slice.call(wrap.querySelectorAll('em'));
+            if (!ems.length) return { items: [], color:'rgba(0,0,0,0.4)' };
+            var centers = ems.map(function(em){ var c = getCenter(em); return { el: em, c: c }; });
+            // 순서 정렬: 가로/세로/대각선 모두 지원 → y 우선, 그다음 x
+            centers.sort(function(a,b){ if (a.c.y !== b.c.y) return a.c.y - b.c.y; return a.c.x - b.c.x; });
+            // 원본 색상 파싱: data-ui="BGc:#xxxxxx" 우선 사용, 없으면 computedStyle 보조
+            var color = 'rgba(0,0,0,0.4)';
+            var du = ems[0].getAttribute('data-ui') || '';
+            var m = du.match(/BGc:\s*#([0-9A-Fa-f]{3,8})/);
+            if (m && m[1]) {
+              color = '#' + m[1];
+            } else {
+              var cs = window.getComputedStyle(ems[0]).backgroundColor;
+              if (cs && cs !== 'rgba(0, 0, 0, 0)' && cs !== 'transparent') color = cs;
+            }
+            var thickness = getThicknessForWrap(wrap, ems[0]);
+            return { items: centers, color: color, thickness: thickness };
+          }
+
+          var wraps = Array.prototype.slice.call(document.querySelectorAll('.anwser'));
+          var PATHS = {};
+          wraps.forEach(function(wrap){
+            var num = (wrap.querySelector('i')||{}).textContent || '';
+            num = (num||'').trim();
+            if(!num) return;
+            PATHS[num] = buildPath(wrap);
+            wrap.addEventListener('mousedown', function(ev){
+              if (finished[num]) return;
+              var path = PATHS[num];
+              var targetEm = ev.target.closest('em');
+              if (!targetEm) return;
+              drag.active = true;
+              drag.candidateId = num;
+              drag.leftCandidate = false;
+              drag.visited = []; drag.visitedSet = new Set();
+              drag.color = 'rgba(0,0,0,0.4)';
+              var c = getCenter(targetEm);
+              drag.start = c; drag.end = c;
+              createOverlay(drag.color, drag.start, drag.end, path.thickness);
+              drag.visited.push(targetEm); drag.visitedSet.add(targetEm);
+              ev.preventDefault();
+            });
+          });
+
+          wraps.forEach(function(wrap){
+            wrap.addEventListener('mouseenter', function(ev){
+              if(!drag.active) return;
+              var id = (wrap.querySelector('i')||{}).textContent.trim();
+              if (drag.candidateId !== id) return;
+              var em = ev.target.closest('em');
+              if(!em) return;
+              var path = PATHS[drag.candidateId];
+              var c = getCenter(em);
+              drag.end = c;
+              createOverlay(drag.color, drag.start, drag.end, path.thickness);
+              if (!drag.visitedSet.has(em)) { drag.visited.push(em); drag.visitedSet.add(em); }
+              var isInCandidate = path.items.some(function (it) { return it.el === em; });
+              if (!isInCandidate) drag.leftCandidate = true;
+            }, true);
+          });
+
+          document.addEventListener('mouseup', function(e){
+            if (!drag.active) return;
+            // 마우스 업 시 포인터 아래의 em 누락 보정
+            if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
+              var elPoint = document.elementFromPoint(e.clientX, e.clientY);
+              if (elPoint && elPoint.closest){
+                var emPoint = elPoint.closest('.anwser em');
+                if (emPoint && !drag.visitedSet.has(emPoint)){
+                  drag.visitedSet.add(emPoint);
+                  drag.visited.push(emPoint);
+                }
+              }
+            }
+            var ok = false;
+            if (drag.candidateId){
+              var path = PATHS[drag.candidateId];
+              var need = path.items.map(function (it) { return it.el; });
+              var allIncluded = need.every(function (el) { return drag.visitedSet.has(el); });
+              if (allIncluded){
+                // 정방향만 허용
+                var firstVis = null, lastVis = null;
+                for (var i=0;i<drag.visited.length;i++){
+                  var el = drag.visited[i];
+                  if (need.indexOf(el) !== -1) { firstVis = el; break; }
+                }
+                for (var j=drag.visited.length-1;j>=0;j--){
+                  var el2 = drag.visited[j];
+                  if (need.indexOf(el2) !== -1) { lastVis = el2; break; }
+                }
+                ok = (firstVis === need[0] && lastVis === need[need.length-1]);
+              }
+            }
+            if (!ok){
+              removeOverlay();
+              playWrongSound();
+            } else {
+              finished[drag.candidateId] = true;
+              // 중복 오버레이 방지: 기존이 있으면 교체
+              var id = drag.candidateId;
+              if (finishedOverlayById[id]){
+                try { finishedOverlayById[id].remove(); } catch(e){}
+                finishedOverlayById[id] = null;
+              }
+              if (drag.overlay){
+                var p = PATHS[id];
+                drag.overlay.className = 'jm-fixed-overlay';
+                drag.overlay.style.background = (p && p.color) ? p.color : 'rgba(0,0,0,0.4)';
+                drag.overlay.style.zIndex = '12';
+                finishedOverlays.push(drag.overlay);
+                overlayRoot.appendChild(drag.overlay);
+                finishedOverlayById[id] = drag.overlay;
+                drag.overlay = null;
+              }
+              // 완료된 래퍼는 포인터 비활성화하여 재선택 방지(교차 단어 선택은 다른 래퍼에서 가능)
+              var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return (w.querySelector('i')||{}).textContent.trim() === id; });
+              if (wrapEl){ wrapEl.style.pointerEvents = 'none'; wrapEl.style.zIndex = '0'; }
+              // 정답 번호 표시(원본 위치에 있는 <i> 노출)
+              var numEl = findNumberElById(id);
+              if (numEl){ numEl.style.display = 'flex'; numEl.style.pointerEvents='none'; }
+              showBlueStar(drag.candidateId, PATHS[drag.candidateId]);
+            }
+            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false;
+          });
+
+          function showBlueStar(num, path){
+            // 번호 표식을 별로 사용: 원본 <i> 노출 및 간단한 스케일 애니메이션
+            var els = Array.prototype.slice.call(document.querySelectorAll('[data-design="십자말풀이"] i'));
+            var numEl = null;
+            for (var k=0;k<els.length;k++){
+              if ((els[k].textContent||'').trim() === String(num)) { numEl = els[k]; break; }
+            }
+            if (!numEl) return;
+            numEl.style.display = 'flex';
+            numEl.style.pointerEvents = 'none';
+            numEl.style.transformOrigin = 'center center';
+            numEl.style.transform = 'scale(0.1)';
+            numEl.style.transition = 'transform 200ms ease-out';
+            requestAnimationFrame(function(){ numEl.style.transform = 'scale(1)'; });
+          }
+          // 고정 오버레이 복구(외부 스크립트 정리 대비)
+          function ensureFixedOverlays(){
+            if (!overlayRoot.parentNode){ (scrollWrap || article).appendChild(overlayRoot); updateOverlayRootBounds(); }
+            finishedOverlays = finishedOverlays.filter(function(el){ return !!el; });
+            for (var i=0;i<finishedOverlays.length;i++){
+              var ov = finishedOverlays[i];
+              try { if (!ov.parentNode || ov.parentNode !== overlayRoot){ overlayRoot.appendChild(ov); } } catch(e){}
+            }
+          }
+          document.addEventListener('click', function(){ ensureFixedOverlays(); }, true);
+          if (window.MutationObserver){
+            var mo = new MutationObserver(function(){ ensureFixedOverlays(); });
+            mo.observe(document.body, { childList:true, subtree:true });
+          }
+        })();
+      </script>
     </main>
   </body>
 </html>

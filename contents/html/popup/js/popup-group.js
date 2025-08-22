@@ -54,6 +54,34 @@ DEV=(function(){
 					$d3.innerHTML='<span class="icon">'+on.icon+'</span> <span>'+on.title+'</span>';
 				};
 			};
+			/* 페이지 유형별 헤더 수정 (예시답안 대상 페이지에만 적용) */
+			try{
+				var pageNumber=parseInt(USER.page,10);
+				if(!isNaN(pageNumber) && isTargetPage(pageNumber)){
+					var pageType=getPageType(pageNumber);
+					var $chapter=UTIL.query('[data-path="chapter"]');
+					var $corner=UTIL.query('[data-path="corner"]');
+					if(pageType==='세상 속으로' || pageType==='대단원 마무리'){
+						/* 2단 헤더: 중단원/소단원 텍스트 제거 */
+						clearPathElement($chapter);
+						clearPathElement($corner);
+						/* 색상 통일은 대단원 마무리만 적용 */
+						if(pageType==='대단원 마무리'){
+							if($chapter){
+								$chapter.classList.add('unify-daedan');
+								if($chapter.parentElement){$chapter.parentElement.classList.add('unify-daedan');}
+							}
+							if($corner){
+								$corner.classList.add('unify-daedan');
+								if($corner.parentElement){$corner.parentElement.classList.add('unify-daedan');}
+							}
+						}
+					}else if(pageType==='중단원 마무리' || pageType==='수행 활동'){
+						/* 3단 유지, 소단원만 제거 */
+						clearPathElement($corner);
+					}
+				}
+			}catch(e){}
 		};
 		
 		var dp=(USER.depths[0]+1)+'-'+(USER.depths[1]+1)+'-'+(USER.depths[2]+1);
@@ -78,6 +106,42 @@ DEV=(function(){
 		
 		$view.append($ifr);
 	};
+
+	/* 상단 경로요소의 아이콘/텍스트 제거 */
+	function clearPathElement($el){
+		if(!$el){return;}
+		var spans=$el.querySelectorAll('span');
+		if(spans&&spans.length>0){spans[0].textContent='';}
+		if(spans&&spans.length>1){spans[1].textContent='';}
+	}
+
+	/* 예시답안 대상 페이지 여부 */
+	function isTargetPage(pageNumber){
+		var targetPages={
+			'세상 속으로':[81,137,207,231],
+			'대단원 마무리':[138,208,232],
+			'수행 활동':[35,49,65,79,101,119,135,155,171,187,229],
+			'중단원 마무리':[34,48,64,78,100,118,134,154,170,186,204,228]
+		};
+		for(var type in targetPages){
+			if(targetPages[type].indexOf(pageNumber)>-1){return true;}
+		}
+		return false;
+	}
+
+	/* 페이지 유형 반환 */
+	function getPageType(pageNumber){
+		var targetPages={
+			'세상 속으로':[81,137,207,231],
+			'대단원 마무리':[138,208,232],
+			'수행 활동':[35,49,65,79,101,119,135,155,171,187,229],
+			'중단원 마무리':[34,48,64,78,100,118,134,154,170,186,204,228]
+		};
+		for(var type in targetPages){
+			if(targetPages[type].indexOf(pageNumber)>-1){return type;}
+		}
+		return null;
+	}
 	
 	function startEvents(){
 		
