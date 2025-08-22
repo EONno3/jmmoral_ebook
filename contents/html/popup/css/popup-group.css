@@ -123,6 +123,26 @@ body.pointer #view:after {
   font-weight: 900;
 }
 
+/* 대단원 마무리 색상 통일용 클래스 */
+#path>div>[data-path].unify-daedan,
+#path>div.unify-daedan{
+  background-color:#c8bedc;
+  border-radius:12px;
+  padding:0 12px;
+}
+
+/* 4단원 대단원 마무리 전용 색상 */
+[data-lesson='4'] #path>div>[data-path].unify-daedan,
+[data-lesson='4'] #path>div.unify-daedan{
+  background-color:#c4ddbd;
+}
+
+/* 3단원 대단원 마무리 전용 색상 */
+[data-lesson='3'] #path>div>[data-path].unify-daedan,
+[data-lesson='3'] #path>div.unify-daedan{
+  background-color:#bfd9f2;
+}
+
 #page {
   cursor: pointer;
   position: absolute;

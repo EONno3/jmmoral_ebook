@@ -250,57 +250,326 @@
 			</div>
 			<script>
 				$(function () {
-					var dragIds = [];
-					var isDragging = false;
+					// 색상 매핑 (id: color)
+					var COLORS = {
+						'1': '#d3d2e9',
+						'2': '#ddf3fd',
+						'3': '#f2d8e8'
+					};
 
-					$('#imgArea ul .text').on('mousedown', function () {
-						dragIds = [];
-						isDragging = true;
-						$(this).addClass('on');
-					});
+					var $container = $('#imgArea');
+					var $article = $container; // overlay를 이 컨테이너에 올림
+					var cellMap = { '1': [], '2': [], '3': [] };
 
-					$('#imgArea ul .text').on('mouseenter', function () {
-						if (!isDragging) return;
-
-						var dataIds = $(this).data('id');
-						if (dataIds) {
-							var idsArray = dataIds.toString().split(',');
-							for (var i = 0; i < idsArray.length; i++) {
-								var id = $.trim(idsArray[i]); // trim IE8부터 jQuery가 제공
-								if (id) dragIds.push(id);
-							}
-						}
-
-						$(this).addClass('on'); // 지나갈 때마다 on 클래스 추가
-					});
-
-					$(document).on('mouseup', function () {
-						if (!isDragging) return;
-						isDragging = false;
-
-						// 드래그가 끝나면 on 클래스 초기화
-						$('#imgArea ul .text').removeClass('on');
-
-						var counts = {};
-
-						for (var i = 0; i < dragIds.length; i++) {
-							var id = dragIds[i];
-							if (!counts[id]) {
-								counts[id] = 1;
-							} else {
-								counts[id]++;
-							}
-						}
-
-						$.each(counts, function (id, count) {
-							if (count >= 3) {
-								$('.answerArea[data-id="' + id + '"]').show();
-							}
+					// 행/열 계산을 위해 DOM 순서를 사용 (ul > li(row) > div.cell(col))
+					var $rows = $container.find('ul.list > li');
+					$rows.each(function (rIdx) {
+						$(this).children('.text').each(function (cIdx) {
+							var $cell = $(this);
+							var ids = ($cell.data('id') || '').toString().split(',');
+							var pos = $cell.find('span').offset();
+							var box = $cell.find('span')[0].getBoundingClientRect();
+							var w = Math.round(box.width);
+							var h = Math.round(box.height);
+							var center = {
+								x: Math.round(pos.left + w / 2 - $article.offset().left),
+								y: Math.round(pos.top + h / 2 - $article.offset().top)
+							};
+							ids.forEach(function (idRaw) {
+								var id = $.trim(idRaw);
+								if (!id) return;
+								cellMap[id].push({
+									id: id, row: rIdx, col: cIdx,
+									$el: $cell.find('span'), center: center, w: w, h: h
+								});
+							});
 						});
 					});
+
+					// 각 정답 경로의 방향/순서 계산 (수직/수평/대각선 직선 경로)
+					function orderCells(items) {
+						if (items.length === 0) return [];
+						// 수직/수평/대각 판단
+						var minR = Math.min.apply(null, items.map(function (x) { return x.row; }));
+						var maxR = Math.max.apply(null, items.map(function (x) { return x.row; }));
+						var minC = Math.min.apply(null, items.map(function (x) { return x.col; }));
+						var maxC = Math.max.apply(null, items.map(function (x) { return x.col; }));
+						var dir;
+						if (minR === maxR) dir = 'H';
+						else if (minC === maxC) dir = 'V';
+						else dir = 'D';
+
+						if (dir === 'H') items.sort(function (a, b) { return a.col - b.col; });
+						else if (dir === 'V') items.sort(function (a, b) { return a.row - b.row; });
+						else items.sort(function (a, b) { // 대각선: row 우선, 후 col
+							if (a.row !== b.row) return a.row - b.row;
+							return a.col - b.col;
+						});
+						return { items: items, dir: dir };
+					}
+
+					var PATHS = {
+						'1': orderCells(cellMap['1']),
+						'2': orderCells(cellMap['2']),
+						'3': orderCells(cellMap['3'])
+					};
+					
+					// 정답 텍스트 확인을 위한 디버그 로그
+					for (var id in PATHS) {
+						if (PATHS[id] && PATHS[id].items) {
+							var answerText = PATHS[id].items.map(function(item) { return item.$el[0].textContent; }).join('');
+							console.log('Answer ' + id + ':', answerText);
+						}
+					}
+
+					var drag = {
+						active: false,
+						candidateId: null,
+						overlay: null,
+						startCenter: null,
+						endCenter: null,
+						color: '#999',
+						visited: [],
+						visitedSet: new Set(),
+						leftCandidate: false,
+						finishedIds: {},
+						lastMouseX: 0,
+						lastMouseY: 0,
+						mouseDown: false,
+						startWH: null,
+						endWH: null
+					};
+
+					// 정답 도형을 저장할 배열
+					var finishedOverlays = [];
+
+					function createOverlay(color, start, end, thickness, startWH, endWH) {
+						removeOverlay();
+						var dx = end.x - start.x;
+						var dy = end.y - start.y;
+						var len = Math.sqrt(dx * dx + dy * dy);
+						var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+						var ux = len === 0 ? 0 : dx / len;
+						var uy = len === 0 ? 0 : dy / len;
+						// 글자 박스 반경만큼 양끝을 확장하여 캡슐 길이를 늘림
+						var sW = (startWH && startWH.w) ? startWH.w : thickness;
+						var sH = (startWH && startWH.h) ? startWH.h : thickness;
+						var eW = (endWH && endWH.w) ? endWH.w : thickness;
+						var eH = (endWH && endWH.h) ? endWH.h : thickness;
+						var EXT = 1.0; // 64p 요구에 맞춰 좀 더 길게
+						var rStart = EXT * 0.5 * (Math.abs(ux) * sW + Math.abs(uy) * sH);
+						var rEnd   = EXT * 0.5 * (Math.abs(ux) * eW + Math.abs(uy) * eH);
+						var adjStartX = start.x - ux * rStart;
+						var adjStartY = start.y - uy * rStart;
+						var adjLen = len + rStart + rEnd;
+						
+						var css = {
+							position: 'absolute',
+							left: adjStartX + 'px',
+							top: (adjStartY - thickness / 2) + 'px',
+							width: adjLen + 'px',
+							height: thickness + 'px',
+							background: color,
+							opacity: 0.4,
+							borderRadius: (thickness / 2) + 'px',
+							transformOrigin: 'left center',
+							transform: 'rotate(' + angle + 'deg)',
+							pointerEvents: 'none',
+							zIndex: 5
+						};
+						
+						// 단일 글자: 원(글자 크기에 딱 맞춤)
+						if (len < 5) {
+							css.left = (start.x - thickness / 2) + 'px';
+							css.top = (start.y - thickness / 2) + 'px';
+							css.width = thickness + 'px';
+							css.height = thickness + 'px';
+							css.transform = 'none';
+							css.transformOrigin = 'center center';
+						}
+						
+						var $ov = $('<div/>').css(css).addClass('select-overlay');
+						$article.append($ov);
+						drag.overlay = $ov;
+					}
+
+					function removeOverlay() {
+						if (drag.overlay) { drag.overlay.remove(); drag.overlay = null; }
+					}
+
+					// 셀의 row/col을 구하는 함수
+					function getCellPos(el) {
+						var $el = $(el).closest('.text');
+						return {
+							row: $el.parent().index(),
+							col: $el.index()
+						};
+					}
+
+					// Bresenham 알고리즘으로 두 점을 잇는 셀들만 추출
+					function getLineCells(startEl, endEl) {
+						var start = getCellPos(startEl);
+						var end = getCellPos(endEl);
+						var points = [];
+						var dx = Math.abs(end.col - start.col), sx = start.col < end.col ? 1 : -1;
+						var dy = -Math.abs(end.row - start.row), sy = start.row < end.row ? 1 : -1;
+						var err = dx + dy, e2;
+						var x = start.col, y = start.row;
+						while (true) {
+							points.push({ row: y, col: x });
+							if (x === end.col && y === end.row) break;
+							e2 = 2 * err;
+							if (e2 >= dy) { err += dy; x += sx; }
+							if (e2 <= dx) { err += dx; y += sy; }
+						}
+						// 각 point에 해당하는 span을 찾아 반환
+						var result = [];
+						$article.find('.text').each(function() {
+							var $t = $(this);
+							var row = $t.parent().index();
+							var col = $t.index();
+							for (var i = 0; i < points.length; i++) {
+								if (points[i].row === row && points[i].col === col) {
+									var $span = $t.find('span');
+									if ($span.length > 0) result.push($span[0]);
+								}
+							}
+						});
+						return result;
+					}
+
+					// 드래그 시작점/끝점 element 저장
+					var dragStartEl = null;
+					var dragEndEl = null;
+
+					// 드래그 시작
+					function onDown(e) {
+						var $span = $(e.target).closest('.text').find('span');
+						if ($span.length === 0) return;
+						var ids = ($span.parent().data('id') || '').toString().split(',').map(function (x) { return $.trim(x); }).filter(Boolean);
+						drag.active = true;
+						drag.mouseDown = true;
+						drag.candidateId = null;
+						drag.leftCandidate = false;
+						drag.color = '#999';
+						dragStartEl = $span[0];
+						dragEndEl = $span[0];
+						var rect = $article.offset();
+						var box = $span[0].getBoundingClientRect();
+						drag.startCenter = { x: Math.round(box.left + box.width/2 - rect.left), y: Math.round(box.top + box.height/2 - rect.top) };
+						drag.endCenter = drag.startCenter;
+						drag.lastMouseX = e.clientX;
+						drag.lastMouseY = e.clientY;
+						var thickness = Math.round(box.height);
+						drag.startWH = { w: Math.round(box.width), h: Math.round(box.height) };
+						drag.endWH = drag.startWH;
+						createOverlay(drag.color, drag.startCenter, drag.endCenter, thickness, drag.startWH, drag.endWH);
+						e.preventDefault();
+					}
+
+					// 드래그 확장
+					function onEnter(e) {
+						if (!drag.active || !drag.mouseDown) return;
+						var $span = $(e.target).closest('.text').find('span');
+						if ($span.length === 0) return;
+						dragEndEl = $span[0];
+						var rect = $article.offset();
+						var box = $span[0].getBoundingClientRect();
+						drag.endCenter = { x: Math.round(box.left + box.width/2 - rect.left), y: Math.round(box.top + box.height/2 - rect.top) };
+						var thickness = Math.round(box.height);
+						drag.endWH = { w: Math.round(box.width), h: Math.round(box.height) };
+						createOverlay(drag.color, drag.startCenter, drag.endCenter, thickness, drag.startWH, drag.endWH);
+					}
+
+					function playWrongSound() {
+						var audio = new Audio('../../../../files/sounds/오답.mp3');
+						audio.play().catch(function(e) {
+							console.error('오답 효과음 재생 실패:', e);
+						});
+					}
+
+					// 드래그 종료
+					function onUp(e) {
+						if (!drag.active) return;
+						// 캡슐로 감싸진 글자들만 추출
+						var lineCells = getLineCells(dragStartEl, dragEndEl);
+						var draggedText = lineCells.map(function(el) { return el.textContent; }).join('');
+						var success = false;
+						for (var id in PATHS) {
+							if (drag.finishedIds[id]) continue;
+							var path = PATHS[id];
+							if (!path || !path.items.length) continue;
+							var answerText = path.items.map(function(item) { return item.$el[0].textContent; }).join('');
+							var reverseText = path.items.map(function(item) { return item.$el[0].textContent; }).reverse().join('');
+							if (draggedText === answerText || draggedText === reverseText) {
+								success = true;
+								drag.candidateId = id;
+								break;
+							}
+						}
+						if (success) {
+							if (drag.overlay) {
+								var correctColor = COLORS[drag.candidateId] || '#09f';
+								drag.overlay.css('background', correctColor);
+								drag.overlay.css('opacity', 0.4);
+								finishedOverlays.push(drag.overlay);
+								drag.overlay = null;
+							}
+							drag.finishedIds[drag.candidateId] = true;
+						} else {
+							removeOverlay();
+							playWrongSound();
+						}
+						drag.active = false;
+						drag.mouseDown = false;
+						drag.candidateId = null;
+						drag.startCenter = drag.endCenter = null;
+						drag.color = '#999';
+						drag.leftCandidate = false;
+						dragStartEl = null;
+						dragEndEl = null;
+					}
+
+					$container.on('mousedown', '.text span', onDown);
+					$container.on('mouseenter', '.text span', onEnter);
+					
+					// 마우스 이동 시(스크롤 후든, 이동 후든)
+					$(document).on('mousemove', function(e) {
+						if (drag.active && drag.mouseDown) {
+							drag.lastMouseX = e.clientX;
+							drag.lastMouseY = e.clientY;
+							if (e.buttons === 0) {
+								onUp();
+								return;
+							}
+							var elementAtPoint = document.elementFromPoint(e.clientX, e.clientY);
+							if (elementAtPoint) {
+								var $span = $(elementAtPoint).closest('.text').find('span');
+								if ($span.length > 0 && $span[0] !== dragStartEl) { // 드래그 시작점과 다른 경우에만 확장
+									onEnter({ target: $span[0] });
+								}
+							}
+						}
+					});
+					
+					// scroll/wheel 핸들러 완전 제거 (드래그 상태에 영향 없음)
+					// 스크롤 후 드래그 복구
+					$container.on('scroll', function(e) {
+						if (drag.active && drag.mouseDown) {
+							setTimeout(function() {
+								var elementAtPoint = document.elementFromPoint(drag.lastMouseX, drag.lastMouseY);
+								if (elementAtPoint) {
+									var $span = $(elementAtPoint).closest('.text').find('span');
+									if ($span.length > 0 && $span[0] !== dragStartEl) { // 드래그 시작점과 다른 경우에만 확장
+										onEnter({ target: $span[0] });
+									}
+								}
+							}, 50);
+						}
+					});
+					
+					$(document).on('mouseup', onUp);
 				});
-
-
 			</script>
 		</section>
 	</main>

@@ -144,7 +144,7 @@
         <div class="scroll" data-ui="h:620 mt:-20">
           <article data-ui="w:1755 h:853 P:r">
             <img src="res/puzzle-off.png" alt="" data-ui="P:a t:0 w:1755 z:1" />
-            <i data-ui="P:a t:455 l:47 ">1</i>
+            <i data-ui="P:a t:47 l:47 ">1</i>
             <span class="q-1 anwser" data-type="세로" data-ui="t:471 l:18">
               <em data-ui="BGc:#F6DAEB">고</em>
               <em data-ui="BGc:#F6DAEB">정</em>
@@ -197,6 +197,298 @@
           <!--<article data-ui="BG:res/puzzle-on.png w:1755 h:835"></article>-->
         </div>
       </section>
+      <style>
+        article > img { pointer-events: none; z-index: 1 !important; }
+        .anwser { position: absolute; z-index: 5; }
+        .anwser em { position: relative; z-index: 6; background: transparent !important; }
+        [data-design="십자말풀이"] i { display:none !important; }
+      </style>
+      <script>
+        (function(){
+          var article = document.querySelector('article');
+          var articleRect = article.getBoundingClientRect();
+          // 정답 오버레이를 유지하는 전용 레이어
+          var overlayRoot = document.createElement('div');
+          function updateOverlayRootBounds(){
+            try {
+              var left = article.offsetLeft;
+              var top = article.offsetTop;
+              overlayRoot.style.left = left + 'px';
+              overlayRoot.style.top = top + 'px';
+              overlayRoot.style.width = article.offsetWidth + 'px';
+              overlayRoot.style.height = article.offsetHeight + 'px';
+            } catch(e){}
+          }
+          overlayRoot.style.position='absolute';
+          overlayRoot.style.pointerEvents='none';
+          overlayRoot.style.zIndex='11';
+          var scrollWrap = article.parentNode; // .scroll
+          (scrollWrap || article).appendChild(overlayRoot);
+          updateOverlayRootBounds();
+          window.addEventListener('resize', updateOverlayRootBounds);
+          if (scrollWrap && scrollWrap.addEventListener){ scrollWrap.addEventListener('scroll', updateOverlayRootBounds, true); }
+
+          // 고정 오버레이 강제 유지: 외부에서 제거되면 복구
+          function ensureOverlayRoot(){
+            if (!overlayRoot.parentNode){
+              (scrollWrap || article).appendChild(overlayRoot);
+              updateOverlayRootBounds();
+            }
+          }
+          function ensureFixedOverlays(){
+            ensureOverlayRoot();
+            finishedOverlays = finishedOverlays.filter(function(el){ return !!el; });
+            for (var i=0;i<finishedOverlays.length;i++){
+              var ov = finishedOverlays[i];
+              try {
+                if (!ov.parentNode || ov.parentNode !== overlayRoot){ overlayRoot.appendChild(ov); }
+                ov.style.pointerEvents = 'none';
+                ov.style.zIndex = '12';
+              } catch(e){}
+            }
+          }
+          // 클릭·변경 시 항상 복구 시도
+          document.addEventListener('click', function(){ ensureFixedOverlays(); }, true);
+          if (window.MutationObserver){
+            var mo = new MutationObserver(function(){ ensureFixedOverlays(); });
+            mo.observe(document.body, { childList:true, subtree:true });
+          }
+
+          var finished = {};
+          var finishedOverlays = [];
+          var finishedOverlayById = {};
+          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false };
+
+          function getCenter(el){
+            var aRect = article.getBoundingClientRect();
+            var r = el.getBoundingClientRect();
+            return { x: Math.round(r.left + r.width/2 - aRect.left), y: Math.round(r.top + r.height/2 - aRect.top), w: Math.round(r.width), h: Math.round(r.height) };
+          }
+          function createOverlay(color, start, end, thickness){
+            removeOverlay();
+            var dx = end.x - start.x;
+            var dy = end.y - start.y;
+            var len = Math.sqrt(dx*dx + dy*dy);
+            var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            var ux = len === 0 ? 0 : dx / len;
+            var uy = len === 0 ? 0 : dy / len;
+            var EXT = 0.8;
+            var rStart = EXT * 0.5 * (Math.abs(ux) * start.w + Math.abs(uy) * start.h);
+            var rEnd   = EXT * 0.5 * (Math.abs(ux) * end.w   + Math.abs(uy) * end.h);
+            var adjStartX = start.x - ux * rStart;
+            var adjStartY = start.y - uy * rStart;
+            var adjLen = len + rStart + rEnd;
+            var X_OFFSET = 0;
+            var ov = document.createElement('div');
+            ov.className = 'jm-select-overlay';
+            var style = ov.style;
+            style.position = 'absolute';
+            style.left = (adjStartX + X_OFFSET) + 'px';
+            style.top = (adjStartY - thickness/2) + 'px';
+            style.width = adjLen + 'px';
+            style.height = thickness + 'px';
+            style.background = color;
+            style.opacity = 0.4;
+            style.borderRadius = (thickness/2) + 'px';
+            style.transformOrigin = 'left center';
+            style.transform = 'rotate(' + angle + 'deg)';
+            style.pointerEvents = 'none';
+            style.zIndex = 10;
+            if (len < Math.max(2, thickness * 0.3)){
+              style.left = (start.x - start.w/2 + X_OFFSET) + 'px';
+              style.top = (start.y - start.h/2) + 'px';
+              style.width = start.w + 'px';
+              style.height = start.h + 'px';
+              style.borderRadius = (start.h/2) + 'px';
+              style.transform = 'none';
+            }
+            article.appendChild(ov);
+            drag.overlay = ov;
+          }
+          function removeOverlay(){ if(drag.overlay){ drag.overlay.remove(); drag.overlay=null; } }
+
+          function playWrongSound(){
+            var audio = new Audio('../../../../files/sounds/오답.mp3');
+            audio.play().catch(function(){});
+          }
+
+          function getThicknessForWrap(wrap, firstEm){
+            var type = (wrap.getAttribute('data-type')||'').trim();
+            var r = firstEm.getBoundingClientRect();
+            var SCALE_GARO = 0.9, SCALE_SERO = 1.05, SCALE_DIA = 0.85;
+            if (type === '가로') return Math.round(r.height * SCALE_GARO);
+            if (type === '세로') return Math.round(r.width * SCALE_SERO);
+            // 대각선(45/-45): 시각적 두께는 글자 박스의 짧은 변 기준
+            return Math.round(Math.min(r.width, r.height) * SCALE_DIA);
+          }
+
+          function buildPath(wrap){
+            var ems = Array.prototype.slice.call(wrap.querySelectorAll('em'));
+            if (!ems.length) return { items: [], color:'rgba(0,0,0,0.4)' };
+            // DOM 순서 유지(회전 정렬 오차 방지)
+            var centers = ems.map(function(em){ var c = getCenter(em); return { el: em, c: c }; });
+            var color = 'rgba(0,0,0,0.4)';
+            var du = ems[0].getAttribute('data-ui') || '';
+            var m = du.match(/BGc:\s*#([0-9A-Fa-f]{3,8})/);
+            if (m && m[1]) {
+              color = '#' + m[1];
+            } else {
+              var cs = window.getComputedStyle(ems[0]).backgroundColor;
+              if (cs && cs !== 'rgba(0, 0, 0, 0)' && cs !== 'transparent') color = cs;
+            }
+            var thickness = getThicknessForWrap(wrap, ems[0]);
+            return { items: centers, color: color, thickness: thickness };
+          }
+
+          function getNumFromClass(wrap){
+            var cls = wrap.className || '';
+            var m = cls.match(/q-(\d+)/);
+            return m ? m[1] : '';
+          }
+
+          var wraps = Array.prototype.slice.call(document.querySelectorAll('.anwser'));
+          var PATHS = {};
+          var sharedEmToIds = new Map();
+          wraps.forEach(function(wrap){
+            var num = getNumFromClass(wrap);
+            if(!num) return;
+            PATHS[num] = buildPath(wrap);
+            // 공유 글자 매핑
+            PATHS[num].items.forEach(function(it){
+              var arr = sharedEmToIds.get(it.el) || [];
+              arr.push(num);
+              sharedEmToIds.set(it.el, arr);
+            });
+            wrap.addEventListener('mousedown', function(ev){
+              if (finished[num]) return;
+              var path = PATHS[num];
+              var targetEm = ev.target.closest('em');
+              if (!targetEm) return;
+              // 활성 래퍼 z-index 상승(겹치는 글자 우선 선택)
+              try { wrap.style.zIndex = '20'; } catch(e){}
+              drag.active = true;
+              drag.candidateId = num;
+              drag.leftCandidate = false;
+              drag.visited = []; drag.visitedSet = new Set();
+              drag.color = 'rgba(0,0,0,0.4)';
+              var c = getCenter(targetEm);
+              drag.start = c; drag.end = c;
+              createOverlay(drag.color, drag.start, drag.end, path.thickness);
+              drag.visited.push(targetEm); drag.visitedSet.add(targetEm);
+              ev.preventDefault();
+            });
+          });
+
+          wraps.forEach(function(wrap){
+            wrap.addEventListener('mouseenter', function(ev){
+              if(!drag.active) return;
+              var id = getNumFromClass(wrap);
+              if (drag.candidateId !== id) return;
+              var em = ev.target.closest('em');
+              if(!em) return;
+              var path = PATHS[drag.candidateId];
+              var c = getCenter(em);
+              drag.end = c;
+              createOverlay(drag.color, drag.start, drag.end, path.thickness);
+              if (!drag.visitedSet.has(em)) { drag.visited.push(em); drag.visitedSet.add(em); }
+              var isInCandidate = path.items.some(function (it) { return it.el === em; });
+              if (!isInCandidate) drag.leftCandidate = true;
+            }, true);
+          });
+
+          document.addEventListener('mouseup', function(e){
+            if (!drag.active) return;
+            // 마우스 업 시 포인터 아래의 em을 강제로 포함시켜 누락 방지
+            if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
+              var elPoint = document.elementFromPoint(e.clientX, e.clientY);
+              if (elPoint && elPoint.closest){
+                var emPoint = elPoint.closest('.anwser em');
+                if (emPoint && !drag.visitedSet.has(emPoint)){
+                  drag.visitedSet.add(emPoint);
+                  drag.visited.push(emPoint);
+                }
+              }
+            }
+            var ok = false;
+            if (drag.candidateId){
+              var path = PATHS[drag.candidateId];
+              var need = path.items.map(function (it) { return it.el; });
+              var allIncluded = need.every(function (el) { return drag.visitedSet.has(el); });
+              ok = allIncluded;
+            }
+            if (!ok){
+              removeOverlay();
+              playWrongSound();
+            } else {
+              finished[drag.candidateId] = true;
+              // 중복 오버레이 방지: 기존이 있으면 제거 후 교체
+              var id = drag.candidateId;
+              if (finishedOverlayById[id]){
+                try { finishedOverlayById[id].remove(); } catch(e){}
+                finishedOverlayById[id] = null;
+              }
+              if (drag.overlay){
+                var p = PATHS[id];
+                drag.overlay.className = 'jm-fixed-overlay';
+                drag.overlay.style.background = (p && p.color) ? p.color : 'rgba(0,0,0,0.4)';
+                drag.overlay.style.zIndex = '12';
+                finishedOverlays.push(drag.overlay);
+                // 전용 레이어로 이동하여 다른 상호작용과 분리
+                overlayRoot.appendChild(drag.overlay);
+                finishedOverlayById[id] = drag.overlay;
+                drag.overlay = null;
+              }
+              // 완료된 래퍼는 포인터 비활성화 및 zIndex 하향
+              var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return getNumFromClass(w) === id; });
+              if (wrapEl){ wrapEl.style.pointerEvents = 'none'; wrapEl.style.zIndex = '0'; }
+              // 공유 글자를 가진 다른 미완료 정답 래퍼는 위로 올리고 포인터 활성화
+              var promotedWrapIds = new Set();
+              var needEls = PATHS[id].items.map(function(it){return it.el;});
+              needEls.forEach(function(el){
+                var ids = sharedEmToIds.get(el) || [];
+                ids.forEach(function(otherId){
+                  if (otherId !== id && !finished[otherId] && !promotedWrapIds.has(otherId)){
+                    var otherWrap = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return getNumFromClass(w) === otherId; });
+                    if (otherWrap){ otherWrap.style.zIndex = '30'; otherWrap.style.pointerEvents='auto'; promotedWrapIds.add(otherId); }
+                  }
+                });
+              });
+              showBlueStar(id, PATHS[id]);
+            }
+            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false;
+          });
+
+          function showBlueStar(num, path){
+            var midIdx = Math.floor(path.items.length/2);
+            var c = path.items[midIdx].c;
+            var star = document.createElement('div');
+            star.className = 'blue-star';
+            var st = star.style;
+            var size = 28;
+            st.position='absolute';
+            st.left = (c.x - size/2) + 'px';
+            st.top = (c.y - size/2) + 'px';
+            st.width = size + 'px';
+            st.height = size + 'px';
+            st.borderRadius = '50%';
+            st.background = '#0b70ff';
+            st.color = '#fff';
+            st.display='flex';
+            st.alignItems='center';
+            st.justifyContent='center';
+            st.fontSize='18px';
+            st.fontWeight='800';
+            st.opacity='0.9';
+            st.zIndex=12;
+            st.pointerEvents='none';
+            star.textContent = '★';
+            article.appendChild(st);
+            st.transform='scale(0.1)';
+            st.transition='transform 200ms ease-out';
+            requestAnimationFrame(function(){ st.transform='scale(1)'; });
+          }
+        })();
+      </script>
     </main>
   </body>
 </html>
