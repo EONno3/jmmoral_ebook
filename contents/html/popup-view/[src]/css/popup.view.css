@@ -2072,23 +2072,21 @@ h2 .badge {
     transform: translateY(0);
   }
 }
+
+[data-animate='fade-up']{
+  opacity: 0;
+  transform: translateY(20px);
+
+}
 .animate-on[data-animate='fade-up'] {
   animation: fade-up 0.3s ease forwards;
 }
+[data-animate='fade-left']{
+  opacity: 0;
+    transform: translateX(20px);
 
-@keyframes fade-down {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
-.animate-on[data-animate='fade-down'] {
-  animation: fade-down 0.3s ease forwards;
-}
+
 @keyframes fade-left {
   from {
     opacity: 0;
@@ -2102,19 +2100,7 @@ h2 .badge {
 .animate-on[data-animate='fade-left'] {
   animation: fade-left 0.3s ease forwards;
 }
-@keyframes fade-right {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-on[data-animate='fade-right'] {
-  animation: fade-right 0.3s ease forwards;
-}
+
 
 @keyframes shake {
   0% {

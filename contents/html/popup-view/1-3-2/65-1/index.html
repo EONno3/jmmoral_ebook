@@ -27,67 +27,74 @@
     <!--link rel="stylesheet" type="text/css" href="index.css" />
 <script type="text/javascript" src="index.js" ></script-->
     <style>
-      quizItem .text {
+      .item .text {
         color: #655fff;
         font-size: 26px;
         font-weight: 800;
-        width: 155px;
-        height: 115px;
-        border-radius: 16px;
+        width: 160px;
+        height: 121px;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.4;
+      }
+      .box {
+        width: 160px;
+        height: 121px;
+        border-radius: 22px;
         display: flex;
         align-items: center;
         justify-content: center;
         text-align: center;
         line-height: 1.4;
         background-color: #dfedc2;
-        border: 1px solid rgba(0, 0, 0, 0.05);
       }
 
-      quizItem .text:before {
+      .box:before {
         content: '';
-        border: 3px dashed #fff;
-        border-radius: 16px;
         position: absolute;
-        top: 5px;
-        left: 5px;
-        right: 5px;
-        bottom: 5px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 94%;
+        height: 92%;
+
+        background: url(res/line.svg) no-repeat center / contain;
       }
-
-      /*[data-state] [data-response-type='show'] assessFeedback [data-name='row']:nth-child(4) {
-        animation: fade-up 0.3s linear forwards;
+      .item {
+        opacity: 0;
+        transform: translateY(20px);
       }
-
-      [data-state] [data-response-type='show'] assessFeedback [data-name='row']:nth-child(3) {
-        animation: fade-up 0.3s linear forwards;
-        animation-delay: 0.2s;
+      .item.on {
+        animation: fade-up 0.3s ease forwards;
       }
-
-      [data-state] [data-response-type='show'] assessFeedback [data-name='row']:nth-child(2) {
-        animation: fade-up 0.3s linear forwards;
-        animation-delay: 0.4s;
-      }
-
-      [data-state] [data-response-type='show'] assessFeedback [data-name='row']:nth-child(1) {
-        animation: fade-up 0.3s linear forwards;
-        animation-delay: 0.6s;
-      }*/
-
-      [data-animate].pulse .text {
+      .item.pulse .text {
         animation: pulse 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;
+      }
+
+      .box.pulse {
+        animation: pulse 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;
+      }
+      path.pulse {
+        /*animation: pulse 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;*/
+        fill: #dfedc2;
+        transition: fill 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+      path.pulse.active {
+        fill: #f0e550;
       }
 
       @keyframes pulse {
         0% {
-          opacity: 1;
           background-color: #dfedc2;
         }
 
         50% {
-          background-color: #f2f544;
+          background-color: #f0e550;
         }
         100% {
-          opacity: 1;
           background-color: #dfedc2;
         }
       }
@@ -96,16 +103,17 @@
         border-radius: 30px;
         background-color: #fff;
         position: absolute;
-        top: 50px;
+        top: 80px;
         left: 50%;
         transform: translateX(-50%) scale(0.8);
+        margin-left: -100px;
         text-align: center;
-        padding: 70px 100px 120px;
+        padding: 70px 120px 120px 100px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         opacity: 0;
         transition: 0.3s cubic-bezier(0.83, 0, 0.5, 1.73);
         pointer-events: none;
-        z-index: 10;
+        z-index: 100;
       }
 
       .popup.on {
@@ -123,14 +131,14 @@
       <div data-skill="tab">
         <!--data-tab="1~|file|activity"-->
         <div data-tab="1">
-          <header data-ui="w:1740 z:1">
+          <header data-ui="w:1740">
             <!--주제-->
             <h1 data-subject="수행 활동">
               <span>수행 활동</span>
               <span>마음의 평화 월드컵</span>
             </h1>
             <!--질문-->
-            <h2 data-question="수행 활동" data-ui="pl:70 mb:10">
+            <h2 data-question="수행 활동" data-ui="pl:70 mb:10 ">
               <span class="number">1</span>
               <span>나의 마음의 평화를 지키는 가장 효과적인 방법을 찾아 빈칸을 채워 보자.</span>
             </h2>
@@ -141,77 +149,96 @@
             </p>
           </header>
           <img src="res/character.png" data-ui="P:a l:0 t:300" alt="나의 마음이 동요되고 혼란스러울 때 정신과 마음을 가다듬을 수 있는 효과적인 방법을 떠올려 봐!" />
-          <!--<img src="res/bg.png" data-ui="w:1400" alt="">-->
-          <quizItem data-id="q-1" data-ui="w:1300 h:642 BG:res/bg.svg Ta:center mx:auto  pt:115 mt:-50">
+          <quizItem data-id="q-1" data-ui="P:r ml:160 mt:-70 h:699">
+            <span class="box" data-row="4" data-ui="P:a l:626 t:124 w:168"></span>
+            <span class="box active" data-row="3" data-ui="P:a l:991 t:233"></span>
+            <span class="box" data-row="3" data-ui="P:a l:271 t:233"></span>
+
+            <span class="box active" data-row="2" data-ui="P:a l:181 t:402"></span>
+            <span class="box" data-row="2" data-ui="P:a l:363 t:402"></span>
+            <span class="box active" data-row="2" data-ui="P:a l:897 t:402"></span>
+            <span class="box" data-row="2" data-ui="P:a l:1079 t:402"></span>
+
+            <span class="box active" data-row="1" data-ui="P:a l:0 t:578"></span>
+            <span class="box" data-row="1" data-ui="P:a l:180 t:578"></span>
+            <span class="box active" data-row="1" data-ui="P:a l:363 t:578"></span>
+            <span class="box" data-row="1" data-ui="P:a l:543 t:578"></span>
+            <span class="box active" data-row="1" data-ui="P:a l:717 t:578"></span>
+            <span class="box" data-row="1" data-ui="P:a l:897 t:578"></span>
+            <span class="box active" data-row="1" data-ui="P:a l:1079 t:578"></span>
+            <span class="box" data-row="1" data-ui="P:a l:1259 t:578"></span>
+
+            <img src="res/bg.svg" alt="" width="1420" height="699" data-ui="P:a l:0 t:0 z:-1" />
+
             <!-- 팝업 노출 -->
             <div id="popupSuccess" class="popup">
               <img src="res/팡파레.gif" alt="" class="SucessImg" />
             </div>
             <assessmentitem data-response-type="show">
-              <assessfeedback style="opacity: 1">
-                <article data-row="4" data-ui="P:r h:130">
-                  <div data-index="1" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:573 t:0 ">음악 듣기</span>
+              <assessfeedback>
+                <article data-row="4">
+                  <div data-index="1" class="item">
+                    <span class="text" data-ui="P:a l:632 t:124">음악 듣기</span>
                   </div>
                 </article>
-                <article data-row="3" data-ui="P:r h:130">
-                  <div data-index="1" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:245 t:-28">
+                <article data-row="3">
+                  <div data-index="1" class="item">
+                    <span class="text" data-ui="P:a l:271 t:232">
                       친구와
                       <br />
                       대화하기
                     </span>
-                    <span class="text" data-ui="P:a l:895 t:-28">음악 듣기</span>
+                    <span class="text" data-ui="P:a l:988 t:232">음악 듣기</span>
                   </div>
                 </article>
-                <article data-row="2" data-ui="P:r h:130">
-                  <div data-index="1" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:163 t:-5">
+                <article data-row="2">
+                  <div data-index="1" class="item">
+                    <span class="text" data-ui="P:a l:181 t:402">
                       친구와
                       <br />
                       대화하기
                     </span>
-                    <span class="text" data-ui="P:a l:328 t:-5">운동하기</span>
+                    <span class="text" data-ui="P:a l:363 t:402">운동하기</span>
                   </div>
-                  <div data-index="2" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:815 t:-5">음악 듣기</span>
-                    <span class="text" data-ui="P:a l:978 t:-5">일기 쓰기</span>
+                  <div data-index="2" class="item">
+                    <span class="text" data-ui="P:a l:897 t:402">음악 듣기</span>
+                    <span class="text" data-ui="P:a l:1079 t:402">일기 쓰기</span>
                   </div>
                 </article>
 
-                <article data-row="1" data-ui="P:r h:130">
-                  <div data-index="1" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:0 t:22">
+                <article data-row="1">
+                  <div data-index="1" class="item">
+                    <span class="text" data-ui="P:a l:0 t:578">
                       친구와
                       <br />
                       대화하기
                     </span>
-                    <span class="text" data-ui="P:a l:160 t:22">
+                    <span class="text" data-ui="P:a l:180 t:578">
                       심호흡
                       <br />
                       하기
                     </span>
                   </div>
-                  <div data-index="2" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:326 t:22">운동하기</span>
-                    <span class="text" data-ui="P:a l:492 t:22">명상하기</span>
+                  <div data-index="2" class="item">
+                    <span class="text" data-ui="P:a l:363 t:578">운동하기</span>
+                    <span class="text" data-ui="P:a l:543 t:578">명상하기</span>
                   </div>
-                  <div data-index="3" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:650 t:22">음악 듣기</span>
-                    <span class="text" data-ui="P:a l:815 t:22">
+                  <div data-index="3" class="item">
+                    <span class="text" data-ui="P:a l:717 t:578">음악 듣기</span>
+                    <span class="text" data-ui="P:a l:897 t:578">
                       그림
                       <br />
                       그리기
                     </span>
                   </div>
-                  <div data-index="4" data-animate="fade-up">
-                    <span class="text" data-ui="P:a l:978 t:22">일기 쓰기</span>
-                    <span class="text" data-ui="P:a l:1143 t:22">노래하기</span>
+                  <div data-index="4" class="item">
+                    <span class="text" data-ui="P:a l:1079 t:578">일기 쓰기</span>
+                    <span class="text" data-ui="P:a l:1259 t:578">노래하기</span>
                   </div>
                 </article>
               </assessfeedback>
             </assessmentitem>
-            <quizbtn data-id="q-1" data-skill="answerReset" class="center BtnAni">정답</quizbtn>
+            <quizbtn data-id="q-1" data-skill="answerReset" class="BtnAni" data-ui="mt:350 ml:680">정답</quizbtn>
           </quizItem>
         </div>
         <!--data-tab="1~|file|activity"-->
@@ -299,7 +326,7 @@
               </tr>
             </table>
 
-            <quizBtn data-id="q-2" data-skill="answerReset" class="center">정답</quizBtn>
+            <quizBtn data-id="q-2" data-skill="answerReset" class="center" data-ui="mt:82px">정답</quizBtn>
           </quizItem>
         </div>
 
@@ -371,29 +398,24 @@
         };
 
         $(document).on('click', '.BtnAni', function () {
-          animateRow(1, () => {
-            animateRow(2, () => {
-              animateRow(3, () => {
-                animateRow(4, () => {
-                  // 최종 완료 후 팝업 노출
-
-                  if ('[data-row="4"] [data-animate].pulse') {
-                    sound.play('res/effect/팡파레_축하_1.mp3');
-
-                    $('#popupSuccess').addClass('on');
-
-                    setTimeout(() => {
-                      $('#popupSuccess').removeClass('on');
-                    }, 4000);
-                  }
-                });
+          animateRow(1, function () {
+            animateRow(2, function () {
+              animateRow(3, function () {
+                // 최종 완료 후 팝업 노출
+                setTimeout(function () {
+                  sound.play('res/effect/팡파레_축하_1.mp3');
+                  $('#popupSuccess').addClass('on');
+                  setTimeout(function () {
+                    $('#popupSuccess').removeClass('on');
+                  }, 4000);
+                }, 500);
+                animateRow(4, function () {});
               });
             });
           });
         });
-
         function animateRow(row, onComplete) {
-          let $items = $(`[data-row="${row}"] [data-animate]`);
+          var $items = $('[data-row="' + row + '"] .item');
           if ($items.length === 0) {
             if (onComplete) onComplete();
             return;
@@ -401,22 +423,22 @@
 
           $items.each(function (i) {
             var $el = $(this);
-            var duration = $el.data('animate-duration') || 0.5;
-            var delay = $el.data('animate-delay') || 0.2;
+            var duration = 0.3;
+            var delay = 0.2;
+
+            $el.addClass('on');
 
             $el.css({
-              'animation-duration': duration + 's',
+              'animation-duration': 0.3 + 's',
               'animation-delay': delay * i + 's'
             });
-            $el.addClass('animate-on');
           });
 
-          // row 전체 애니메이션 끝난 후
-          let totalTime = $items.length * 0.2 * 1000 + 500;
-          setTimeout(() => {
-            $items.addClass('pulse');
-            setTimeout(() => {
-              if (onComplete) onComplete(); // 다음 row 실행
+          var totalTime = $items.length * 0.2 * 1000 + 500;
+          setTimeout(function () {
+            $('.box.active[data-row="' + row + '"]').addClass('pulse');
+            setTimeout(function () {
+              if (onComplete) onComplete();
             }, 1000);
           }, totalTime);
         }
