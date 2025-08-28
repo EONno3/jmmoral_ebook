@@ -86,6 +86,18 @@
         transition: stroke-dashoffset 0.4s linear;
         stroke-dashoffset: 0 !important;
       }
+      /* drag mode: overlay and dots */
+      .matching_quiz { position: relative; }
+      .matching_quiz .overlay-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+      .item::before, .item.bg::before { content: none; }
+      .item .dot { position: absolute; width: 18px; height: 18px; background: #000; border-radius: 50%; top: 50%; transform: translateY(-50%); z-index: 3; }
+      /* 보이지 않는 확장 히트 영역 (클릭/드롭 판정 여유) */
+      .item .dot:before { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); background: transparent; }
+      .BtnItem .dot { right: -14px; }
+      .BtnTarget .dot { left: -14px; }
+      .item .dot:hover { background: #05f; }
+      .item.done .dot { background: #ff0000; }
+      .line { display: none; }
     </style>
   </head>
 
@@ -236,63 +248,214 @@
 
     <script>
       $(function () {
-        // 초기설정
-        $('path').each(function () {
-          var length = this.getTotalLength();
-          $(this).css({
-            'stroke-dasharray': length,
-            'stroke-dashoffset': length
-          });
-        });
-        //효과
+        // 효과음
         var sound = {
           play: function (src) {
             var audio = new Audio(src);
             audio.play();
           }
         };
-        var selectId = null;
 
-        $('.matching_quiz .BtnItem').on('click', function () {
-          // 이미 맞춘 것 선택 불가
-          if ($(this).hasClass('done')) return;
+        var $area = $('.matching_quiz');
+        // 오버레이 SVG 생성
+        var svgNS = 'http://www.w3.org/2000/svg';
+        var $overlay = $(document.createElementNS(svgNS, 'svg')).addClass('overlay-lines');
+        $area.append($overlay);
 
-          var answer = $(this).data('answer');
-          selectId = answer;
-
-          $('.BtnTarget').removeClass('click');
-          $(this).addClass('click').siblings().removeClass('click');
-        });
-
-        $('.BtnTarget').on('click', function () {
-          if (!selectId) return;
-
-          var answer = $(this).data('answer');
-
-          $(this).addClass('click').siblings().removeClass('click');
-          if (selectId === answer) {
-            // 정답
-            sound.play('res/effect/AnswerCorrect3.mp3');
-            $('.WrongImg').removeClass('on');
-
-            var $item = $(".BtnItem[data-answer='" + selectId + "']");
-            $item.find('path').addClass('on');
-
-            $item.addClass('done');
-            $(this).addClass('done');
-            $item.removeClass('click');
-            $(this).removeClass('click');
-            selectId = null;
-          } else {
-            // 오답
-            sound.play('res/effect/WrongAnswer.mp3');
-            $('.WrongImg').removeClass('on');
-
-            setTimeout(function() {
-              $('.WrongImg').addClass('on');
-            }, 100);
+        // 점(핸들) 주입
+        $('.matching_quiz .BtnItem').each(function(){
+          if (!$(this).find('.dot[data-side="left"]').length) {
+            $(this).append('<span class="dot" data-side="left"></span>');
           }
         });
+        $('.matching_quiz .BtnTarget').each(function(){
+          if (!$(this).find('.dot[data-side="right"]').length) {
+            $(this).append('<span class="dot" data-side="right"></span>');
+          }
+        });
+
+        // 좌표 변환: 영역 기준 좌표
+        function getAreaRect() {
+          return $area[0].getBoundingClientRect();
+        }
+        function getDotCenter($dot) {
+          var rArea = getAreaRect();
+          var r = $dot[0].getBoundingClientRect();
+          return { x: r.left - rArea.left + r.width/2, y: r.top - rArea.top + r.height/2 };
+        }
+
+        // 선 생성/갱신 도우미
+        function createLine(x1,y1,x2,y2, color) {
+          var line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', x1);
+          line.setAttribute('y1', y1);
+          line.setAttribute('x2', x2);
+          line.setAttribute('y2', y2);
+          line.setAttribute('stroke', color || '#C9CACA');
+          line.setAttribute('stroke-width', '5');
+          line.setAttribute('stroke-linecap', 'round');
+          return line;
+        }
+        function animateLine(line) {
+          var x1 = parseFloat(line.getAttribute('x1'));
+          var y1 = parseFloat(line.getAttribute('y1'));
+          var x2 = parseFloat(line.getAttribute('x2'));
+          var y2 = parseFloat(line.getAttribute('y2'));
+          var len = Math.hypot(x2 - x1, y2 - y1);
+          line.style.transition = 'none';
+          line.style.strokeDasharray = len;
+          line.style.strokeDashoffset = len;
+          // 강제로 리플로우 후 애니메이션 시작
+          // eslint-disable-next-line no-unused-expressions
+          line.getBoundingClientRect();
+          line.style.transition = 'stroke-dashoffset 0.4s linear, opacity 0.2s ease-in';
+          line.style.strokeDashoffset = 0;
+          line.style.opacity = 1;
+        }
+
+        var dragging = false;
+        var start = null; // { $item, $dot, pos, answer }
+        var tempLine = null;
+        var HIT_RADIUS = 24; // px
+
+        function beginDrag(e, $dot) {
+          var $item = $dot.closest('.BtnItem');
+          if ($item.hasClass('done')) return;
+          var pos = getDotCenter($dot);
+          start = { $item: $item, $dot: $dot, pos: pos, answer: $item.data('answer') };
+          if (tempLine) { tempLine.remove(); tempLine = null; }
+          tempLine = createLine(pos.x, pos.y, pos.x, pos.y, '#C9CACA');
+          $overlay[0].appendChild(tempLine);
+          dragging = true;
+          e.preventDefault();
+        }
+
+        function updateDrag(e) {
+          if (!dragging || !start || !tempLine) return;
+          var ptX, ptY;
+          if (e.type.indexOf('touch') === 0) {
+            var t = e.originalEvent.touches[0] || e.originalEvent.changedTouches[0];
+            var rArea = getAreaRect();
+            ptX = t.clientX - rArea.left;
+            ptY = t.clientY - rArea.top;
+          } else {
+            var rArea2 = getAreaRect();
+            ptX = e.clientX - rArea2.left;
+            ptY = e.clientY - rArea2.top;
+          }
+          tempLine.setAttribute('x2', ptX);
+          tempLine.setAttribute('y2', ptY);
+        }
+
+        function endDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          var targetDot = null;
+          var ptX, ptY;
+          if (e.type.indexOf('touch') === 0) {
+            var t = e.originalEvent.changedTouches[0];
+            var el = document.elementFromPoint(t.clientX, t.clientY);
+            targetDot = $(el).closest('.dot[data-side="right"]').first();
+            var rArea = getAreaRect();
+            ptX = t.clientX - rArea.left;
+            ptY = t.clientY - rArea.top;
+          } else {
+            var el2 = document.elementFromPoint(e.clientX, e.clientY);
+            targetDot = $(el2).closest('.dot[data-side="right"]').first();
+            var rArea2 = getAreaRect();
+            ptX = e.clientX - rArea2.left;
+            ptY = e.clientY - rArea2.top;
+          }
+
+          // 보정: 가까운 우측 점을 반경 내에서 탐색
+          if (!targetDot || !targetDot.length) {
+            var nearest = null;
+            var nearestDist = Infinity;
+            $('.BtnTarget .dot').each(function(){
+              var $d = $(this);
+              if ($d.closest('.BtnTarget').hasClass('done')) return; // 이미 연결된 항목 제외
+              var c = getDotCenter($d);
+              var dx = c.x - ptX, dy = c.y - ptY;
+              var dist = Math.hypot(dx, dy);
+              if (dist < nearestDist && dist <= HIT_RADIUS) { nearest = $d; nearestDist = dist; }
+            });
+            if (nearest) targetDot = nearest;
+          }
+
+          if (targetDot && targetDot.length) {
+            var $targetItem = targetDot.closest('.BtnTarget');
+            if (!$targetItem.hasClass('done')) {
+              var leftAns = start.answer;
+              var rightAns = $targetItem.data('answer');
+              if (leftAns === rightAns) {
+                // 정답 처리: 선 확정, 항목 완료
+                var endPos = getDotCenter(targetDot);
+                tempLine.setAttribute('x2', endPos.x);
+                tempLine.setAttribute('y2', endPos.y);
+                animateLine(tempLine);
+                // 애니메이션 종료 후 남는 선은 빨간색으로 유지
+                var committedLine = tempLine;
+                setTimeout(function(){
+                  if (committedLine) {
+                    committedLine.setAttribute('stroke', '#ff0000');
+                    committedLine.style.stroke = '#ff0000';
+                  }
+                }, 450);
+                sound.play('res/effect/AnswerCorrect3.mp3');
+                $('.WrongImg').removeClass('on');
+                start.$item.addClass('done').removeClass('click');
+                $targetItem.addClass('done').removeClass('click');
+                tempLine = null; // 남겨둠(확정선)
+                start = null;
+                return;
+              }
+            }
+          }
+          // 오답 처리: 파란색으로 바뀐 뒤 서서히 사라지게 함
+          if (tempLine) {
+            try {
+              tempLine.setAttribute('stroke', '#655FFF');
+              tempLine.style.stroke = '#655FFF';
+              tempLine.style.transition = 'opacity 0.3s ease';
+              tempLine.style.opacity = 0;
+            } catch (err) {}
+            (function(line){
+              setTimeout(function(){
+                if (line && line.parentNode) { line.parentNode.removeChild(line); }
+              }, 320);
+            })(tempLine);
+            tempLine = null;
+          }
+          sound.play('res/effect/WrongAnswer.mp3');
+          $('.WrongImg').removeClass('on');
+          setTimeout(function() { $('.WrongImg').addClass('on'); }, 100);
+          start = null;
+        }
+
+        // 이벤트 바인딩
+        // 시작 판정 여유: 아이템 클릭 시에도 점 중심 반경 내면 시작
+        function tryBeginFromItem(e, $item) {
+          if ($item.hasClass('done')) return;
+          var $dot = $item.find('.dot[data-side="left"]');
+          var rArea = getAreaRect();
+          var clientX = e.type.indexOf('touch') === 0 ? (e.originalEvent.touches[0] || e.originalEvent.changedTouches[0]).clientX : e.clientX;
+          var clientY = e.type.indexOf('touch') === 0 ? (e.originalEvent.touches[0] || e.originalEvent.changedTouches[0]).clientY : e.clientY;
+          var ptX = clientX - rArea.left;
+          var ptY = clientY - rArea.top;
+          var c = getDotCenter($dot);
+          if (Math.hypot(c.x - ptX, c.y - ptY) <= HIT_RADIUS) {
+            beginDrag(e, $dot);
+          }
+        }
+
+        $area.on('mousedown', '.dot[data-side="left"]', function(e){ beginDrag(e, $(this)); });
+        $area.on('touchstart', '.dot[data-side="left"]', function(e){ beginDrag(e, $(this)); });
+        $area.on('mousedown', '.BtnItem', function(e){ tryBeginFromItem(e, $(this)); });
+        $area.on('touchstart', '.BtnItem', function(e){ tryBeginFromItem(e, $(this)); });
+        $(document).on('mousemove', updateDrag);
+        $(document).on('touchmove', updateDrag);
+        $(document).on('mouseup', endDrag);
+        $(document).on('touchend touchcancel', endDrag);
       });
     </script>
   </body>
