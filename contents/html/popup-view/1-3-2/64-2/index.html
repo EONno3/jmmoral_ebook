@@ -337,7 +337,8 @@
 						lastMouseY: 0,
 						mouseDown: false,
 						startWH: null,
-						endWH: null
+						endWH: null,
+						invalidStart: false
 					};
 
 					// 정답 도형을 저장할 배열
@@ -452,8 +453,22 @@
 						drag.candidateId = null;
 						drag.leftCandidate = false;
 						drag.color = '#999';
+						drag.invalidStart = false;
 						dragStartEl = $span[0];
 						dragEndEl = $span[0];
+						// 끝 글자에서 시작하면 오답 처리 플래그 설정
+						try {
+							var startText = $span[0].textContent;
+							Object.keys(PATHS).forEach(function(id){
+								if (drag.finishedIds[id]) return;
+								var path = PATHS[id];
+								if (!path || !path.items || path.items.length === 0) return;
+								var last = path.items[path.items.length - 1];
+								if (last && last.$el && last.$el[0] === $span[0]) {
+									drag.invalidStart = true;
+								}
+							});
+						} catch(_) {}
 						var rect = $article.offset();
 						var box = $span[0].getBoundingClientRect();
 						drag.startCenter = { x: Math.round(box.left + box.width/2 - rect.left), y: Math.round(box.top + box.height/2 - rect.top) };
@@ -488,9 +503,30 @@
 						});
 					}
 
+					function playCorrectSound() {
+						var audio = new Audio('../../../../files/sounds/정답.mp3');
+						audio.play().catch(function(e) {
+							console.error('정답 효과음 재생 실패:', e);
+						});
+					}
+
 					// 드래그 종료
 					function onUp(e) {
 						if (!drag.active) return;
+						// 끝 글자에서 시작한 경우 즉시 오답 처리
+						if (drag.invalidStart) {
+							removeOverlay();
+							playWrongSound();
+							drag.active = false;
+							drag.mouseDown = false;
+							drag.candidateId = null;
+							drag.startCenter = drag.endCenter = null;
+							drag.color = '#999';
+							drag.leftCandidate = false;
+							dragStartEl = null;
+							dragEndEl = null;
+							return;
+						}
 						// 캡슐로 감싸진 글자들만 추출
 						var lineCells = getLineCells(dragStartEl, dragEndEl);
 						var draggedText = lineCells.map(function(el) { return el.textContent; }).join('');
@@ -500,14 +536,14 @@
 							var path = PATHS[id];
 							if (!path || !path.items.length) continue;
 							var answerText = path.items.map(function(item) { return item.$el[0].textContent; }).join('');
-							var reverseText = path.items.map(function(item) { return item.$el[0].textContent; }).reverse().join('');
-							if (draggedText === answerText || draggedText === reverseText) {
+							if (draggedText === answerText) {
 								success = true;
 								drag.candidateId = id;
 								break;
 							}
 						}
 						if (success) {
+							playCorrectSound();
 							if (drag.overlay) {
 								var correctColor = COLORS[drag.candidateId] || '#09f';
 								drag.overlay.css('background', correctColor);

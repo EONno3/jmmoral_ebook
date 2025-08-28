@@ -144,7 +144,7 @@
         <div class="scroll" data-ui="h:620 mt:-20">
           <article data-ui="w:1755 h:853 P:r">
             <img src="res/puzzle-off.png" alt="" data-ui="P:a t:0 w:1755 z:1" />
-            <i data-ui="P:a t:47 l:47 ">1</i>
+            <i data-ui="P:a t:455 l:47 ">1</i>
             <span class="q-1 anwser" data-type="세로" data-ui="t:471 l:18">
               <em data-ui="BGc:#F6DAEB">고</em>
               <em data-ui="BGc:#F6DAEB">정</em>
@@ -153,7 +153,7 @@
             </span>
 
               <i data-ui="P:a t:366 l:385">2</i>
-            <span class="q-2 anwser" data-type="45도" data-ui="t:361 l:285">
+            <span class="q-2 anwser" data-type="45도" data-ui="t:352 l:305">
               <em data-ui="BGc:#D7F2DC">성</em>
               <em data-ui="BGc:#D7F2DC">역</em>
               <em data-ui="BGc:#D7F2DC">할</em>
@@ -201,7 +201,7 @@
         article > img { pointer-events: none; z-index: 1 !important; }
         .anwser { position: absolute; z-index: 5; }
         .anwser em { position: relative; z-index: 6; background: transparent !important; }
-        [data-design="십자말풀이"] i { display:none !important; }
+        [data-design="십자말풀이"] i { display:none; }
       </style>
       <script>
         (function(){
@@ -221,7 +221,7 @@
           }
           overlayRoot.style.position='absolute';
           overlayRoot.style.pointerEvents='none';
-          overlayRoot.style.zIndex='11';
+          overlayRoot.style.zIndex='8';
           var scrollWrap = article.parentNode; // .scroll
           (scrollWrap || article).appendChild(overlayRoot);
           updateOverlayRootBounds();
@@ -257,7 +257,7 @@
           var finished = {};
           var finishedOverlays = [];
           var finishedOverlayById = {};
-          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false };
+          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false, invalidStart:false };
 
           function getCenter(el){
             var aRect = article.getBoundingClientRect();
@@ -272,7 +272,9 @@
             var angle = Math.atan2(dy, dx) * 180 / Math.PI;
             var ux = len === 0 ? 0 : dx / len;
             var uy = len === 0 ? 0 : dy / len;
-            var EXT = 0.8;
+            // 대각선은 연장 비율을 낮춰 글자 영역에서 끝나도록 조정
+            var isDiagonal = Math.abs(ux) > 0.25 && Math.abs(uy) > 0.25;
+            var EXT = isDiagonal ? 0.5 : 0.8;
             var rStart = EXT * 0.5 * (Math.abs(ux) * start.w + Math.abs(uy) * start.h);
             var rEnd   = EXT * 0.5 * (Math.abs(ux) * end.w   + Math.abs(uy) * end.h);
             var adjStartX = start.x - ux * rStart;
@@ -288,7 +290,7 @@
             style.width = adjLen + 'px';
             style.height = thickness + 'px';
             style.background = color;
-            style.opacity = 0.4;
+            style.opacity = 0.48;
             style.borderRadius = (thickness/2) + 'px';
             style.transformOrigin = 'left center';
             style.transform = 'rotate(' + angle + 'deg)';
@@ -315,7 +317,7 @@
           function getThicknessForWrap(wrap, firstEm){
             var type = (wrap.getAttribute('data-type')||'').trim();
             var r = firstEm.getBoundingClientRect();
-            var SCALE_GARO = 0.9, SCALE_SERO = 1.05, SCALE_DIA = 0.85;
+            var SCALE_GARO = 0.9, SCALE_SERO = 1.05, SCALE_DIA = 0.7;
             if (type === '가로') return Math.round(r.height * SCALE_GARO);
             if (type === '세로') return Math.round(r.width * SCALE_SERO);
             // 대각선(45/-45): 시각적 두께는 글자 박스의 짧은 변 기준
@@ -369,6 +371,9 @@
               drag.active = true;
               drag.candidateId = num;
               drag.leftCandidate = false;
+              // 마지막 글자에서 시작하면 오답 처리 플래그 세팅
+              var lastEm = path.items[path.items.length-1] && path.items[path.items.length-1].el;
+              drag.invalidStart = (targetEm === lastEm);
               drag.visited = []; drag.visitedSet = new Set();
               drag.color = 'rgba(0,0,0,0.4)';
               var c = getCenter(targetEm);
@@ -398,6 +403,13 @@
 
           document.addEventListener('mouseup', function(e){
             if (!drag.active) return;
+            // 마지막 글자에서 시작한 드래그는 즉시 오답 처리
+            if (drag.invalidStart){
+              removeOverlay();
+              playWrongSound();
+              drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false; drag.invalidStart=false;
+              return;
+            }
             // 마우스 업 시 포인터 아래의 em을 강제로 포함시켜 누락 방지
             if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
               var elPoint = document.elementFromPoint(e.clientX, e.clientY);
@@ -414,7 +426,19 @@
               var path = PATHS[drag.candidateId];
               var need = path.items.map(function (it) { return it.el; });
               var allIncluded = need.every(function (el) { return drag.visitedSet.has(el); });
-              ok = allIncluded;
+              if (allIncluded){
+                // 정방향만 허용
+                var firstVis = null, lastVis = null;
+                for (var i=0;i<drag.visited.length;i++){
+                  var el = drag.visited[i];
+                  if (need.indexOf(el) !== -1) { firstVis = el; break; }
+                }
+                for (var j=drag.visited.length-1;j>=0;j--){
+                  var el2 = drag.visited[j];
+                  if (need.indexOf(el2) !== -1) { lastVis = el2; break; }
+                }
+                ok = (firstVis === need[0] && lastVis === need[need.length-1]);
+              }
             }
             if (!ok){
               removeOverlay();
@@ -429,7 +453,6 @@
               }
               if (drag.overlay){
                 var p = PATHS[id];
-                drag.overlay.className = 'jm-fixed-overlay';
                 drag.overlay.style.background = (p && p.color) ? p.color : 'rgba(0,0,0,0.4)';
                 drag.overlay.style.zIndex = '12';
                 finishedOverlays.push(drag.overlay);
@@ -438,7 +461,7 @@
                 finishedOverlayById[id] = drag.overlay;
                 drag.overlay = null;
               }
-              // 완료된 래퍼는 포인터 비활성화 및 zIndex 하향
+              // 추가 선택 방지: 공유되지 않은 글자만 포인터 비활성화(성역할/성윤리 중복 허용)
               var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return getNumFromClass(w) === id; });
               if (wrapEl){ wrapEl.style.pointerEvents = 'none'; wrapEl.style.zIndex = '0'; }
               // 공유 글자를 가진 다른 미완료 정답 래퍼는 위로 올리고 포인터 활성화
@@ -453,39 +476,45 @@
                   }
                 });
               });
+              // 번호 표시: 원본 <i> 노출
+              var numEl = findNumberElById(id);
+              if (numEl){
+                numEl.style.display = 'flex';
+                numEl.style.pointerEvents = 'none';
+                numEl.style.zIndex = '50';
+                numEl.style.transformOrigin = 'center center';
+                numEl.style.transform = 'scale(0.1)';
+                numEl.style.transition = 'transform 200ms ease-out';
+                requestAnimationFrame(function(){ numEl.style.transform = 'scale(1)'; });
+              }
               showBlueStar(id, PATHS[id]);
             }
-            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false;
+            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false; drag.invalidStart=false;
           });
 
+          function findNumberElById(id){
+            var els = Array.prototype.slice.call(document.querySelectorAll('[data-design="십자말풀이"] i'));
+            for (var k=0;k<els.length;k++){
+              if ((els[k].textContent||'').trim() === String(id)) return els[k];
+            }
+            return null;
+          }
+
           function showBlueStar(num, path){
-            var midIdx = Math.floor(path.items.length/2);
-            var c = path.items[midIdx].c;
-            var star = document.createElement('div');
-            star.className = 'blue-star';
-            var st = star.style;
-            var size = 28;
-            st.position='absolute';
-            st.left = (c.x - size/2) + 'px';
-            st.top = (c.y - size/2) + 'px';
-            st.width = size + 'px';
-            st.height = size + 'px';
-            st.borderRadius = '50%';
-            st.background = '#0b70ff';
-            st.color = '#fff';
-            st.display='flex';
-            st.alignItems='center';
-            st.justifyContent='center';
-            st.fontSize='18px';
-            st.fontWeight='800';
-            st.opacity='0.9';
-            st.zIndex=12;
-            st.pointerEvents='none';
-            star.textContent = '★';
-            article.appendChild(st);
-            st.transform='scale(0.1)';
-            st.transition='transform 200ms ease-out';
-            requestAnimationFrame(function(){ st.transform='scale(1)'; });
+            // 번호 표식을 별로 사용: 원본 <i> 노출 및 간단한 스케일 애니메이션
+            var els = Array.prototype.slice.call(document.querySelectorAll('[data-design="십자말풀이"] i'));
+            var numEl = null;
+            for (var k=0;k<els.length;k++){
+              if ((els[k].textContent||'').trim() === String(num)) { numEl = els[k]; break; }
+            }
+            if (!numEl) return;
+            numEl.style.display = 'flex';
+            numEl.style.pointerEvents = 'none';
+            numEl.style.zIndex = '50';
+            numEl.style.transformOrigin = 'center center';
+            numEl.style.transform = 'scale(0.1)';
+            numEl.style.transition = 'transform 200ms ease-out';
+            requestAnimationFrame(function(){ numEl.style.transform = 'scale(1)'; });
           }
         })();
       </script>

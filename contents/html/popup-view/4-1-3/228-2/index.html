@@ -177,7 +177,7 @@
           var finished = {};
           var finishedOverlays = [];
           var finishedOverlayById = {};
-          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false };
+          var drag = { active:false, candidateId:null, overlay:null, start:null, end:null, color:'rgba(0,0,0,0.4)', visited:[], visitedSet:new Set(), leftCandidate:false, invalidStart:false };
           // 고정 오버레이 레이어(오답 클릭 등 외부 영향에서도 유지)
           var overlayRoot = document.createElement('div');
           function updateOverlayRootBounds(){
@@ -192,12 +192,14 @@
           }
           overlayRoot.style.position='absolute';
           overlayRoot.style.pointerEvents='none';
-          overlayRoot.style.zIndex='11';
+          overlayRoot.style.zIndex='8';
           var scrollWrap = article.parentNode; // .scroll
           (scrollWrap || article).appendChild(overlayRoot);
           updateOverlayRootBounds();
           window.addEventListener('resize', updateOverlayRootBounds);
           if (scrollWrap && scrollWrap.addEventListener){ scrollWrap.addEventListener('scroll', updateOverlayRootBounds, true); }
+
+          // (복구) 번호 위치/레이어 변경 로직 제거
 
           function getCenter(el){
             var aRect = article.getBoundingClientRect();
@@ -254,6 +256,11 @@
             audio.play().catch(function(){ /* ignore */ });
           }
 
+          function playCorrectSound(){
+            var audio = new Audio('../../../../files/sounds/정답.mp3');
+            audio.play().catch(function(){ /* ignore */ });
+          }
+
           function getThicknessForWrap(wrap, firstEm){
             var type = (wrap.getAttribute('data-type')||'').trim();
             var r = firstEm.getBoundingClientRect();
@@ -299,9 +306,14 @@
               var path = PATHS[num];
               var targetEm = ev.target.closest('em');
               if (!targetEm) return;
+              // 활성 래퍼 z-index 상승(겹치는 글자 우선 선택)
+              try { wrap.style.zIndex = '20'; } catch(e){}
               drag.active = true;
               drag.candidateId = num;
               drag.leftCandidate = false;
+              // 마지막 글자에서 시작하면 오답 처리 플래그
+              var lastEm = path.items[path.items.length-1] && path.items[path.items.length-1].el;
+              drag.invalidStart = (targetEm === lastEm);
               drag.visited = []; drag.visitedSet = new Set();
               drag.color = 'rgba(0,0,0,0.4)';
               var c = getCenter(targetEm);
@@ -331,6 +343,12 @@
 
           document.addEventListener('mouseup', function(e){
             if (!drag.active) return;
+            if (drag.invalidStart){
+              removeOverlay();
+              playWrongSound();
+              drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false; drag.invalidStart=false;
+              return;
+            }
             // 마우스 업 시 포인터 아래의 em 누락 보정
             if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
               var elPoint = document.elementFromPoint(e.clientX, e.clientY);
@@ -365,6 +383,7 @@
               removeOverlay();
               playWrongSound();
             } else {
+              playCorrectSound();
               finished[drag.candidateId] = true;
               // 중복 오버레이 방지: 기존이 있으면 교체
               var id = drag.candidateId;
@@ -384,13 +403,13 @@
               }
               // 완료된 래퍼는 포인터 비활성화하여 재선택 방지(교차 단어 선택은 다른 래퍼에서 가능)
               var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return (w.querySelector('i')||{}).textContent.trim() === id; });
-              if (wrapEl){ wrapEl.style.pointerEvents = 'none'; wrapEl.style.zIndex = '0'; }
-              // 정답 번호 표시(원본 위치에 있는 <i> 노출)
-              var numEl = findNumberElById(id);
-              if (numEl){ numEl.style.display = 'flex'; numEl.style.pointerEvents='none'; }
+              if (wrapEl){
+                wrapEl.style.pointerEvents = 'none';
+                wrapEl.style.zIndex = '50'; // 번호가 캡슐(고정 오버레이)보다 위에 오도록 상승
+              }
               showBlueStar(drag.candidateId, PATHS[drag.candidateId]);
             }
-            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false;
+            drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false; drag.invalidStart=false;
           });
 
           function showBlueStar(num, path){
@@ -403,6 +422,7 @@
             if (!numEl) return;
             numEl.style.display = 'flex';
             numEl.style.pointerEvents = 'none';
+            numEl.style.zIndex = '1000';
             numEl.style.transformOrigin = 'center center';
             numEl.style.transform = 'scale(0.1)';
             numEl.style.transition = 'transform 200ms ease-out';
