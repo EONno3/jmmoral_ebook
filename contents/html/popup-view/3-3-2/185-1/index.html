@@ -93,8 +93,8 @@
       .item .dot { position: absolute; width: 18px; height: 18px; background: #000; border-radius: 50%; top: 50%; transform: translateY(-50%); z-index: 3; }
       /* 보이지 않는 확장 히트 영역 (클릭/드롭 판정 여유) */
       .item .dot:before { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); background: transparent; }
-      .BtnItem .dot { right: -14px; }
-      .BtnTarget .dot { left: -14px; }
+      .BtnItem .dot { right: -34px; }
+      .BtnTarget .dot { left: -34px; }
       .item .dot:hover { background: #05f; }
       .item.done .dot { background: #ff0000; }
       .line { display: none; }
@@ -401,7 +401,7 @@
                     committedLine.style.stroke = '#ff0000';
                   }
                 }, 450);
-                sound.play('res/effect/AnswerCorrect3.mp3');
+                sound.play('../../../../files/sounds/정답.mp3');
                 $('.WrongImg').removeClass('on');
                 start.$item.addClass('done').removeClass('click');
                 $targetItem.addClass('done').removeClass('click');
