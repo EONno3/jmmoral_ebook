@@ -63,6 +63,11 @@ h1 b {
   white-space: nowrap;
 }
 
+.primary-1{
+	color: #655fff !important;
+}
+
+
 /**=============
  * 	subject
  =============*/
@@ -822,7 +827,7 @@ h2 [data-icon='자료'],
   border-bottom: 3px dashed #626da6;
   padding: 30px 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 [data-design='스스로 평가하기'] li:last-child {
   border-bottom: none;
@@ -853,6 +858,7 @@ h2 [data-icon='자료'],
 [data-design='스스로 평가하기'] [data-skill='radio'] {
   min-width: 340px;
   margin-left: auto;
+	margin-top: 25px;
 }
 [data-design='스스로 평가하기'] [data-skill='radio'] [data-radio] {
   position: relative;
@@ -1380,6 +1386,7 @@ table.line-gray th {
   font-size: 30px;
   font-weight: 800;
   padding: 15px 30px;
+	border-left: 0;
 }
 table.line-gray td {
   background-color: #fff;
@@ -2058,6 +2065,7 @@ h2 .badge {
     opacity: 1;
   }
 }
+
 .animate-on[data-animate='fade-in'] {
   animation: fade-in 0.3s ease forwards;
 }
@@ -2081,6 +2089,27 @@ h2 .badge {
 .animate-on[data-animate='fade-up'] {
   animation: fade-up 0.3s ease forwards;
 }
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-animate='fade-down']{
+  opacity: 0;
+  transform: translateY(-20px);
+
+}
+.animate-on[data-animate='fade-down'] {
+  animation: fade-down 0.3s ease forwards;
+}
+
 [data-animate='fade-left']{
   opacity: 0;
     transform: translateX(20px);

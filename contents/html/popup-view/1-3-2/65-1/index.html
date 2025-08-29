@@ -70,17 +70,12 @@
       .item.on {
         animation: fade-up 0.3s ease forwards;
       }
-      .item.pulse .text {
+      /*.item.pulse .text {
         animation: pulse 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;
-      }
+      }*/
 
       .box.pulse {
-        animation: pulse 0.3s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;
-      }
-      path.pulse {
-        /*animation: pulse 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0s 2;*/
-        fill: #dfedc2;
-        transition: fill 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+        animation: pulse 0.3s ease  forwards;
       }
       path.pulse.active {
         fill: #f0e550;
@@ -91,11 +86,14 @@
           background-color: #dfedc2;
         }
 
-        50% {
+        33% {
           background-color: #f0e550;
         }
-        100% {
+        66% {
           background-color: #dfedc2;
+        }
+        100% {
+          background-color: #f0e550;
         }
       }
 
@@ -107,8 +105,9 @@
         left: 50%;
         transform: translateX(-50%) scale(0.8);
         margin-left: -100px;
-        text-align: center;
-        padding: 70px 120px 120px 100px;
+				width: 870px;
+				padding: 70px;
+				padding-bottom: 80px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         opacity: 0;
         transition: 0.3s cubic-bezier(0.83, 0, 0.5, 1.73);
@@ -122,6 +121,24 @@
         pointer-events: visible;
         transform: translateX(-50%) scale(1);
       }
+			.popup .text-xl{
+				display: inline-flex;
+				flex-direction: column;
+				margin-right: auto;
+				text-align: center;
+			}
+
+			.popup .answer{
+	      color: #655fff;
+				opacity: 0;
+        transform:  scale(0.8);
+			}
+			.popup .answer.on{    
+        transition: 0.2s cubic-bezier(0.83, 0, 0.5, 1.73) ;
+				transition-delay: 0.7s;
+				opacity: 1;
+        transform:  scale(1);
+			}
     </style>
   </head>
 
@@ -150,7 +167,7 @@
           </header>
           <img src="res/character.png" data-ui="P:a l:0 t:300" alt="나의 마음이 동요되고 혼란스러울 때 정신과 마음을 가다듬을 수 있는 효과적인 방법을 떠올려 봐!" />
           <quizItem data-id="q-1" data-ui="P:r ml:160 mt:-70 h:699">
-            <span class="box" data-row="4" data-ui="P:a l:626 t:124 w:168"></span>
+            <span class="box active" data-row="4" data-ui="P:a l:626 t:124 w:168"></span>
             <span class="box active" data-row="3" data-ui="P:a l:991 t:233"></span>
             <span class="box" data-row="3" data-ui="P:a l:271 t:233"></span>
 
@@ -171,8 +188,12 @@
             <img src="res/bg.svg" alt="" width="1420" height="699" data-ui="P:a l:0 t:0 z:-1" />
 
             <!-- 팝업 노출 -->
-            <div id="popupSuccess" class="popup">
-              <img src="res/팡파레.gif" alt="" class="SucessImg" />
+            <div id="popupSuccess" class="popup">			
+							<div class="ff-2 text-xl" >
+								<p data-ui="mb:30">나의 마음의 평화를 <br> <span data-ui="pr:10">지키는 방법</span></p>
+								<span data-ui="BGc:#fff Br:10 ml:-30">[ <span class="answer ff-1 Fw:900" data-ui="mx:10">음악 듣기</span> ] </span>
+							</div>
+              <img src="res/팡파레.gif" alt="" class="SucessImg" data-ui="P:a t:120 r:50 w:400" />
             </div>
             <assessmentitem data-response-type="show">
               <assessfeedback>
@@ -258,6 +279,12 @@
 
           <quizItem data-id="q-2" data-ui="" data-table="녹색">
             <table>
+							<colgroup>
+							  <col data-ui="w:460">
+							  <col data-ui="w:auto">
+							  <col data-ui="w:400">
+							  <col data-ui="w:510">
+							</colgroup>
               <tr>
                 <th data-ui="w:455" class="ff-1">
                   <p>마음의 평화를 깨트린 것</p>
@@ -282,9 +309,9 @@
                     <assessFeedback>
                       <p data-ui="LH:70">
                         동생과 싸웠는데
-                        <br />
+                       
                         부모님께서 나를
-                        <br />
+                       
                         더 혼내셨다.
                       </p>
                     </assessFeedback>
@@ -300,9 +327,8 @@
                 <td>
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
-                      <p data-ui="LH:70 LS:-1.2">
-                        음악을 들으며
-                        <br />
+                      <p data-ui="LH:70 LS:-0.8">
+                        음악을 들으며<br>
                         생각함
                       </p>
                     </assessFeedback>
@@ -311,14 +337,9 @@
                 <td>
                   <assessmentItem data-response-type="show">
                     <assessFeedback>
-                      <p data-ui="LH:70">
-                        부모님께서 누나인 나를 많이 믿으셔서
-                        <br />
-                        더 혼내셨을 것이라
-                        <br />
-                        고 생각하니 마음이
-                        <br />
-                        편안해졌다.
+                      <p data-ui="LH:70 LS:-1">
+                        부모님께서 누나인
+											나를 믿으셔서  더 혼내셨을 것이라고 생각하니 마음이 편안해졌다.
                       </p>
                     </assessFeedback>
                   </assessmentItem>
@@ -326,7 +347,7 @@
               </tr>
             </table>
 
-            <quizBtn data-id="q-2" data-skill="answerReset" class="center" data-ui="mt:82px">정답</quizBtn>
+            <quizBtn data-id="q-2" data-skill="answerReset" class="center" data-ui="mt:82px ml:-40">정답</quizBtn>
           </quizItem>
         </div>
 
@@ -401,15 +422,17 @@
           animateRow(1, function () {
             animateRow(2, function () {
               animateRow(3, function () {
+           
+                animateRow(4, function () {
                 // 최종 완료 후 팝업 노출
-                setTimeout(function () {
                   sound.play('res/effect/팡파레_축하_1.mp3');
                   $('#popupSuccess').addClass('on');
-                  setTimeout(function () {
+									$('#popupSuccess .answer').addClass('on');
+                    setTimeout(function () {
                     $('#popupSuccess').removeClass('on');
-                  }, 4000);
-                }, 500);
-                animateRow(4, function () {});
+                  }, 6000);
+
+								});
               });
             });
           });
@@ -434,12 +457,15 @@
             });
           });
 
-          var totalTime = $items.length * 0.2 * 1000 + 500;
+          var totalTime = $items.length * 0.2 * 1000 ;
           setTimeout(function () {
             $('.box.active[data-row="' + row + '"]').addClass('pulse');
             setTimeout(function () {
               if (onComplete) onComplete();
             }, 1000);
+
+						console.log(row,totalTime);
+						
           }, totalTime);
         }
       });

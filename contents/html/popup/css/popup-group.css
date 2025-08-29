@@ -53,7 +53,7 @@ body.pointer #view:after {
 }
 
 /*단원마무리(세번째 단원명 삭제) 배경색*/
-[data-lesson='1'][data-page='34'] > #content,
+/*[data-lesson='1'][data-page='34'] > #content,
 [data-lesson='1'][data-page='35'] > #content,
 [data-lesson='1'][data-page='48'] > #content,
 [data-lesson='1'][data-page='49'] > #content,
@@ -63,7 +63,7 @@ body.pointer #view:after {
 [data-lesson='1'][data-page='79'] > #content ,
 [data-lesson='1'][data-page='81'] > #content  {
   background-image: url('./../ui/lesson-1-1.png');
-}
+}*/
 
 
 /*========

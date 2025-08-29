@@ -9,11 +9,11 @@ FILES = {
           icon: '1',
           title: '옳고 그름을 어떻게 분별할 수 있을까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_1-1.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_1-1.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -35,11 +35,11 @@ FILES = {
           icon: '2',
           title: '삶과 죽음의 의미는 무엇일까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_1-2.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_1-2.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -61,11 +61,11 @@ FILES = {
           icon: '3',
           title: '마음의 평화를 어떻게 이룰 수 있을까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_1-3.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_1-3.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -87,11 +87,11 @@ FILES = {
           icon: '4',
           title: '직업적 삶에서 어떤 윤리가 필요할까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_1-4.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_1-4.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -130,11 +130,11 @@ FILES = {
           icon: '1',
           title: '타인과의 관계는 왜 중요할까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_2-1.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_2-1.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -156,11 +156,11 @@ FILES = {
           icon: '2',
           title: '관계 속에서 발생하는 갈등과 폭력을 어떻게 해결할까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_2-2.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_2-2.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -182,11 +182,11 @@ FILES = {
           icon: '3',
           title: '성의 도덕적 의미는 무엇일까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_2-3.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_2-3.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -225,11 +225,11 @@ FILES = {
           icon: '1',
           title: '정의로운 공동체는 어떤 공동체일까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_3-1.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_3-1.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -251,11 +251,11 @@ FILES = {
           icon: '2',
           title: '국가와 시민은 어떤 관계일까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_3-2.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_3-2.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -277,11 +277,11 @@ FILES = {
           icon: '3',
           title: '세계시민으로서 우리는 무엇을 할 수 있을까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_3-3. 통일.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_3-3. 통일.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -303,11 +303,11 @@ FILES = {
           icon: '4',
           title: '과학기술 시대의 윤리적 쟁점은 무엇일까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_3-4.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_3-4.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
@@ -346,11 +346,11 @@ FILES = {
           icon: '1',
           title: '자연을 어떻게 바라보며 관계를 맺어야 할까',
           list: [
-            {
-              icon: 'pdf',
-              title: '단어 사전',
-              url: 'book/단어 사전/단어 사전_4-1.pdf' /*end*/
-            },
+            //{
+            //  icon: 'pdf',
+            //  title: '단어 사전',
+            //  url: 'book/단어 사전/단어 사전_4-1.pdf' /*end*/
+            //},
             {
               icon: 'ppt',
               title: '내용 정리',
