@@ -29,8 +29,8 @@
 	<style>
 		#imgArea {
 			position: relative;
-			/*width: 1720px;
-			height: 794px;*/
+			width: 1720px;
+			height: 794px;
 			user-select: none;
 		}
 
@@ -66,12 +66,13 @@
 			position: relative;
 			background-color: transparent;
 			border-collapse: revert;
-			padding: 30px 30px 30px;
+			padding: 40px 30px 30px;
 
 
 		}
 
 		.list li {
+			padding: 10px;
 			text-align: center;
 			background: none;
 			border: none;
@@ -81,18 +82,19 @@
 
 		.list li div {
 			flex: 1;
+			height: 69px;
 		}
 
 		.list li span {
 			position: relative;
-			font-size: 52px;
+			font-size: 56px;
 			font-weight: 700;
 			z-index: 1;
 			display: inline-block;
 			border-radius: 80px;
 			width: 80px;
-			height: 71px;
-			line-height: 71px;
+			height: 80px;
+			line-height: 80px;
 			margin: 0 auto;
 			cursor: pointer;
 			text-align: center;
@@ -134,12 +136,14 @@
 			<!--질문-->
 			<h2 data-question="중단원"><span>●</span>
 				<span>다음 글자 상자에 숨은 문장들을 찾아보고, 그 문장이 나에게 주는 의미를 생각해 보자. (
-					<span data-ui="w:112 h:49 BG:res/힌트.png mt:5 mr:5" style="display: inline-block"> </span> 3개)</span>
+					<span data-ui="w:112 h:49 BG:res/힌트.png mt:5 mr:5" style="display: inline-block"> </span> 힌트 3개)</span>
 			</h2>
 		</header>
 		<section data-design="중단원 마무리 풀어보기">
-				<div data-ui="w:1360 h:629 P:r ml:auto mr:auto mt:-20" id="imgArea">
-					<ul class="list" data-ui="w:1360 h:629  BG:res/bg.png">
+
+			<div class="scroll" data-ui="h:560">
+				<div data-ui="w:1720 h:794 P:r ml:auto mr:auto" id="imgArea">
+					<ul class="list" data-ui="w:1720 h:794  BG:res/bg.png">
 						<li>
 							<div class="text" data-id="1"><span>화</span></div>
 							<div class="text" data-id=""><span>진</span></div>
@@ -243,6 +247,7 @@
 						</svg>
 					</p>
 				</div>
+			</div>
 			<script>
 				$(function () {
 					// 색상 매핑 (id: color)
@@ -443,27 +448,26 @@
 						var $span = $(e.target).closest('.text').find('span');
 						if ($span.length === 0) return;
 						var ids = ($span.parent().data('id') || '').toString().split(',').map(function (x) { return $.trim(x); }).filter(Boolean);
+						// 정답에 포함된 첫 글자에서만 드래그 시작 허용
+						var candidate = null;
+						try {
+							Object.keys(PATHS).forEach(function(id){
+								if (candidate) return;
+								var path = PATHS[id];
+								if (!path || !path.items || path.items.length === 0) return;
+								var first = path.items[0];
+								if (first && first.$el && first.$el[0] === $span[0]) { candidate = id; }
+							});
+						} catch(_) {}
+						if (!candidate) return;
 						drag.active = true;
 						drag.mouseDown = true;
-						drag.candidateId = null;
+						drag.candidateId = candidate;
 						drag.leftCandidate = false;
 						drag.color = '#999';
 						drag.invalidStart = false;
 						dragStartEl = $span[0];
 						dragEndEl = $span[0];
-						// 끝 글자에서 시작하면 오답 처리 플래그 설정
-						try {
-							var startText = $span[0].textContent;
-							Object.keys(PATHS).forEach(function(id){
-								if (drag.finishedIds[id]) return;
-								var path = PATHS[id];
-								if (!path || !path.items || path.items.length === 0) return;
-								var last = path.items[path.items.length - 1];
-								if (last && last.$el && last.$el[0] === $span[0]) {
-									drag.invalidStart = true;
-								}
-							});
-						} catch(_) {}
 						var rect = $article.offset();
 						var box = $span[0].getBoundingClientRect();
 						drag.startCenter = { x: Math.round(box.left + box.width/2 - rect.left), y: Math.round(box.top + box.height/2 - rect.top) };
@@ -482,6 +486,12 @@
 						if (!drag.active || !drag.mouseDown) return;
 						var $span = $(e.target).closest('.text').find('span');
 						if ($span.length === 0) return;
+						// 정답만 드래그: 후보 경로 밖이면 무시
+						if (!drag.candidateId) return;
+						var path = PATHS[drag.candidateId];
+						if (!path || !path.items || path.items.length === 0) return;
+						var inCandidate = path.items.some(function(it){ return it.$el && it.$el[0] === $span[0]; });
+						if (!inCandidate) return;
 						dragEndEl = $span[0];
 						var rect = $article.offset();
 						var box = $span[0].getBoundingClientRect();
@@ -497,7 +507,6 @@
 							console.error('오답 효과음 재생 실패:', e);
 						});
 					}
-
 					function playCorrectSound() {
 						var audio = new Audio('../../../../files/sounds/정답.mp3');
 						audio.play().catch(function(e) {
@@ -522,23 +531,16 @@
 							dragEndEl = null;
 							return;
 						}
-						// 캡슐로 감싸진 글자들만 추출
-						var lineCells = getLineCells(dragStartEl, dragEndEl);
-						var draggedText = lineCells.map(function(el) { return el.textContent; }).join('');
+						// 정답만 드래그: 선택된 후보 경로의 마지막 글자에서 끝나야 성공
 						var success = false;
-						for (var id in PATHS) {
-							if (drag.finishedIds[id]) continue;
-							var path = PATHS[id];
-							if (!path || !path.items.length) continue;
-							var answerText = path.items.map(function(item) { return item.$el[0].textContent; }).join('');
-							if (draggedText === answerText) {
-								success = true;
-								drag.candidateId = id;
-								break;
+						if (drag.candidateId) {
+							var path = PATHS[drag.candidateId];
+							if (path && path.items && path.items.length) {
+								var last = path.items[path.items.length - 1];
+								success = !!(last && last.$el && last.$el[0] === dragEndEl);
 							}
 						}
 						if (success) {
-							playCorrectSound();
 							if (drag.overlay) {
 								var correctColor = COLORS[drag.candidateId] || '#09f';
 								drag.overlay.css('background', correctColor);
@@ -546,6 +548,8 @@
 								finishedOverlays.push(drag.overlay);
 								drag.overlay = null;
 							}
+							// 정답 효과음 재생
+							try { playCorrectSound(); } catch(e) {}
 							drag.finishedIds[drag.candidateId] = true;
 						} else {
 							removeOverlay();
