@@ -313,6 +313,10 @@
             var audio = new Audio('../../../../files/sounds/오답.mp3');
             audio.play().catch(function(){});
           }
+          function playCorrectSound(){
+            var audio = new Audio('../../../../files/sounds/정답.mp3');
+            audio.play().catch(function(){});
+          }
 
           function getThicknessForWrap(wrap, firstEm){
             var type = (wrap.getAttribute('data-type')||'').trim();
@@ -461,6 +465,8 @@
                 finishedOverlayById[id] = drag.overlay;
                 drag.overlay = null;
               }
+              // 정답 효과음 재생
+              try { playCorrectSound(); } catch(e){}
               // 추가 선택 방지: 공유되지 않은 글자만 포인터 비활성화(성역할/성윤리 중복 허용)
               var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return getNumFromClass(w) === id; });
               if (wrapEl){ wrapEl.style.pointerEvents = 'none'; wrapEl.style.zIndex = '0'; }
