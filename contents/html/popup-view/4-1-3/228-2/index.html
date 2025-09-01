@@ -348,11 +348,13 @@
               drag.active=false; drag.candidateId=null; drag.start=null; drag.end=null; drag.color='rgba(0,0,0,0.4)'; drag.visited=[]; drag.visitedSet=new Set(); drag.leftCandidate=false; drag.invalidStart=false;
               return;
             }
-            // 마우스 업 시 포인터 아래의 em 누락 보정
+            // 마우스 업 시 포인터 아래의 em 누락 보정 + 위치 기록
+            var currentEmAtPointer = null;
             if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number'){
               var elPoint = document.elementFromPoint(e.clientX, e.clientY);
               if (elPoint && elPoint.closest){
                 var emPoint = elPoint.closest('.anwser em');
+                currentEmAtPointer = emPoint || null;
                 if (emPoint && !drag.visitedSet.has(emPoint)){
                   drag.visitedSet.add(emPoint);
                   drag.visited.push(emPoint);
@@ -376,6 +378,10 @@
                   if (need.indexOf(el2) !== -1) { lastVis = el2; break; }
                 }
                 ok = (firstVis === need[0] && lastVis === need[need.length-1]);
+                // 추가 조건: 마우스 업 위치가 반드시 마지막 글자 위여야 함
+                var lastNeededEl = need[need.length-1];
+                var pointerAtLast = !!(currentEmAtPointer && currentEmAtPointer === lastNeededEl);
+                ok = ok && pointerAtLast;
               }
             }
             if (!ok){
