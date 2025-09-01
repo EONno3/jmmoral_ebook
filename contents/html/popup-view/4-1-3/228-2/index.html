@@ -255,7 +255,6 @@
             var audio = new Audio('../../../../files/sounds/오답.mp3');
             audio.play().catch(function(){ /* ignore */ });
           }
-
           function playCorrectSound(){
             var audio = new Audio('../../../../files/sounds/정답.mp3');
             audio.play().catch(function(){ /* ignore */ });
@@ -383,7 +382,6 @@
               removeOverlay();
               playWrongSound();
             } else {
-              playCorrectSound();
               finished[drag.candidateId] = true;
               // 중복 오버레이 방지: 기존이 있으면 교체
               var id = drag.candidateId;
@@ -401,6 +399,8 @@
                 finishedOverlayById[id] = drag.overlay;
                 drag.overlay = null;
               }
+              // 정답 효과음 재생
+              try { playCorrectSound(); } catch(e){}
               // 완료된 래퍼는 포인터 비활성화하여 재선택 방지(교차 단어 선택은 다른 래퍼에서 가능)
               var wrapEl = Array.prototype.find.call(document.querySelectorAll('.anwser'), function(w){ return (w.querySelector('i')||{}).textContent.trim() === id; });
               if (wrapEl){
