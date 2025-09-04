@@ -1905,15 +1905,17 @@ h2 .badge {
 }
 
 [data-design='중단원 마무리 정리하기'] .d1 {
-  position: relative;
+  /*position: relative;*/
   width: 1740px;
   margin-left: -10px;
+	padding-left: 318px;
 }
 
 [data-design='중단원 마무리 정리하기'] .d1 > li > .title {
-  position: relative;
+  position: absolute;
   width: 242px;
   height: 172px;
+	left:0;
   margin-right: 76px;
   display: flex;
   align-items: center;
@@ -1935,6 +1937,8 @@ h2 .badge {
 [data-design='중단원 마무리 정리하기'] .line {
   position: absolute;
   left: 274px;
+	width: 310px;
+	overflow: hidden;
   /*z-index: -1;*/
 }
 

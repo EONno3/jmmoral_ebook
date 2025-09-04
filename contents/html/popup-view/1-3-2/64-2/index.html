@@ -29,8 +29,8 @@
 	<style>
 		#imgArea {
 			position: relative;
-			width: 1720px;
-			height: 794px;
+			/*width: 1720px;
+			height: 794px;*/
 			user-select: none;
 		}
 
@@ -66,13 +66,12 @@
 			position: relative;
 			background-color: transparent;
 			border-collapse: revert;
-			padding: 40px 30px 30px;
+			padding: 30px 30px 30px;
 
 
 		}
 
 		.list li {
-			padding: 10px;
 			text-align: center;
 			background: none;
 			border: none;
@@ -82,19 +81,18 @@
 
 		.list li div {
 			flex: 1;
-			height: 69px;
 		}
 
 		.list li span {
 			position: relative;
-			font-size: 56px;
+			font-size: 52px;
 			font-weight: 700;
 			z-index: 1;
 			display: inline-block;
 			border-radius: 80px;
 			width: 80px;
-			height: 80px;
-			line-height: 80px;
+			height: 71px;
+			line-height: 71px;
 			margin: 0 auto;
 			cursor: pointer;
 			text-align: center;
@@ -104,6 +102,9 @@
 			cursor: pointer;
 			z-index: 10;
 		}
+
+
+
 
 /*		
 		.list [data-id="1"].on span {
@@ -136,14 +137,13 @@
 			<!--질문-->
 			<h2 data-question="중단원"><span>●</span>
 				<span>다음 글자 상자에 숨은 문장들을 찾아보고, 그 문장이 나에게 주는 의미를 생각해 보자. (
-					<span data-ui="w:112 h:49 BG:res/힌트.png mt:5 mr:5" style="display: inline-block"> </span> 힌트 3개)</span>
+					<span data-ui="w:112 h:49 BG:res/힌트.png mt:5 mr:5" style="display: inline-block"> </span> 3개)</span>
 			</h2>
 		</header>
 		<section data-design="중단원 마무리 풀어보기">
 
-			<div class="scroll" data-ui="h:560">
-				<div data-ui="w:1720 h:794 P:r ml:auto mr:auto" id="imgArea">
-					<ul class="list" data-ui="w:1720 h:794  BG:res/bg.png">
+				<div data-ui="w:1360 h:629 P:r ml:auto mr:auto mt:-20" id="imgArea">
+			   	<ul class="list" data-ui="w:1360 h:629  BG:res/bg.png">
 						<li>
 							<div class="text" data-id="1"><span>화</span></div>
 							<div class="text" data-id=""><span>진</span></div>
@@ -247,7 +247,6 @@
 						</svg>
 					</p>
 				</div>
-			</div>
 			<script>
 				$(function () {
 					// 색상 매핑 (id: color)
